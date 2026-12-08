@@ -3,7 +3,11 @@
 쓰는 법: uv run python scripts/nmstat_build.py [--dry-run]
 - 코드 분류 = stats/hira_nm_codes.json, 표준명칭 대응 = 코드북 최신 판본의 EDI 칸("/" = 이 중 하나, "+" = 함께 청구).
 - 검사군은 심평원 수가 이름의 낱말로 정한다(아래 GROUPS — 위에서부터 처음 맞는 것).
-- 올리기 = KNMIP_SUPABASE_URL · KNMIP_SUPABASE_SECRET_KEY(관리자 PC 환경 변수). --dry-run 이면 요약만.
+- 올리기 두 가지
+  · 관리자 PC(전부 다시): KNMIP_SUPABASE_URL · KNMIP_SUPABASE_SECRET_KEY — 표를 비우고 전부 넣는다.
+  · 예약 실행(--load): KNMIP_SUPABASE_URL · KNMIP_PUBLISHABLE_KEY · NMSTAT_UPLOAD_TOKEN — 서버 키 없이 전용 함수
+    nmstat_load 로, 받아 온 연도만 덮어쓴다(과거 연도는 그대로).
+- --dry-run 이면 요약만.
 """
 from __future__ import annotations
 
@@ -101,9 +105,21 @@ def upload(code_rows, count_rows, meta) -> None:
     _call("POST", "nmstat_meta", {"id": 1, **meta}, prefer="resolution=merge-duplicates")
 
 
+def load(code_rows, count_rows, meta) -> dict:
+    url, key, token = (os.environ["KNMIP_SUPABASE_URL"], os.environ["KNMIP_PUBLISHABLE_KEY"],
+                       os.environ["NMSTAT_UPLOAD_TOKEN"])
+    body = {"upload_token": token, "codes": code_rows, "counts": count_rows, "meta": meta}
+    req = urllib.request.Request(f"{url}/rest/v1/rpc/nmstat_load", method="POST", data=json.dumps(body).encode(),
+                                 headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read())
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--load", action="store_true", help="예약 실행용: 전용 함수로 받아 온 연도만 덮어쓰기")
+    ap.add_argument("--summary", help="실행 기록(숫자만)을 이 JSON 파일에 쓴다")
     a = ap.parse_args()
     code_rows, count_rows, meta = build()
     by = defaultdict(int)
@@ -113,9 +129,18 @@ def main() -> None:
     print(f"코드 {len(code_rows)} · 통계 줄 {len(count_rows)} · 연도 {meta['years']}")
     print("마지막 연도 검사군별 시행 횟수:", dict(sorted(by.items(), key=lambda x: -x[1])))
     print("검사군 '기타':", [c["st5_cd"] + " " + c["name"] for c in code_rows if c["grp"] == "기타"])
-    if not a.dry_run:
+    if a.summary:
+        Path(a.summary).write_text(json.dumps({"run_at": meta["updated_at"], "codes": len(code_rows),
+                                               "count_rows": len(count_rows), "years": meta["years"],
+                                               "by_group_last_year": dict(sorted(by.items()))},
+                                              ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if a.dry_run:
+        return
+    if a.load:
+        print("DB 에 올렸습니다(받아 온 연도만):", load(code_rows, count_rows, meta))
+    else:
         upload(code_rows, count_rows, meta)
-        print("DB 에 올렸습니다.")
+        print("DB 에 올렸습니다(전부).")
 
 
 if __name__ == "__main__":
