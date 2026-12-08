@@ -1,0 +1,59 @@
+"""2단계 수집: 심평원 진료행위 통계를 코드 × 연도 × 요양기관 종별로 받아 쌓는다(이어 받기·최근 연도 다시 받기).
+
+쓰는 법: uv run python scripts/nmstat_collect.py [--from-year 2010] [--refresh 2]
+- 대상 코드 = stats/hira_nm_codes.json 의 "핵의학 영상"·"골밀도(따로)".
+- 결과 = data/nmstat/counts.json  {"<코드>|<연도>": [요양기관 종별 줄…]} — git 제외(회원 전용 서비스의 원자료).
+- 이미 받은 연도는 건너뛰고, 최근 --refresh 개 연도는 매번 다시 받는다(심평원이 늦게 고칠 수 있어서).
+- 인증키 = DATA_GO_KR_KEY (.env). 개발계정 하루 10,000건.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import nmstat_explore as x  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / "data" / "nmstat" / "counts.json"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--from-year", type=int, default=2010)
+    ap.add_argument("--refresh", type=int, default=2, help="매번 다시 받을 최근 연도 수")
+    a = ap.parse_args()
+    codes = [c["st5Cd"] for c in json.loads((ROOT / "stats" / "hira_nm_codes.json").read_text())
+             if c["category"] in ("핵의학 영상", "골밀도(따로)")]
+    last = date.today().year - 1
+    years = list(range(a.from_year, last + 1))
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    todo = [(c, y) for c in codes for y in years if f"{c}|{y}" not in cache or y > last - a.refresh]
+    print(f"코드 {len(codes)} × 연도 {years[0]}~{years[-1]} — 받을 것 {len(todo)}건(이미 {len(cache)}건)")
+    done = 0
+    for c, y in todo:
+        for attempt in range(3):
+            try:
+                _, items = x.call("mdlrtActionInfoService/getMdlrtActionByClassesStats", pageNo=1, numOfRows=10,
+                                  year=str(y), stdType="1", st5Cd=c)
+                cache[f"{c}|{y}"] = items
+                break
+            except Exception as exc:
+                if attempt == 2:
+                    print(f"  실패 {c} {y}: {exc}", file=sys.stderr)
+                time.sleep(2 * (attempt + 1))
+        done += 1
+        if done % 100 == 0:
+            CACHE.write_text(json.dumps(cache, ensure_ascii=False))
+            print(f"  {done}/{len(todo)}", flush=True)
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False))
+    print(f"끝: {len(cache)}건 → {CACHE}")
+
+
+if __name__ == "__main__":
+    main()
