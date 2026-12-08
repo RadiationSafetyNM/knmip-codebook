@@ -4,3 +4,4 @@ __pycache__/
 site/_build/
 knmip_local.json
 uv.lock
+.env
