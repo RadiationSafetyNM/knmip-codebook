@@ -144,6 +144,7 @@ def check(book: dict | None = None) -> dict:
 #   add_entry         항목 추가 — entry{knmip_id, picks, edi, …}
 #   retire            항목 폐기 — knmip_id, [replaced_by]
 #   reid_attribute    속성 값의 번호를 바꿈(번호가 겹칠 때) — sheet, name, new_id
+#   set_edi           항목의 보험 EDI 대응을 고침(이름·코드는 그대로) — knmip_id, value. "/" = 이 중 하나, "+" = 함께 청구
 #   rule_trim_names   이름 앞뒤 공백을 지우는 규칙을 켬(그 판본부터)
 def load_changes(version: str) -> dict:
     with resources.files("knmip").joinpath(f"data/knmip_changes_v{version}.json").open(encoding="utf-8") as f:
@@ -166,6 +167,7 @@ def apply(base: dict, change: dict) -> tuple[dict, list[dict]]:
     old_book = {**base, "_ids": old_ids}
     book = json.loads(json.dumps({k: v for k, v in base.items() if k != "_ids"}))
     before = {id(e): (o["knmip_id"], *compose(o["picks"], old_book)) for e, o in zip(book["entries"], base["entries"])}
+    before_edi = {id(e): o.get("edi") for e, o in zip(book["entries"], base["entries"])}
     reasons: dict[int, list] = {}
     used = {e["knmip_id"] for e in book["entries"]}
     date = change["date"]
@@ -194,6 +196,10 @@ def apply(base: dict, change: dict) -> tuple[dict, list[dict]]:
             for e in book["entries"]:
                 if any(key.split(".")[-1] in kinds and val == c["name"] for key, val in e["picks"].items()):
                     reasons.setdefault(id(e), []).append(c["reason"])
+        elif op == "set_edi":
+            e = _find(book, c["knmip_id"], c.get("where"))
+            e["edi"] = c["value"]
+            reasons.setdefault(id(e), []).append(c["reason"])
         elif op == "rule_trim_names":
             book.setdefault("rules", {})["trim_names"] = True
             trim_reason = c["reason"]
@@ -246,11 +252,13 @@ def apply(base: dict, change: dict) -> tuple[dict, list[dict]]:
         e["name"], e["code"] = name, code
         was = before[id(e)]
         now = (e["knmip_id"], name, code)
-        if id(e) in reasons and (was != now or e["status"] == "retired"):
+        edi_changed = before_edi.get(id(e)) != e.get("edi")
+        if id(e) in reasons and (was != now or e["status"] == "retired" or edi_changed):
             if e["status"] != "retired" and was[0] is not None:
                 e["last_update_date"], e["last_update_reason"] = date, " / ".join(dict.fromkeys(reasons[id(e)]))
             diffs.append({"knmip_id": e["knmip_id"], "was": was, "now": now, "status": e["status"],
-                          "new": was[0] is None, "reasons": list(dict.fromkeys(reasons[id(e)]))})
+                          "new": was[0] is None, "reasons": list(dict.fromkeys(reasons[id(e)])),
+                          "edi": (before_edi.get(id(e)), e.get("edi")) if edi_changed else None})
     del book["_ids"]
     return book, diffs
 
@@ -281,7 +289,8 @@ def release_notes(change: dict, diffs: list[dict]) -> str:
                 out.append(f"- `{ni}` 폐기: {nn}")
             else:
                 bits = ([f"번호 `{wi}` → `{ni}`"] if wi != ni else []) + ([f"{wn} → {nn}"] if wn != nn else [nn]) \
-                    + ([f"코드 `{wc}` → `{nc}`"] if wc != nc else [])
+                    + ([f"코드 `{wc}` → `{nc}`"] if wc != nc else []) \
+                    + ([f"EDI `{d['edi'][0]}` → `{d['edi'][1]}`"] if d.get("edi") else [])
                 out.append(f"- `{ni}`: " + " · ".join(bits))
         out.append("")
     if change.get("open_issues"):

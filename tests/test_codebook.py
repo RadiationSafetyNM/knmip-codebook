@@ -70,3 +70,11 @@ def test_v11_resolves_every_duplicate():
     assert not any(e["name"] != e["name"].strip() for e in knmip.entries(book))
     assert len(book["entries"]) == 180                        # 지우지 않고 폐기 표시만
     assert any(" Esophageal" in e["name"] for e in knmip.entries(knmip.load("1.0")))   # 1.0 은 그대로
+
+
+def test_v11_edi_corrections():
+    by = {e["knmip_id"]: e for e in knmip.load("1.1")["entries"]}
+    assert by["CV00"]["edi"] == "HC292/HC302/HC303" and by["CV01"]["edi"] == "HC297/HC298/HC304/HC305"
+    assert by["CV17"]["edi"] == "HC292/HC302/HC303" and by["MS12"]["edi"] == "HC341/HC342"
+    assert by["CV00"]["code"] == next(e for e in knmip.entries(knmip.load("1.0")) if e["knmip_id"] == "CV00")["code"].replace("SPT", "SPT")
+    assert knmip.load("1.0")["entries"][[e["knmip_id"] for e in knmip.load("1.0")["entries"]].index("CV00")]["edi"] == "HC305"  # 1.0 그대로

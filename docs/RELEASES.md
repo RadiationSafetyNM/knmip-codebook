@@ -5,7 +5,7 @@
 
 ## 1.1 — 2026-12-08 (개정안 — 학회 승인 전)
 
-1.0(2021 이사회 승인본)을 프로그램으로 옮기면서 찾은 표기 오류·겹침을 바로잡은 개정안. 검사의 뜻이 바뀌는 변경은 없다(겹친 항목은 폐기하고 대체 항목을 적음).
+1.0(2021 이사회 승인본)을 프로그램으로 옮기면서 찾은 표기 오류·겹침과, 심평원 수가 목록·청구 통계로 확인한 EDI 대응 오류를 바로잡은 개정안. 검사의 뜻이 바뀌는 변경은 없다(겹친 항목은 폐기하고 대체 항목을 적음).
 
 ### 속성 표
 
@@ -47,24 +47,24 @@
 - `MS07`: [99mTc]Tc-HMPAO labelled WBC SEPCT → [99mTc]Tc-HMPAO labelled WBC SPECT
 - `MS10`: [67Ga]Ga SEPCT → [67Ga]Ga SPECT
 - `UR07`: [99mTc]Tc-DMSA Kidney SEPCT → [99mTc]Tc-DMSA Kidney SPECT
-- `CV00`: [201Tl]Tl Myocardial Stress/Rest SEPCT W/ Adenosine → [201Tl]Tl Myocardial Stress/Rest SPECT W/ Adenosine
-- `CV01`: [201Tl]Tl Myocardial Stress/Rest SEPCT W/ Dobutamine → [201Tl]Tl Myocardial Stress/Rest SPECT W/ Dobutamine
-- `CV02`: [201Tl]Tl Myocardial Stress only SEPCT W/ Adenosine → [201Tl]Tl Myocardial Stress only SPECT W/ Adenosine
-- `CV04`: [99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Adenosine → [99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Adenosine
-- `CV05`: [99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Dobutamine → [99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Dobutamine
-- `CV06`: [99mTc]Tc-MIBI Myocardial Stress only SEPCT W/ Adenosine → [99mTc]Tc-MIBI Myocardial Stress only SPECT W/ Adenosine
-- `CV08`: [99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SEPCT W/ Adenosine → [99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Adenosine
-- `CV09`: [99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SEPCT W/ Dobutamine → [99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Dobutamine
-- `CV10`: [99mTc]Tc-Tetrafosmin Myocardial Stress only SEPCT W/ Adenosine → [99mTc]Tc-Tetrafosmin Myocardial Stress only SPECT W/ Adenosine
-- `CV11`: [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Adenosine → [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Adenosine
-- `CV12`: [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Dobutamine → [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Dobutamine
+- `CV00`: [201Tl]Tl Myocardial Stress/Rest SEPCT W/ Adenosine → [201Tl]Tl Myocardial Stress/Rest SPECT W/ Adenosine · EDI `HC305` → `HC292/HC302/HC303`
+- `CV01`: [201Tl]Tl Myocardial Stress/Rest SEPCT W/ Dobutamine → [201Tl]Tl Myocardial Stress/Rest SPECT W/ Dobutamine · EDI `HC305` → `HC297/HC298/HC304/HC305`
+- `CV02`: [201Tl]Tl Myocardial Stress only SEPCT W/ Adenosine → [201Tl]Tl Myocardial Stress only SPECT W/ Adenosine · EDI `None` → `HC297/HC298/HC304/HC305`
+- `CV04`: [99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Adenosine → [99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Adenosine · EDI `HC305` → `HC292/HC302/HC303`
+- `CV05`: [99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Dobutamine → [99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Dobutamine · EDI `HC305` → `HC297/HC298/HC304/HC305`
+- `CV06`: [99mTc]Tc-MIBI Myocardial Stress only SEPCT W/ Adenosine → [99mTc]Tc-MIBI Myocardial Stress only SPECT W/ Adenosine · EDI `None` → `HC297/HC298/HC304/HC305`
+- `CV08`: [99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SEPCT W/ Adenosine → [99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Adenosine · EDI `HC305` → `HC292/HC302/HC303`
+- `CV09`: [99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SEPCT W/ Dobutamine → [99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Dobutamine · EDI `HC305` → `HC297/HC298/HC304/HC305`
+- `CV10`: [99mTc]Tc-Tetrafosmin Myocardial Stress only SEPCT W/ Adenosine → [99mTc]Tc-Tetrafosmin Myocardial Stress only SPECT W/ Adenosine · EDI `None` → `HC297/HC298/HC304/HC305`
+- `CV11`: [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Adenosine → [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Adenosine · EDI `HC305` → `HC292/HC302/HC303`
+- `CV12`: [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Dobutamine → [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Dobutamine · EDI `HC305` → `HC297/HC298/HC304/HC305`
 - `CV13` 폐기: [99mTc]Tc-MIBI Myocardial Stress only SPECT W/ Adenosine
-- `CV14`: [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SEPCT W/ Adenosine → [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Adenosine
-- `CV15`: [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress only SEPCT W/ Dobutamine → [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Dobutamine · 코드 `Mx01.xxxxxxxx.O09SSoSPTxSoxBx.xxxxxxxx` → `Mx01.xxxxxxxx.O09SSRSPTxSRxBx.xxxxxxxx`
+- `CV14`: [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SEPCT W/ Adenosine → [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Adenosine · EDI `HC305` → `HC292/HC302/HC303`
+- `CV15`: [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress only SEPCT W/ Dobutamine → [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Dobutamine · 코드 `Mx01.xxxxxxxx.O09SSoSPTxSoxBx.xxxxxxxx` → `Mx01.xxxxxxxx.O09SSRSPTxSRxBx.xxxxxxxx` · EDI `HC305` → `HC297/HC298/HC304/HC305`
 - `CV16` 폐기: [99mTc]Tc-Tetrafosmin Myocardial Stress only SPECT W/ Adenosine
-- `CV17`: [201Tl]Tl Myocardial Rest only SEPCT → [201Tl]Tl Myocardial Rest only SPECT
-- `CV18`: [99mTc]Tc-MIBI Myocardial Rest only SEPCT → [99mTc]Tc-MIBI Myocardial Rest only SPECT
-- `CV19`: [99mTc]Tc-Tetrafosmin Myocardial Rest only SEPCT → [99mTc]Tc-Tetrafosmin Myocardial Rest only SPECT
+- `CV17`: [201Tl]Tl Myocardial Rest only SEPCT → [201Tl]Tl Myocardial Rest only SPECT · EDI `HC302` → `HC292/HC302/HC303`
+- `CV18`: [99mTc]Tc-MIBI Myocardial Rest only SEPCT → [99mTc]Tc-MIBI Myocardial Rest only SPECT · EDI `None` → `HC292/HC302/HC303`
+- `CV19`: [99mTc]Tc-Tetrafosmin Myocardial Rest only SEPCT → [99mTc]Tc-Tetrafosmin Myocardial Rest only SPECT · EDI `None` → `HC292/HC302/HC303`
 - `CV20`: [201Tl]Tl Myocardial Stress/Rest SEPCT W/ Adenosine + Delayed → [201Tl]Tl Myocardial Stress/Rest SPECT W/ Adenosine + Delayed
 - `CV21`: [99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Adenosine + Delayed → [99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Adenosine + Delayed
 - `CV22`: [99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SEPCT W/ Adenosine + Delayed → [99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Adenosine + Delayed
@@ -104,7 +104,7 @@
 
 **표기 오류 정정(Densinometry → Densitometry)** — 1개
 
-- `MS12`:  Bone Densinometry → Bone Densitometry
+- `MS12`:  Bone Densinometry → Bone Densitometry · EDI `HC341` → `HC341/HC342`
 
 **표기 오류 정정(Venograpy → Venography)** — 2개
 
@@ -113,7 +113,7 @@
 
 ### 이번에 고치지 않은 것 (확인 필요)
 
-- 학회 통계의 'r/s - Rest'·'r/s - Stress' 두 줄이 코드북에서는 부하 약물(Adenosine / Dobutamine)로 나뉘어 있다(CV00·CV01 등). 통계는 휴식·부하 촬영을 세고 코드북은 부하 약물을 가르는 것이라 뜻이 다르다 — 통계 사이트와 연결할 때 대응 방식을 정해야 한다.
+- 심근 SPECT 부하/휴식 줄(CV00·CV01 등)의 이름에 붙은 부하 약물(Adenosine / Dobutamine)은 원래 학회 통계의 휴식/부하 두 줄을 구분하려고 쓴 것이라 뜻이 맞지 않는다(휴식 줄은 약물과 무관). EDI 는 1.1 에서 바로잡았고, 이름·속성 구조는 다음 개정에서 다룬다 — 한 검사를 휴식+부하 두 청구로 나타내는 방식(EDI '+')을 포함해.
 - 코드의 본 검사 부분에 목적 ID 가 두 번 들어가고, 앞 촬영의 장비가 이름에 ID 로 들어간다. 이미 승인된 코드 모양이라 그대로 두었다.
 - 2021년 이후 새로 쓰이는 방사성의약품·보험 EDI 코드 변경은 아직 반영하지 않았다.
 
