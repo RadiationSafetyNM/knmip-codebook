@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KNMIP Codebook — 선량조사용 영상검사 분류 및 명칭</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --mute:#5d6b7c; --line:#dfe4ea; --accent:#1f6feb; --warn:#b25e00; --warnbg:#fff4e0; --ok:#1a7f4b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12161c; --card:#1b2129; --ink:#e6ebf1; --mute:#9aa7b6; --line:#2c3541; --accent:#6aa5ff; --warn:#ffb85c; --warnbg:#3a2c12; --ok:#5fd39a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; }
+  header, main { max-width:1200px; margin:0 auto; padding:16px; }
+  h1 { font-size:21px; margin:0 0 4px; } .sub { color:var(--mute); font-size:13px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin:14px 0 10px; }
+  select, input[type=search] { font:inherit; padding:7px 10px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  input[type=search] { flex:1 1 260px; min-width:0; }
+  nav button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:7px 14px; border-radius:8px; cursor:pointer; }
+  nav button[aria-selected=true] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .note { background:var(--warnbg); color:var(--warn); border-radius:8px; padding:8px 12px; font-size:13px; margin:0 0 10px; }
+  .note:empty { display:none; }
+  .wrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:720px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--mute); white-space:nowrap; position:sticky; top:0; background:var(--card); }
+  td.id { font-weight:700; white-space:nowrap; } td.code { font-family:ui-monospace,Consolas,monospace; font-size:12px; white-space:nowrap; color:var(--mute); }
+  .detail { font-size:12px; color:var(--mute); } .changed { color:var(--warn); } .retired { text-decoration:line-through; color:var(--mute); }
+  .links { font-size:13px; margin-top:12px; display:flex; flex-wrap:wrap; gap:6px 16px; } a { color:var(--accent); }
+  pre { white-space:pre-wrap; font:13px/1.6 inherit; margin:0; }
+  h2 { font-size:15px; margin:16px 0 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>KNMIP Codebook</h1>
+  <div class="sub">선량조사용 영상검사 분류 및 명칭 · 대한핵의학회 — 병원이 쓰는 검사명은 그대로 두고, 선량 자료를 모을 때 이 표준명칭으로 바꿉니다.</div>
+  <div class="bar">
+    <label>판본 <select id="ver" aria-label="판본"></select></label>
+    <input id="q" type="search" placeholder="검사명 · 방사성의약품 · 코드 · EDI 로 찾기" aria-label="찾기">
+    <nav id="tabs" role="tablist"></nav>
+  </div>
+</header>
+<main>
+  <p class="note" id="note"></p>
+  <div class="panel">
+    <p class="sub" id="count"></p>
+    <div class="wrap" id="view"></div>
+    <div class="links" id="links"></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const TABS = [["entries", "검사명칭"], ["attributes", "속성 표"], ["releases", "릴리스 노트"]];
+const SHEET_LABEL = { Radiopharmaceuticals: "방사성의약품", Region: "부위", Acquisition_Method: "영상획득방법", Purpose: "목적", Modality: "장비", Contrast: "조영제", Gating: "게이팅", Pharmaceuticals: "약물", Catheterization: "도뇨", View: "View (시리즈)", Sequence: "Sequence (시리즈)" };
+let tab = "entries", book = null, index = null, releases = "";
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+async function loadVersion(v) { book = await (await fetch(`data/v${v}.json`)).json(); render(); }
+function table(heads) { const t = el("table"), h = el("thead"), r = el("tr"), b = el("tbody"); for (const x of heads) r.appendChild(el("th", x)); h.appendChild(r); t.append(h, b); return [t, b]; }
+function render() {
+  const q = $("q").value.trim().toLowerCase(), view = $("view"); view.replaceChildren();
+  $("note").textContent = book.status === "승인" ? "" : `이 판본(${book.version})은 「${book.status}」 상태입니다. 승인된 판본은 ${index.current} 입니다.`;
+  for (const b of $("tabs").children) b.setAttribute("aria-selected", b.dataset.k === tab);
+  if (tab === "entries") {
+    const rows = book.entries.filter(e => !q || [e.knmip_id, e.name, e.code, e.edi, e.ksnm_statistics_name].some(x => (x || "").toLowerCase().includes(q)));
+    $("count").textContent = `판본 ${book.version} (${book.released} · ${book.status}) — 검사명칭 ${book.entries.length}개` + (q ? ` 중 ${rows.length}개` : "");
+    const [t, body] = table(["번호", "표준명칭", "코드", "EDI", "학회 통계 명칭"]);
+    for (const e of rows) {
+      const tr = el("tr");
+      tr.appendChild(el("td", e.knmip_id, "id"));
+      const n = el("td", null); n.appendChild(el("div", e.name, e.status === "retired" ? "retired" : ""));
+      if (e.status === "retired") n.appendChild(el("div", "폐기" + (e.replaced_by ? ` → ${e.replaced_by}` : ""), "detail"));
+      if (e.last_update_date) n.appendChild(el("div", `${e.last_update_date} 수정: ${e.last_update_reason}`, "detail changed"));
+      tr.appendChild(n);
+      tr.appendChild(el("td", e.code, "code")); tr.appendChild(el("td", e.edi || "", "detail")); tr.appendChild(el("td", e.ksnm_statistics_name || "", "detail"));
+      body.appendChild(tr);
+    }
+    view.appendChild(t);
+  } else if (tab === "attributes") {
+    let n = 0;
+    for (const [sheet, items] of Object.entries(book.attributes)) {
+      const rows = items.filter(i => !q || [i.name, i.id, i.Description].some(x => String(x || "").toLowerCase().includes(q)));
+      if (!rows.length) continue; n += rows.length;
+      view.appendChild(el("h2", `${SHEET_LABEL[sheet] || sheet} — ${rows.length}개`));
+      const [t, body] = table(["이름", "번호", "설명"]);
+      for (const i of rows) { const tr = el("tr"); tr.appendChild(el("td", i.name, "id")); tr.appendChild(el("td", i.id, "code")); tr.appendChild(el("td", i.Description || "", "detail")); body.appendChild(tr); }
+      view.appendChild(t);
+    }
+    $("count").textContent = `판본 ${book.version} — 속성 값 ${n}개` + (q ? " (찾은 것)" : "") + ". 검사명칭은 이 값들을 골라 조합합니다.";
+  } else {
+    $("count").textContent = "판본마다 바뀐 점 — 변경 목록에서 자동으로 만든 기록입니다.";
+    view.appendChild(el("pre", releases));
+  }
+  const links = $("links"); links.replaceChildren();
+  for (const [href, text] of [[`data/knmip_v${book.version}.csv`, `판본 ${book.version} 표 내려받기 (CSV)`], [`data/knmip_codebook_v${book.version}.json`, "전체 자료 (JSON)"], ["https://github.com/RadiationSafetyNM/knmip-codebook", "저장소 · 변경 기록"]]) { const a = el("a", text); a.href = href; links.appendChild(a); }
+}
+(async () => {
+  index = await (await fetch("data/index.json")).json();
+  releases = await (await fetch("RELEASES.md")).text();
+  for (const v of [...index.versions].reverse()) { const o = el("option", `${v.version} — ${v.status} (${v.released})`); o.value = v.version; if (v.version === index.current) o.selected = true; $("ver").appendChild(o); }
+  for (const [k, label] of TABS) { const b = el("button", label); b.dataset.k = k; b.setAttribute("role", "tab"); b.onclick = () => { tab = k; render(); }; $("tabs").appendChild(b); }
+  $("ver").onchange = () => loadVersion($("ver").value);
+  $("q").oninput = render;
+  loadVersion(index.current);
+})().catch(e => { $("count").textContent = "불러오지 못했습니다: " + e.message; });
+</script>
+</body>
+</html>

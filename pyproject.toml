@@ -1,0 +1,16 @@
+[project]
+name = "knmip"
+version = "1.1.0rc1"
+description = "KNMIP Codebook — 선량조사용 영상검사 분류 및 명칭 (대한핵의학회)"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+knmip = "knmip.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

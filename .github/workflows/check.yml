@@ -1,0 +1,31 @@
+name: check
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run pytest -q
+      - name: 공개한 판본 파일은 고치지 않는다
+        run: |
+          for tag in $(git tag --list 'v*' | grep -v -- '-'); do      # 시험판(-rc)은 승인 전이라 고칠 수 있음
+            v=${tag#v}; v=${v%%-*}; f=src/knmip/data/knmip_codebook_v$v.json
+            if git cat-file -e "$tag:$f" 2>/dev/null && ! git diff --quiet "$tag" HEAD -- "$f"; then
+              echo "::error::$f 는 $tag 로 공개된 판본입니다. 고치지 말고 다음 판본의 변경 목록에 적으세요."; exit 1
+            fi
+          done
+      - name: 태그 번호와 판본 파일이 맞는지
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          v=${GITHUB_REF_NAME#v}; v=${v%%-*}
+          test -f src/knmip/data/knmip_codebook_v$v.json || { echo "::error::판본 파일 knmip_codebook_v$v.json 이 없습니다"; exit 1; }
+      - name: 릴리스 노트가 변경 목록과 같은지
+        run: |
+          uv run python scripts/release.py 1.1
+          git diff --exit-code -- docs/RELEASES.md src/knmip/data/
