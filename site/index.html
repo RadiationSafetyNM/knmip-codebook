@@ -52,7 +52,7 @@
 const $ = id => document.getElementById(id);
 const TABS = [["entries", "검사명칭"], ["attributes", "속성 표"], ["releases", "릴리스 노트"], ["request", "등록 신청"]];
 // 접수함(Supabase). 여기 적는 키는 웹페이지용 공개 키다 — 표는 잠겨 있고, 신청 넣기·상태 보기 함수만 부를 수 있다.
-const INBOX_URL = "https://zakqygwcjugwuzyxqeul.supabase.co", INBOX_KEY = "";
+const INBOX_URL = "https://zakqygwcjugwuzyxqeul.supabase.co", INBOX_KEY = "sb_publishable_xPE-qmMcatSqt385QbRSlQ_3cLYNMWf";
 const RP_NAME = /^\[(\d{1,3}m?)([A-Z][a-z]?)\](\S.*)$/;
 async function rpc(name, body) {
   const r = await fetch(`${INBOX_URL}/rest/v1/rpc/${name}`, { method: "POST", headers: { apikey: INBOX_KEY, Authorization: "Bearer " + INBOX_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
