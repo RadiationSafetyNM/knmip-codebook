@@ -1,0 +1,1242 @@
+[
+ {
+  "st5Cd": "HC010",
+  "name": "뇌스캔",
+  "div": "다301",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 3,
+  "uses_2023": 2,
+  "uses_2024": 3
+ },
+ {
+  "st5Cd": "HC020",
+  "name": "방사성동위원소 뇌조조영술",
+  "div": "다302",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 457,
+  "uses_2023": 370,
+  "uses_2024": 297
+ },
+ {
+  "st5Cd": "HC040",
+  "name": "누낭스캔",
+  "div": "다304",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 1953,
+  "uses_2023": 1083,
+  "uses_2024": 1202
+ },
+ {
+  "st5Cd": "HC050",
+  "name": "침샘스캔",
+  "div": "다305",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 7162,
+  "uses_2023": 6629,
+  "uses_2024": 6081
+ },
+ {
+  "st5Cd": "HC061",
+  "name": "갑상선스캔",
+  "div": "다306가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 25264,
+  "uses_2023": 23098,
+  "uses_2024": 18784
+ },
+ {
+  "st5Cd": "HC062",
+  "name": "TSH자극스캔",
+  "div": "다306나",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 216,
+  "uses_2023": 154,
+  "uses_2024": 133
+ },
+ {
+  "st5Cd": "HC063",
+  "name": "T3 억제스캔",
+  "div": "다306다",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 20,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC071",
+  "name": "폐관류스캔",
+  "div": "다307가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 4861,
+  "uses_2023": 3949,
+  "uses_2024": 3660
+ },
+ {
+  "st5Cd": "HC073",
+  "name": "폐환기스캔-Tc99m DTPA",
+  "div": "다307나(1)",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 73,
+  "uses_2023": 67,
+  "uses_2024": 43
+ },
+ {
+  "st5Cd": "HC074",
+  "name": "폐환기스캔-Tc99m Technegas",
+  "div": "다307나(2)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 1072,
+  "uses_2023": 863,
+  "uses_2024": 855
+ },
+ {
+  "st5Cd": "HC075",
+  "name": "폐환기스캔-Xe133",
+  "div": "다307나(3)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC080",
+  "name": "심근스캔-안정상태(재주사실시)",
+  "div": "다308가(1)주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 125,
+  "uses_2023": 89,
+  "uses_2024": 53
+ },
+ {
+  "st5Cd": "HC081",
+  "name": "심근스캔-안정상태",
+  "div": "다308가(1)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 1190,
+  "uses_2023": 1388,
+  "uses_2024": 1195
+ },
+ {
+  "st5Cd": "HC082",
+  "name": "일회통과심장스캔-안정상태",
+  "div": "다308나(1)",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 294,
+  "uses_2023": 330,
+  "uses_2024": 309
+ },
+ {
+  "st5Cd": "HC083",
+  "name": "게이트심장혈액풀스캔-안정상태",
+  "div": "다308다(1)",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 7213,
+  "uses_2023": 8572,
+  "uses_2024": 7456
+ },
+ {
+  "st5Cd": "HC084",
+  "name": "심근스캔-운동부하",
+  "div": "다308가(2)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC085",
+  "name": "일회통과심장스캔-운동부하",
+  "div": "다308나(2)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC086",
+  "name": "게이트심장혈액풀스캔-운동부하",
+  "div": "다308다(2)",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC087",
+  "name": "심근스캔-약물부하",
+  "div": "다308가(3)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 1,
+  "uses_2023": 78,
+  "uses_2024": 68
+ },
+ {
+  "st5Cd": "HC088",
+  "name": "일회통과심장스캔-약물부하",
+  "div": "다308나(3)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC089",
+  "name": "게이트심장혈액풀스캔-약물부하",
+  "div": "다308다(3)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC111",
+  "name": "간스캔-적혈구",
+  "div": "다311가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 20,
+  "uses_2023": 34,
+  "uses_2024": 28
+ },
+ {
+  "st5Cd": "HC112",
+  "name": "간스캔-콜로이드",
+  "div": "다311나",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 360,
+  "uses_2023": 320,
+  "uses_2024": 232
+ },
+ {
+  "st5Cd": "HC120",
+  "name": "간담도스캔",
+  "div": "다312",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 6311,
+  "uses_2023": 6219,
+  "uses_2024": 5127
+ },
+ {
+  "st5Cd": "HC121",
+  "name": "간담도스캔-지연영상",
+  "div": "다312주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 739,
+  "uses_2023": 798,
+  "uses_2024": 805
+ },
+ {
+  "st5Cd": "HC130",
+  "name": "췌장스캔",
+  "div": "다313",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC141",
+  "name": "비장스캔-손상적혈구",
+  "div": "다314가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 83,
+  "uses_2023": 115,
+  "uses_2024": 141
+ },
+ {
+  "st5Cd": "HC142",
+  "name": "비장스캔-콜로이드",
+  "div": "다314나",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 51,
+  "uses_2023": 44,
+  "uses_2024": 54
+ },
+ {
+  "st5Cd": "HC151",
+  "name": "위장관통과검사-소장(대장)통과시간",
+  "div": "다315가",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 4,
+  "uses_2023": 28,
+  "uses_2024": 14
+ },
+ {
+  "st5Cd": "HC152",
+  "name": "위장관통과검사-위음식물통과검사(액체)",
+  "div": "다315나(1)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 133,
+  "uses_2023": 96,
+  "uses_2024": 51
+ },
+ {
+  "st5Cd": "HC153",
+  "name": "위장관통과검사-위음식물통과검사(고형음식)",
+  "div": "다315나(2)",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 1991,
+  "uses_2023": 1616,
+  "uses_2024": 1317
+ },
+ {
+  "st5Cd": "HC154",
+  "name": "위장관통과검사-식도통과검사(액체)",
+  "div": "다315다(1)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 371,
+  "uses_2023": 300,
+  "uses_2024": 240
+ },
+ {
+  "st5Cd": "HC155",
+  "name": "위장관통과검사-식도통과검사(고형음식)",
+  "div": "다315다(2)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 27,
+  "uses_2023": 55,
+  "uses_2024": 31
+ },
+ {
+  "st5Cd": "HC161",
+  "name": "장내출혈검사-적혈구",
+  "div": "다316가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 341,
+  "uses_2023": 359,
+  "uses_2024": 352
+ },
+ {
+  "st5Cd": "HC162",
+  "name": "장내출혈검사-콜로이드",
+  "div": "다316나",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 16,
+  "uses_2023": 16,
+  "uses_2024": 28
+ },
+ {
+  "st5Cd": "HC163",
+  "name": "장내출혈검사-적혈구(지연영상)",
+  "div": "다316가주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 81,
+  "uses_2023": 150,
+  "uses_2024": 204
+ },
+ {
+  "st5Cd": "HC164",
+  "name": "장내출혈검사-콜로이드(지연영상)",
+  "div": "다316나주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 2,
+  "uses_2023": 4,
+  "uses_2024": 8
+ },
+ {
+  "st5Cd": "HC170",
+  "name": "Meckel장게실스캔",
+  "div": "다317",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 330,
+  "uses_2023": 244,
+  "uses_2024": 161
+ },
+ {
+  "st5Cd": "HC181",
+  "name": "신장스캔",
+  "div": "다318가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 13980,
+  "uses_2023": 17408,
+  "uses_2024": 13654
+ },
+ {
+  "st5Cd": "HC182",
+  "name": "신장스캔-사구체여과율검사",
+  "div": "다318나",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 3442,
+  "uses_2023": 4071,
+  "uses_2024": 3381
+ },
+ {
+  "st5Cd": "HC183",
+  "name": "신장스캔-유효혈장유량검사",
+  "div": "다318다",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 470,
+  "uses_2023": 355,
+  "uses_2024": 266
+ },
+ {
+  "st5Cd": "HC184",
+  "name": "신장스캔-피질영상",
+  "div": "다318라",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 11867,
+  "uses_2023": 7305,
+  "uses_2024": 5537
+ },
+ {
+  "st5Cd": "HC186",
+  "name": "신장스캔(지연영상)",
+  "div": "다318가주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 1179,
+  "uses_2023": 1210,
+  "uses_2024": 922
+ },
+ {
+  "st5Cd": "HC190",
+  "name": "골스캔-부분",
+  "div": "다319나",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 1826,
+  "uses_2023": 1366,
+  "uses_2024": 1358
+ },
+ {
+  "st5Cd": "HC191",
+  "name": "골스캔-전신",
+  "div": "다319가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 351104,
+  "uses_2023": 430083,
+  "uses_2024": 441632
+ },
+ {
+  "st5Cd": "HC192",
+  "name": "골스캔-삼상",
+  "div": "다319라",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 8201,
+  "uses_2023": 6231,
+  "uses_2024": 4770
+ },
+ {
+  "st5Cd": "HC193",
+  "name": "골스캔-바늘구멍",
+  "div": "다319다",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 259,
+  "uses_2023": 124,
+  "uses_2024": 77
+ },
+ {
+  "st5Cd": "HC201",
+  "name": "골수스캔-콜로이드",
+  "div": "다320가",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 15,
+  "uses_2023": 15,
+  "uses_2024": 10
+ },
+ {
+  "st5Cd": "HC202",
+  "name": "골수스캔-백혈구(In111)",
+  "div": "다320나(1)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC203",
+  "name": "골수스캔-백혈구(Tc99m-HMPAO)",
+  "div": "다320나(2)",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 15,
+  "uses_2023": 5,
+  "uses_2024": 4
+ },
+ {
+  "st5Cd": "HC210",
+  "name": "고환스캔",
+  "div": "다321",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 57,
+  "uses_2023": 26,
+  "uses_2024": 30
+ },
+ {
+  "st5Cd": "HC220",
+  "name": "태반스캔",
+  "div": "다322",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC230",
+  "name": "림프신티그라피",
+  "div": "다323",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 21682,
+  "uses_2023": 31318,
+  "uses_2024": 30270
+ },
+ {
+  "st5Cd": "HC241",
+  "name": "방사성동위원소 정맥촬영술-상지정맥",
+  "div": "다324가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 30,
+  "uses_2023": 14,
+  "uses_2024": 1
+ },
+ {
+  "st5Cd": "HC242",
+  "name": "방사성동위원소 정맥촬영술-하지정맥",
+  "div": "다324나",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 44,
+  "uses_2023": 38,
+  "uses_2024": 26
+ },
+ {
+  "st5Cd": "HC250",
+  "name": "방사성동위원소 동맥촬영술",
+  "div": "다325",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 36,
+  "uses_2023": 47,
+  "uses_2024": 180
+ },
+ {
+  "st5Cd": "HC261",
+  "name": "염증스캔(Gallium67)",
+  "div": "다326가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC262",
+  "name": "염증스캔-백혈구(In111)",
+  "div": "다326나(1)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC263",
+  "name": "염증스캔-백혈구(Tc99m-HMPAO)",
+  "div": "다326나(2)",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 405,
+  "uses_2023": 459,
+  "uses_2024": 412
+ },
+ {
+  "st5Cd": "HC271",
+  "name": "종양스캔(Gallium67)",
+  "div": "다327가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC272",
+  "name": "종양스캔(Thallium201)",
+  "div": "다327나",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": 2,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC273",
+  "name": "종양스캔(I123-MIBG)",
+  "div": "다327다",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 1055,
+  "uses_2023": 917,
+  "uses_2024": 778
+ },
+ {
+  "st5Cd": "HC274",
+  "name": "종양스캔(I131-MIBG)",
+  "div": "다327라",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 61,
+  "uses_2023": 39,
+  "uses_2024": 37
+ },
+ {
+  "st5Cd": "HC275",
+  "name": "종양스캔(Tc99m-MIBI)",
+  "div": "다327마",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 2743,
+  "uses_2023": 2453,
+  "uses_2024": 2625
+ },
+ {
+  "st5Cd": "HC276",
+  "name": "종양스캔(In111-Octreotide)",
+  "div": "다327바",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 17,
+  "uses_2023": 12,
+  "uses_2024": 12
+ },
+ {
+  "st5Cd": "HC281",
+  "name": "I131전신스캔",
+  "div": "다328가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 12487,
+  "uses_2023": 12119,
+  "uses_2024": 6168
+ },
+ {
+  "st5Cd": "HC282",
+  "name": "TSH자극후전신스캔",
+  "div": "다328나",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 256,
+  "uses_2023": 700,
+  "uses_2024": 182
+ },
+ {
+  "st5Cd": "HC291",
+  "name": "뇌 단일광자전산화단층촬영(안정상태)",
+  "div": "다329가(1)",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 14768,
+  "uses_2023": 12795,
+  "uses_2024": 11679
+ },
+ {
+  "st5Cd": "HC292",
+  "name": "심근 단일광자전산화단층촬영-안정상태",
+  "div": "다329나(1)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 19391,
+  "uses_2023": 20052,
+  "uses_2024": 10676
+ },
+ {
+  "st5Cd": "HC293",
+  "name": "간 단일광자전산화단층촬영",
+  "div": "다329다",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 67,
+  "uses_2023": 717,
+  "uses_2024": 935
+ },
+ {
+  "st5Cd": "HC294",
+  "name": "신장 단일광자전산화단층촬영",
+  "div": "다329라",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 2683,
+  "uses_2023": 2669,
+  "uses_2024": 2095
+ },
+ {
+  "st5Cd": "HC295",
+  "name": "뼈 단일광자전산화단층촬영",
+  "div": "다329마",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 13465,
+  "uses_2023": 18246,
+  "uses_2024": 15026
+ },
+ {
+  "st5Cd": "HC296",
+  "name": "뇌 단일광자전산화단층촬영(약물부하)",
+  "div": "다329가(2)",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 7172,
+  "uses_2023": 6860,
+  "uses_2024": 6309
+ },
+ {
+  "st5Cd": "HC297",
+  "name": "심근 단일광자전산화단층촬영-운동부하",
+  "div": "다329나(2)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 264,
+  "uses_2023": 398,
+  "uses_2024": 337
+ },
+ {
+  "st5Cd": "HC298",
+  "name": "심근 단일광자전산화단층촬영-약물부하",
+  "div": "다329나(3)",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 18230,
+  "uses_2023": 19117,
+  "uses_2024": 9438
+ },
+ {
+  "st5Cd": "HC299",
+  "name": "폐 단일광자전산화단층촬영",
+  "div": "다329바",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 1303,
+  "uses_2023": 2013,
+  "uses_2024": 2232
+ },
+ {
+  "st5Cd": "HC301",
+  "name": "심근 단일광자전산화단층촬영-안정상태(재주사또는지연영상)",
+  "div": "다329나(1)주1",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 325,
+  "uses_2023": 284,
+  "uses_2024": 258
+ },
+ {
+  "st5Cd": "HC302",
+  "name": "심근 단일광자전산화단층촬영-안정상태(게이트방법)",
+  "div": "다329나(1)주2",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 18975,
+  "uses_2023": 20218,
+  "uses_2024": 23782
+ },
+ {
+  "st5Cd": "HC303",
+  "name": "심근 단일광자전산화단층촬영-안정상태(재주사또는지연영상)(게이트방법)",
+  "div": "다329나(1)주2",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 314,
+  "uses_2023": 817,
+  "uses_2024": 959
+ },
+ {
+  "st5Cd": "HC304",
+  "name": "심근 단일광자전산화단층촬영-운동부하(게이트방법)",
+  "div": "다329나(2)주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 2343,
+  "uses_2023": 1878,
+  "uses_2024": 1958
+ },
+ {
+  "st5Cd": "HC305",
+  "name": "심근 단일광자전산화단층촬영-약물부하(게이트방법)",
+  "div": "다329나(3)주",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 16935,
+  "uses_2023": 18188,
+  "uses_2024": 22255
+ },
+ {
+  "st5Cd": "HC311",
+  "name": "이뇨제신장스캔-이뇨제투여후",
+  "div": "다331가",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 631,
+  "uses_2023": 1172,
+  "uses_2024": 548
+ },
+ {
+  "st5Cd": "HC312",
+  "name": "이뇨제신장스캔-이뇨제투여전후",
+  "div": "다331나",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 4121,
+  "uses_2023": 4571,
+  "uses_2024": 4949
+ },
+ {
+  "st5Cd": "HC313",
+  "name": "이뇨제신장스캔-이뇨제투여후(지연영상)",
+  "div": "다331가주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 16,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC314",
+  "name": "이뇨제신장스캔-이뇨제투여전후(지연영상)",
+  "div": "다331나주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 318,
+  "uses_2023": 640,
+  "uses_2024": 704
+ },
+ {
+  "st5Cd": "HC321",
+  "name": "캅토프릴신장스캔-캅토프릴투여후",
+  "div": "다332가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 119,
+  "uses_2023": 48,
+  "uses_2024": 76
+ },
+ {
+  "st5Cd": "HC322",
+  "name": "캅토프릴신장스캔-캅토프릴투여전후",
+  "div": "다332나",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 34,
+  "uses_2023": 12,
+  "uses_2024": 14
+ },
+ {
+  "st5Cd": "HC323",
+  "name": "캅토프릴신장스캔-캅토프릴투여후(지연영상)",
+  "div": "다332가주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC324",
+  "name": "캅토프릴신장스캔-캅토프릴투여전후(지연영상)",
+  "div": "다332나주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": 1,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HC330",
+  "name": "방사성동위원소 배뇨방광촬영술",
+  "div": "다333",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 77,
+  "uses_2023": 64,
+  "uses_2024": 40
+ },
+ {
+  "st5Cd": "HC341",
+  "name": "골밀도검사[재료대포함]-양방사선(광자) 골밀도검사(1부위)",
+  "div": "다334가(1)",
+  "category": "골밀도(따로)",
+  "in_codebook": true,
+  "uses_2019": 92393,
+  "uses_2023": 79050,
+  "uses_2024": 80065
+ },
+ {
+  "st5Cd": "HC342",
+  "name": "골밀도검사[재료대포함]-양방사선(광자) 골밀도검사(2부위이상)",
+  "div": "다334가(2)",
+  "category": "골밀도(따로)",
+  "in_codebook": false,
+  "uses_2019": 1963642,
+  "uses_2023": 2708994,
+  "uses_2024": 2840267
+ },
+ {
+  "st5Cd": "HC343",
+  "name": "골밀도검사[재료대포함]-정량적 전산화단층골밀도검사-QCT",
+  "div": "다334나(1)",
+  "category": "골밀도(따로)",
+  "in_codebook": false,
+  "uses_2019": 77183,
+  "uses_2023": 48741,
+  "uses_2024": 46547
+ },
+ {
+  "st5Cd": "HC344",
+  "name": "골밀도검사[재료대포함]-기타 방법에 의한 것",
+  "div": "다334라",
+  "category": "골밀도(따로)",
+  "in_codebook": false,
+  "uses_2019": 80117,
+  "uses_2023": 49907,
+  "uses_2024": 43869
+ },
+ {
+  "st5Cd": "HC345",
+  "name": "골밀도검사[재료대포함]-방사선흡수측정기방식",
+  "div": "다334다",
+  "category": "골밀도(따로)",
+  "in_codebook": false,
+  "uses_2019": 1580,
+  "uses_2023": 242,
+  "uses_2024": 201
+ },
+ {
+  "st5Cd": "HC346",
+  "name": "골밀도검사[재료대포함]-정량적 전산화단층골밀도검사-PQCT",
+  "div": "다334나(2)",
+  "category": "골밀도(따로)",
+  "in_codebook": false,
+  "uses_2019": 901,
+  "uses_2023": 169,
+  "uses_2024": 85
+ },
+ {
+  "st5Cd": "HK010",
+  "name": "양전자방출단층촬영-토르소_F-18 FDG",
+  "div": "다339가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 150259,
+  "uses_2023": 223683,
+  "uses_2024": 218531
+ },
+ {
+  "st5Cd": "HK020",
+  "name": "양전자방출단층촬영-심근_F-18 FDG",
+  "div": "다339나",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 405,
+  "uses_2023": 306,
+  "uses_2024": 231
+ },
+ {
+  "st5Cd": "HK030",
+  "name": "양전자방출단층촬영-뇌_C-11 메치오닌",
+  "div": "다339다",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": "ERR",
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HK040",
+  "name": "양전자방출단층촬영-전신_F-18 FDG",
+  "div": "다339라",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": null,
+  "uses_2023": 11279,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HK050",
+  "name": "양전자방출단층촬영-부분_C-11 메치오닌",
+  "div": "다339마",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 384,
+  "uses_2023": null,
+  "uses_2024": 781
+ },
+ {
+  "st5Cd": "HK060",
+  "name": "양전자방출단층촬영-토르소 또는 전신촬영 후 재주사 없이 특정부위를 추가 촬영_F-18 FDG",
+  "div": "다339바",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HX301",
+  "name": "뇌실단락검사",
+  "div": "더301",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HX303",
+  "name": "장위식도역류검사",
+  "div": "더303",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": 22
+ },
+ {
+  "st5Cd": "HX305",
+  "name": "레이노드스캔",
+  "div": "더305",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 1215,
+  "uses_2023": 926,
+  "uses_2024": 802
+ },
+ {
+  "st5Cd": "HX306",
+  "name": "동정맥단락폐관류스캔",
+  "div": "더306",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 140,
+  "uses_2023": 446,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HX307",
+  "name": "부신피질스캔",
+  "div": "더307",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 21,
+  "uses_2023": null,
+  "uses_2024": 56
+ },
+ {
+  "st5Cd": "HX308",
+  "name": "전신혈액풀스캔",
+  "div": "더308",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 318,
+  "uses_2023": 216,
+  "uses_2024": 144
+ },
+ {
+  "st5Cd": "HX309",
+  "name": "전신혈액풀 단일광자전산화단층촬영",
+  "div": "더309",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 55,
+  "uses_2023": 46,
+  "uses_2024": 43
+ },
+ {
+  "st5Cd": "HX311",
+  "name": "염증 단일광자전산화단층촬영",
+  "div": "더311",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 39,
+  "uses_2023": 415,
+  "uses_2024": 120
+ },
+ {
+  "st5Cd": "HX401",
+  "name": "체내(체표면)선량측정",
+  "div": "더401",
+  "category": "제외: 방사선치료 정도관리",
+  "in_codebook": false,
+  "uses_2019": 12447,
+  "uses_2023": 19368,
+  "uses_2024": 3727
+ },
+ {
+  "st5Cd": "HY302",
+  "name": "부갑상선스캔(Tc-99m",
+  "div": "더302가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 53,
+  "uses_2023": 59,
+  "uses_2024": 44
+ },
+ {
+  "st5Cd": "HY303",
+  "name": "부갑상선스캔(Tc-99m MIBI 스캔)",
+  "div": "더302나",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 2328,
+  "uses_2023": null,
+  "uses_2024": 2758
+ },
+ {
+  "st5Cd": "HY304",
+  "name": "위장관단백소실검사",
+  "div": "더304",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 1,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HY305",
+  "name": "위장관단백소실검사-지연영상",
+  "div": "더304주",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HY310",
+  "name": "종양 단일광자전산화단층촬영(Gallium67)",
+  "div": "더310가",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HY311",
+  "name": "종양 단일광자전산화단층촬영(Thallium201)",
+  "div": "더310나",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": null,
+  "uses_2023": null,
+  "uses_2024": null
+ },
+ {
+  "st5Cd": "HY312",
+  "name": "종양 단일광자전산화단층촬영(Tc99m-MIBI)",
+  "div": "더310다",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 1092,
+  "uses_2023": 1852,
+  "uses_2024": 1803
+ },
+ {
+  "st5Cd": "HY313",
+  "name": "종양 단일광자전산화단층촬영(In111-Octreotide)",
+  "div": "더310라",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 27,
+  "uses_2023": 19,
+  "uses_2024": 34
+ },
+ {
+  "st5Cd": "HY314",
+  "name": "종양 단일광자전산화단층촬영(I123-MIBG)",
+  "div": "더310마",
+  "category": "핵의학 영상",
+  "in_codebook": true,
+  "uses_2019": 3279,
+  "uses_2023": 3443,
+  "uses_2024": 2114
+ },
+ {
+  "st5Cd": "HY402",
+  "name": "조사면 검교정(필름 검교정)",
+  "div": "더402가",
+  "category": "제외: 방사선치료 정도관리",
+  "in_codebook": false,
+  "uses_2019": 311,
+  "uses_2023": 5,
+  "uses_2024": 31
+ },
+ {
+  "st5Cd": "HY404",
+  "name": "조사면 검교정(전기적영상 검교정)-2차원",
+  "div": "더402나(1)",
+  "category": "제외: 방사선치료 정도관리",
+  "in_codebook": false,
+  "uses_2019": 15277,
+  "uses_2023": 6516,
+  "uses_2024": 4163
+ },
+ {
+  "st5Cd": "HY405",
+  "name": "조사면 검교정(전기적영상 검교정)-3차원",
+  "div": "더402나(2)",
+  "category": "제외: 방사선치료 정도관리",
+  "in_codebook": false,
+  "uses_2019": 2651,
+  "uses_2023": 752,
+  "uses_2024": 1345
+ },
+ {
+  "st5Cd": "HZ201",
+  "name": "I-123 FP-CIT 뇌 단일광자단층촬영",
+  "div": "다329-1",
+  "category": "핵의학 영상",
+  "in_codebook": false,
+  "uses_2019": 92,
+  "uses_2023": null,
+  "uses_2024": 1
+ }
+]
