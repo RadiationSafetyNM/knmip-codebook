@@ -3,6 +3,10 @@
 접수함은 Supabase 의 표 knmip_requests 다(정본은 이 저장소, 접수함에는 신청과 처리 상태만).
 관리자 PC 의 환경 변수: KNMIP_SUPABASE_URL · KNMIP_SUPABASE_SECRET_KEY (서버 키 — 저장소·웹페이지에 넣지 않는다).
 
+회원(신청 자격): 아이디·비밀번호만. 회원이 아이디를 적어 관리자에게 메일로 승인을 요청하면 members → member-approve.
+메일의 개인정보는 기록하지 않는다. 퇴출할 때만 그 메일 주소를 해시로 남겨(member-ban --email) 같은 주소의 재가입 요청을
+알아본다(member-approve --email 이 대조). 승인·퇴출 뒤 요청 메일은 지운다.
+
 흐름: list → review <접수번호> → approve | reject → changes --version X (승인된 것들을 모아 변경 목록 파일)
       → scripts/release.py X 로 새 판본 → merged --version X (접수함에 반영 판본 표시)
 """
@@ -85,3 +89,45 @@ def mark_merged(version: str) -> int:
     for rid in ch.get("requests", []):
         _call("PATCH", f"knmip_requests?id=eq.{rid}", {"status": "merged", "released_in": version})
     return len(ch.get("requests", []))
+
+
+# ── 회원 ───────────────────────────────────────────────────────────────────────────────
+def email_hash(email: str) -> str:
+    import hashlib
+    return hashlib.sha256(email.strip().lower().encode()).hexdigest()
+
+
+def members(status: str | None = None) -> list[dict]:
+    q = "knmip_members?select=username,status,created_at,approved_at,banned_at,ban_reason,last_login&order=created_at"
+    return _call("GET", q + (f"&status=eq.{status}" if status else ""))
+
+
+def _member(username: str) -> dict:
+    got = _call("GET", f"knmip_members?select=username,status&username=eq.{username.strip().lower()}")
+    if not got:
+        raise ValueError(f"아이디 {username!r} 이(가) 없습니다")
+    return got[0]
+
+
+def approve_member(username: str, email: str | None = None) -> None:
+    m = _member(username)
+    if email and _call("GET", f"knmip_banned_emails?select=email_hash&email_hash=eq.{email_hash(email)}"):
+        raise ValueError("퇴출한 사람의 메일 주소입니다 — 승인하지 않았습니다")
+    if m["status"] == "banned":
+        raise ValueError("퇴출된 아이디입니다 — 먼저 member-unban")
+    _call("PATCH", f"knmip_members?username=eq.{m['username']}",
+          {"status": "active", "approved_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+
+
+def ban_member(username: str, reason: str | None = None, email: str | None = None) -> None:
+    m = _member(username)
+    _call("PATCH", f"knmip_members?username=eq.{m['username']}",
+          {"status": "banned", "banned_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ban_reason": reason})
+    _call("DELETE", f"knmip_sessions?username=eq.{m['username']}")
+    if email:
+        _call("POST", "knmip_banned_emails", {"email_hash": email_hash(email)}, prefer="resolution=ignore-duplicates")
+
+
+def unban_member(username: str) -> None:
+    m = _member(username)
+    _call("PATCH", f"knmip_members?username=eq.{m['username']}", {"status": "active", "banned_at": None, "ban_reason": None})

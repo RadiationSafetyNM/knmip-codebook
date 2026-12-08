@@ -95,11 +95,32 @@ def run(args) -> int:
 def _inbox(args, inbox) -> int:
     act = args.value or "list"
     label = {"received": "접수", "approved": "승인", "rejected": "반려", "merged": "반영"}
+    if act == "members":
+        got = inbox.members()
+        for m in got:
+            print(f"{m['username']:20} {m['status']:8} 가입 {m['created_at'][:10]}"
+                  + (f" · 승인 {m['approved_at'][:10]}" if m.get("approved_at") else "")
+                  + (f" · 퇴출 {m['banned_at'][:10]} ({m.get('ban_reason') or ''})" if m.get("banned_at") else ""))
+        print(f"회원 {len(got)}명 (승인 대기 {sum(m['status'] == 'pending' for m in got)}명)")
+        return 0
+    if act in ("member-approve", "member-ban", "member-unban"):
+        if not args.user:
+            raise ValueError("--user 아이디 가 필요합니다")
+        if act == "member-approve":
+            inbox.approve_member(args.user, args.email)
+            print(f"{args.user} 승인했습니다. 요청 메일은 지우세요(개인정보를 남기지 않음).")
+        elif act == "member-ban":
+            inbox.ban_member(args.user, args.note, args.email)
+            print(f"{args.user} 퇴출했습니다" + (" — 메일 주소는 해시로만 남겼습니다." if args.email else "."))
+        else:
+            inbox.unban_member(args.user)
+            print(f"{args.user} 퇴출을 풀었습니다.")
+        return 0
     if act == "list":
         got = inbox.rows()
         for r in got:
             p = r["payload"]
-            print(f"{r['id'][:8]}  {r['created_at'][:10]}  {label[r['status']]:3} {r['site']}  "
+            print(f"{r['id'][:8]}  {r['created_at'][:10]}  {label[r['status']]:3} {r['site']}  {r.get('submitter') or '-'}  "
                   f"의약품 {len(p.get('attributes', []))} · 검사명 {len(p.get('entries', []))}"
                   + (f"  → {r['released_in']}" if r.get("released_in") else ""))
         print(f"신청 {len(got)}건 (처리 전 {sum(r['status'] == 'received' for r in got)}건)")
@@ -109,7 +130,7 @@ def _inbox(args, inbox) -> int:
             raise ValueError("--id 접수번호 가 필요합니다")
         row = inbox.find(args.id)
         rv = inbox.review(row)
-        print(f"{row['site']} · {row.get('contact') or '연락처 없음'} · 기준 판본 {row.get('based_on')}")
+        print(f"{row['site']} · 신청 회원 {row.get('submitter') or '-'} · 기준 판본 {row.get('based_on')}")
         for i in rv["items"]:
             print(f"  {i['verdict']:8} {'의약품' if i['kind'] == 'rp' else '검사명'}  {i['name']}  {i['note']}")
         print("→ 승인 가능" if rv["approvable"] else "→ 사람이 확인해야 함")
@@ -135,7 +156,7 @@ def _inbox(args, inbox) -> int:
     if act == "merged":
         print(f"반영 표시 {inbox.mark_merged(args.version)}건")
         return 0
-    raise ValueError("inbox 뒤에는 list · review · approve · reject · changes · merged")
+    raise ValueError("inbox 뒤에는 list · review · approve · reject · changes · merged · members · member-approve · member-ban · member-unban")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -151,6 +172,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--contact", help="request: 담당자 연락처")
     p.add_argument("--find", help="values: 이 글자가 들어간 값만")
     p.add_argument("--id", help="inbox: 접수 번호(앞 몇 글자)")
+    p.add_argument("--user", help="inbox member-*: 회원 아이디")
+    p.add_argument("--email", help="inbox member-approve: 퇴출자 대조용 / member-ban: 퇴출자 목록에 해시로 남김 (원래 주소는 저장 안 함)")
     p.add_argument("--note", help="inbox approve·reject: 신청자에게 보일 메모")
     p.add_argument("--version", help="inbox changes·merged: 만들 판본")
     p.add_argument("--based-on", help="inbox changes: 기준 판본(기본 = 가장 최근)")
