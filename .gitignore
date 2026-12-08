@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.egg-info/
+site/_build/
+knmip_local.json
+uv.lock
