@@ -34,7 +34,11 @@ HIDE3, HIDE1 = {"uuu", "xxx", "nnn"}, {"s", "u", "x", "n"}
 def load(version: str = CURRENT) -> dict:
     with resources.files("knmip").joinpath(f"data/knmip_codebook_v{version}.json").open(encoding="utf-8") as f:
         book = json.load(f)
-    # 엑셀 VLOOKUP 처럼 대소문자를 가리지 않고 첫 번째로 맞는 줄을 쓴다
+    return index(book)
+
+
+def index(book: dict) -> dict:
+    """속성 이름 → ID 찾기 표를 (다시) 만든다. 엑셀 VLOOKUP 처럼 대소문자를 가리지 않고 첫 번째로 맞는 줄을 쓴다."""
     book["_ids"] = {}
     for sheet, items in book["attributes"].items():
         table = book["_ids"].setdefault(sheet, {})

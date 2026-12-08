@@ -52,8 +52,23 @@ knmip update                                        # 새 판본을 받은 뒤 �
 - 표기만 다른 같은 이름은 중복으로 막고, 비슷한 이름은 경고로 알립니다.
 - 신청 파일에는 병원 이름, 담당자 연락처, 임시 항목, 병원 검사명만 들어갑니다. 환자 정보는 없습니다.
 
+신청 파일은 조회 웹페이지의 「등록 신청」에서 제출하고, 접수 번호로 처리 상태를 볼 수 있습니다(준비 중).
+
 중앙에서는 같은 검사를 다시 돌립니다(`knmip review request.json`). 중복과 오류가 없으면 승인 가능으로 판정되고,
 승인된 항목은 변경 목록이 되어 다음 판본에 들어갑니다.
+
+## 관리자: 신청 처리
+
+접수함은 Supabase 표 `knmip_requests` 입니다(`supabase/` 의 SQL). 정본은 이 저장소이고 접수함에는 신청과 처리 상태만 있습니다.
+관리자 PC 에 환경 변수 `KNMIP_SUPABASE_URL` · `KNMIP_SUPABASE_SECRET_KEY` 를 두고:
+
+```
+knmip inbox                         # 신청 목록
+knmip inbox review --id 접수번호    # 검사 (ok · exists · similar · error)
+knmip inbox approve --id 접수번호   # 승인 (승인 가능 판정만) / reject --note 사유
+knmip inbox changes --version 1.2   # 승인된 신청을 모아 변경 목록 파일로
+uv run python scripts/release.py 1.2 && knmip inbox merged --version 1.2
+```
 
 ## 설치
 

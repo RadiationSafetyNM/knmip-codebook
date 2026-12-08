@@ -37,6 +37,13 @@ def run(args) -> int:
                 desc = str(it.get("Description", "")).replace("\n", " ")[:60]
                 print(f"  {it['name']:34} {it['id']:5}{mark}{'  — ' + desc if desc else ''}")
         return 0
+    if a == "inbox":                        # 관리자: 웹으로 들어온 신청 처리
+        from . import inbox
+        try:
+            return _inbox(args, inbox)
+        except ValueError as exc:
+            print("안 됩니다:", exc)
+            return 1
     if a == "review":                       # 중앙: 신청 파일 검사
         rv = kl.review(kl.read(args.value), book)
         for i in rv["items"]:
@@ -85,9 +92,55 @@ def run(args) -> int:
 
 
 
+def _inbox(args, inbox) -> int:
+    act = args.value or "list"
+    label = {"received": "접수", "approved": "승인", "rejected": "반려", "merged": "반영"}
+    if act == "list":
+        got = inbox.rows()
+        for r in got:
+            p = r["payload"]
+            print(f"{r['id'][:8]}  {r['created_at'][:10]}  {label[r['status']]:3} {r['site']}  "
+                  f"의약품 {len(p.get('attributes', []))} · 검사명 {len(p.get('entries', []))}"
+                  + (f"  → {r['released_in']}" if r.get("released_in") else ""))
+        print(f"신청 {len(got)}건 (처리 전 {sum(r['status'] == 'received' for r in got)}건)")
+        return 0
+    if act in ("review", "approve", "reject"):
+        if not args.id:
+            raise ValueError("--id 접수번호 가 필요합니다")
+        row = inbox.find(args.id)
+        rv = inbox.review(row)
+        print(f"{row['site']} · {row.get('contact') or '연락처 없음'} · 기준 판본 {row.get('based_on')}")
+        for i in rv["items"]:
+            print(f"  {i['verdict']:8} {'의약품' if i['kind'] == 'rp' else '검사명'}  {i['name']}  {i['note']}")
+        print("→ 승인 가능" if rv["approvable"] else "→ 사람이 확인해야 함")
+        if act == "approve":
+            if not rv["approvable"]:
+                raise ValueError("승인 가능 판정이 아닌 신청은 승인할 수 없습니다(신청자에게 고쳐 다시 내도록 안내)")
+            inbox.decide(row, "approved", args.note)
+            print("승인했습니다 — `knmip inbox changes --version X` 로 변경 목록에 넣으세요.")
+        elif act == "reject":
+            inbox.decide(row, "rejected", args.note)
+            print("반려했습니다.")
+        return 0
+    if act == "changes":
+        if not args.version:
+            raise ValueError("--version 이 필요합니다")
+        ch = inbox.changes(args.version, args.based_on, args.group)
+        if not ch["changes"]:
+            print("승인된 신청에 새로 넣을 것이 없습니다.")
+            return 0
+        print(f"변경 {len(ch['changes'])}개(신청 {len(ch['requests'])}건) → {inbox.write_changes(ch)}")
+        print(f"다음: VERSIONS 에 {args.version} 추가 → uv run python scripts/release.py {args.version} → knmip inbox merged --version {args.version}")
+        return 0
+    if act == "merged":
+        print(f"반영 표시 {inbox.mark_merged(args.version)}건")
+        return 0
+    raise ValueError("inbox 뒤에는 list · review · approve · reject · changes · merged")
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="knmip", description="KNMIP Codebook — 찾기, 병원의 임시 의약품·검사명 만들기, 등록 신청")
-    p.add_argument("action", choices=["find", "values", "new-rp", "new-exam", "check", "request", "review", "update"])
+    p.add_argument("action", choices=["find", "values", "new-rp", "new-exam", "check", "request", "review", "update", "inbox"])
     p.add_argument("value", nargs="?", help="find: 찾을 글자 · values: 속성(rp·region·modality·purpose·acquisition·contrast …) [찾을 글자는 --find] · new-rp: 의약품 이름 · request: 나올 파일 · review: 신청 파일")
     p.add_argument("--file", default="knmip_local.json", help="이 병원의 임시 목록 파일")
     p.add_argument("--site", help="병원을 가리는 짧은 이름(임시 목록을 처음 만들 때)")
@@ -97,6 +150,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--local-name", action="append", default=[], help="new-exam: 이 병원에서 쓰는 검사명(여러 번 가능)")
     p.add_argument("--contact", help="request: 담당자 연락처")
     p.add_argument("--find", help="values: 이 글자가 들어간 값만")
+    p.add_argument("--id", help="inbox: 접수 번호(앞 몇 글자)")
+    p.add_argument("--note", help="inbox approve·reject: 신청자에게 보일 메모")
+    p.add_argument("--version", help="inbox changes·merged: 만들 판본")
+    p.add_argument("--based-on", help="inbox changes: 기준 판본(기본 = 가장 최근)")
+    p.add_argument("--group", help="inbox changes: PET 이 아닌 새 검사의 통계 분류 머리 글자(CV·GI …)")
     return run(p.parse_args(argv))
 
 
