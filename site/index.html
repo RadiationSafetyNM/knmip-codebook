@@ -28,6 +28,23 @@
   .links { font-size:13px; margin-top:12px; display:flex; flex-wrap:wrap; gap:6px 16px; } a { color:var(--accent); }
   pre { white-space:pre-wrap; font:13px/1.6 inherit; margin:0; }
   h2 { font-size:15px; margin:16px 0 6px; }
+  /* 통계 탭 — 계열 색은 한 가지(검사군마다 따로 그린 작은 그림이라 범례가 필요 없음) */
+  :root { --s1:#257de0; --grid:#e6e9ee; }
+  @media (prefers-color-scheme: dark) { :root { --s1:#338ced; --grid:#2a323c; } }
+  .ctl { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:8px 0; font-size:14px; }
+  .tile { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; margin:6px 0 4px; }
+  .tile b { font-size:26px; } .up { color:var(--ok); } .down { color:var(--warn); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+  .mini { border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; background:var(--card); }
+  .mini:hover, .mini[aria-pressed=true] { border-color:var(--s1); }
+  .mini .t { font-size:13px; font-weight:700; } .mini .v { font-size:12px; color:var(--mute); }
+  .chart { position:relative; } .chart svg { display:block; width:100%; height:auto; overflow:visible; }
+  .chart text { fill:var(--mute); font-size:10px; }
+  .tip { position:absolute; pointer-events:none; background:var(--ink); color:var(--card); font-size:12px; padding:3px 7px; border-radius:6px; white-space:nowrap; transform:translate(-50%,-110%); display:none; }
+  td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  td .share { color:var(--mute); font-size:11px; margin-left:4px; }
+  tr.pick { cursor:pointer; } tr.pick:hover td { background:var(--bg); }
+  details summary { cursor:pointer; color:var(--accent); font-size:13px; margin:8px 0; }
 </style>
 </head>
 <body>
@@ -50,7 +67,7 @@
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const TABS = [["entries", "검사명칭"], ["attributes", "속성 표"], ["releases", "릴리스 노트"], ["request", "등록 신청"]];
+const TABS = [["entries", "검사명칭"], ["attributes", "속성 표"], ["releases", "릴리스 노트"], ["request", "등록 신청"], ["stats", "통계 (회원)"]];
 // 접수함(Supabase). 여기 적는 키는 웹페이지용 공개 키다 — 표는 잠겨 있고, 신청 넣기·상태 보기 함수만 부를 수 있다.
 const INBOX_URL = "https://zakqygwcjugwuzyxqeul.supabase.co", INBOX_KEY = "sb_publishable_xPE-qmMcatSqt385QbRSlQ_3cLYNMWf";
 const RP_NAME = /^\[(\d{1,3}m?)([A-Z][a-z]?)\](\S.*)$/;
@@ -61,12 +78,12 @@ async function rpc(name, body) {
   return j;
 }
 const SHEET_LABEL = { Radiopharmaceuticals: "방사성의약품", Region: "부위", Acquisition_Method: "영상획득방법", Purpose: "목적", Modality: "장비", Contrast: "조영제", Gating: "게이팅", Pharmaceuticals: "약물", Catheterization: "도뇨", View: "View (시리즈)", Sequence: "Sequence (시리즈)" };
-let tab = "entries", book = null, index = null, releases = "";
+let tab = "entries", book = null, index = null, releases = "", gen = 0;
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 async function loadVersion(v) { book = await (await fetch(`data/v${v}.json`)).json(); render(); }
 function table(heads) { const t = el("table"), h = el("thead"), r = el("tr"), b = el("tbody"); for (const x of heads) r.appendChild(el("th", x)); h.appendChild(r); t.append(h, b); return [t, b]; }
 function render() {
-  const q = $("q").value.trim().toLowerCase(), view = $("view"); view.replaceChildren();
+  const q = $("q").value.trim().toLowerCase(), view = $("view"); view.replaceChildren(); gen++;
   $("note").textContent = book.status === "승인" ? "" : `이 판본(${book.version})은 「${book.status}」 상태입니다. 승인된 판본은 ${index.current} 입니다.`;
   for (const b of $("tabs").children) b.setAttribute("aria-selected", b.dataset.k === tab);
   if (tab === "entries") {
@@ -98,6 +115,9 @@ function render() {
   } else if (tab === "request") {
     $("count").textContent = "코드북에 없는 방사성의약품·검사명을 등록 신청합니다(승인된 회원만). 환자 정보는 넣지 않습니다.";
     renderRequest(view);
+  } else if (tab === "stats") {
+    $("count").textContent = "건강보험 급여 청구로 본 핵의학 검사 통계(심평원, 2010년~). 승인된 회원만 봅니다. 찾기 칸은 아래 코드 표를 거릅니다.";
+    renderStats(view, q);
   } else {
     $("count").textContent = "판본마다 바뀐 점 — 변경 목록에서 자동으로 만든 기록입니다.";
     view.appendChild(el("pre", releases));
@@ -113,21 +133,29 @@ const store = { get() { try { return sessionStorage.getItem("knmip_token"); } ca
                 set(t) { try { t ? sessionStorage.setItem("knmip_token", t) : sessionStorage.removeItem("knmip_token"); } catch (e) {} } };
 const field = (ph, type) => { const i = el("input"); i.type = type || "text"; i.placeholder = ph; i.setAttribute("aria-label", ph); i.autocomplete = type === "password" ? "current-password" : "username"; i.style.cssText = "font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);width:min(320px,100%);margin:4px 8px 4px 0;background:var(--card);color:var(--ink)"; return i; };
 const button = (t, plain) => { const b = el("button", t); b.style.cssText = plain ? "font:inherit;border:none;background:none;color:var(--accent);cursor:pointer;text-decoration:underline;padding:0;margin-right:12px" : "font:inherit;padding:7px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:4px 8px 4px 0"; return b; };
-async function renderRequest(view) {
+// 회원 확인(등록 신청·통계 공용): 로그인 안 했으면 로그인 화면, 승인 대기면 안내를 그리고 null. 승인 회원이면 {me, token}.
+async function member(view) {
   const p = (text, cls) => { const e = el("p", text, cls || "sub"); view.appendChild(e); return e; };
-  if (!INBOX_KEY) { p("접수 창구를 준비하고 있습니다.", "note"); return; }
-  const token = store.get();
+  if (!INBOX_KEY) { p("회원 창구를 준비하고 있습니다.", "note"); return null; }
+  const token = store.get(), g = gen;
   let me = null;
   if (token) { try { me = (await rpc("knmip_me", { token }))[0]; } catch (e) { store.set(null); } }
-  if (!me) return renderAuth(view);
+  if (g !== gen) return null;                                   // 그사이 다른 탭으로 옮겼으면 그리지 않는다
+  if (!me) { renderAuth(view); return null; }
   view.appendChild(el("h2", `회원 ${me.username}`));
-  const out = button("로그아웃", true); out.onclick = async () => { try { await rpc("knmip_logout", { token }); } catch (e) {} store.set(null); render(); };
+  const out = button("로그아웃", true); out.onclick = async () => { try { await rpc("knmip_logout", { token }); } catch (e) {} store.set(null); nm = null; render(); };
   view.appendChild(out);
   if (me.status !== "active") {
-    p("관리자 승인을 기다리고 있습니다. 승인되면 신청할 수 있습니다.", "note");
+    p("관리자 승인을 기다리고 있습니다. 승인되면 등록 신청과 통계를 이용할 수 있습니다.", "note");
     p(`승인 요청: 관리자에게 메일로 아이디(${me.username})만 알려 주세요. ${ADMIN_CONTACT ? "보낼 곳: " + ADMIN_CONTACT : "보낼 곳은 학회 안내를 따릅니다."} 관리자는 메일의 개인정보를 기록하지 않고, 승인 뒤 메일을 지웁니다. 30일 안에 승인되지 않은 가입은 지워집니다.`);
-    return;
+    return null;
   }
+  return { me, token };
+}
+async function renderRequest(view) {
+  const m = await member(view);
+  if (!m) return;
+  const token = m.token;
   view.appendChild(el("h2", "신청 방법"));
   const ol = el("ol"); ol.className = "sub";
   for (const t of ["병원 PC 에서 규칙대로 임시 방사성의약품·검사명을 만듭니다 (nmdose 화면의 「임시 등록」, 또는 knmip new-rp · new-exam).", "신청 파일을 만듭니다 (nmdose 「등록 신청 파일 내려받기」, 또는 knmip request).", "아래에서 그 파일을 고르고 제출합니다.", "관리자가 검사해 중복·오류가 없으면 다음 판본에 반영됩니다."]) ol.appendChild(el("li", t));
@@ -182,6 +210,207 @@ async function renderRequest(view) {
   }
   listMine();
 }
+// ── 통계(회원 전용): 심평원 진료행위 통계를 검사군·요양기관 종별·코드로 ─────────────────────────────
+// 자료는 nmstat_data(token) 한 번으로 받아(약 300 KB) 이 탭에서만 메모리에 둔다. 저장하지 않는다.
+const INST = ["상급종합병원", "종합병원", "병원급", "의원급", "보건기관등"];
+const METRIC = { uses: ["시행 횟수", "회"], patients: ["환자 수", "명"], amount_k: ["진료금액", "억 원"] };
+const BMD = "골밀도";
+let nm = null, nmView = { metric: "uses", year: null, grp: null, open: null };
+function prepStats(d) {
+  const codes = new Map(d.codes.map(c => [c.st5_cd, c]));
+  const tot = {}, typ = {}, years = new Set();
+  for (const [cd, y, inst, patients, uses, amount_k] of d.counts) {
+    if (!codes.has(cd)) continue;
+    years.add(y);
+    const v = { patients, uses, amount_k };
+    if (inst === "계") (tot[cd] ??= {})[y] = v;
+    else ((typ[cd] ??= {})[y] ??= {})[inst] = v;
+  }
+  for (const cd in typ) for (const y in typ[cd]) if (!tot[cd]?.[y]) {        // '계' 줄이 없으면 종별을 더한다
+    const s = { patients: 0, uses: 0, amount_k: 0 };
+    for (const v of Object.values(typ[cd][y])) for (const k in s) s[k] += v[k] || 0;
+    (tot[cd] ??= {})[y] = s;
+  }
+  const ys = [...years].sort((a, b) => a - b), last = ys[ys.length - 1];
+  const grpSum = {};
+  for (const [cd, c] of codes) for (const y in tot[cd] || {}) ((grpSum[c.grp] ??= {})[y] ??= 0, grpSum[c.grp][y] += tot[cd][y].uses || 0);
+  const groups = Object.keys(grpSum).filter(g => g !== BMD).sort((a, b) => (grpSum[b][last] || 0) - (grpSum[a][last] || 0));
+  if (grpSum[BMD]) groups.push(BMD);
+  return { meta: d.meta || {}, codes, tot, typ, years: ys, groups };
+}
+const val = (v, m) => v == null || v[m] == null ? null : m === "amount_k" ? v[m] / 1e5 : v[m];     // 진료금액: 천 원 → 억 원
+function fmt(n, m, short) {
+  if (n == null) return "—";
+  if (m === "amount_k") return (n >= 100 ? Math.round(n).toLocaleString("ko-KR") : n.toFixed(1)) + (short ? "억" : " 억 원");
+  if (short && n >= 10000) return (n >= 100000 ? Math.round(n / 10000) : (n / 10000).toFixed(1)) + "만";
+  return Math.round(n).toLocaleString("ko-KR") + (short ? "" : " " + METRIC[m][1]);
+}
+const pct = (a, b) => a == null || !b ? null : (a - b) / b * 100;
+function delta(a, b) { const d = pct(a, b); if (d == null) return el("span", ""); return el("span", `전년 대비 ${d >= 0 ? "▲" : "▼"} ${Math.abs(d).toFixed(1)}%`, d >= 0 ? "up" : "down"); }
+// 한 줄 그림(계열 하나): 2px 선, 마지막 점 표시, 가로 기준선·최댓값 눈금, 마우스를 올리면 세로선과 값.
+function lineChart(pts, m, h, w) {
+  const NS = "http://www.w3.org/2000/svg", W = w || 300, H = h || 90, L = 4, R = 4, T = 12, B = 14;
+  const box = el("div", null, "chart"), tip = el("div", "", "tip"), svg = document.createElementNS(NS, "svg");
+  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img");
+  pts = pts.filter(p => p.y != null);
+  box.append(svg, tip);
+  if (!pts.length) { box.appendChild(el("div", "자료 없음", "detail")); return box; }
+  const xs = nm.years, x0 = xs[0], x1 = xs[xs.length - 1], max = Math.max(...pts.map(p => p.y)) || 1;
+  const X = x => L + (x1 === x0 ? 0.5 : (x - x0) / (x1 - x0)) * (W - L - R), Y = y => T + (1 - y / max) * (H - T - B);
+  svg.setAttribute("aria-label", `${pts[0].x}~${pts[pts.length - 1].x}년 ${METRIC[m][0]}, 최댓값 ${fmt(max, m)}`);
+  mk("line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: "var(--line)", "stroke-width": 1 });
+  mk("line", { x1: L, x2: W - R, y1: Y(max), y2: Y(max), stroke: "var(--grid)", "stroke-width": 1, "stroke-dasharray": "2 3" });
+  mk("text", { x: L, y: T - 3 }).textContent = fmt(max, m, true);
+  mk("text", { x: L, y: H - 2 }).textContent = x0;
+  mk("text", { x: W - R, y: H - 2, "text-anchor": "end" }).textContent = x1;
+  // 연도가 끊긴 곳(자료 없는 해)은 선을 잇지 않는다
+  let d = "", prev = null;
+  for (const p of pts) { d += (prev != null && p.x === prev + 1 ? "L" : "M") + X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1); prev = p.x; }
+  mk("path", { d, fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  const lp = pts[pts.length - 1];
+  mk("circle", { cx: X(lp.x), cy: Y(lp.y), r: 3.5, fill: "var(--s1)", stroke: "var(--card)", "stroke-width": 2 });
+  const cross = mk("line", { y1: T, y2: H - B, stroke: "var(--mute)", "stroke-width": 1, visibility: "hidden" });
+  const dot = mk("circle", { r: 4, fill: "var(--s1)", stroke: "var(--card)", "stroke-width": 2, visibility: "hidden" });
+  const hit = mk("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" });
+  const show = ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W;
+    const p = pts.reduce((a, b) => Math.abs(X(b.x) - sx) < Math.abs(X(a.x) - sx) ? b : a);
+    for (const [e, k, v] of [[cross, "x1", X(p.x)], [cross, "x2", X(p.x)], [dot, "cx", X(p.x)], [dot, "cy", Y(p.y)]]) e.setAttribute(k, v);
+    cross.setAttribute("visibility", "visible"); dot.setAttribute("visibility", "visible");
+    tip.textContent = `${p.x}년 ${fmt(p.y, m)}`; tip.style.display = "block";
+    tip.style.left = (X(p.x) / W * r.width) + "px"; tip.style.top = (Y(p.y) / H * r.height) + "px";
+  };
+  hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show);
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+  return box;
+}
+function grpSeries(g, m) {
+  return nm.years.map(y => {
+    let s = null;
+    for (const [cd, c] of nm.codes) if (c.grp === g) { const v = val(nm.tot[cd]?.[y], m); if (v != null) s = (s || 0) + v; }
+    return { x: y, y: s };
+  });
+}
+function nmCsv() {
+  const q = v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  const lines = [["st5_cd", "name", "div_no", "grp", "knmip_ids", "year", "inst_type", "patients", "uses", "amount_k"].join(",")];
+  for (const [cd, c] of nm.codes) for (const y of nm.years) {
+    if (nm.tot[cd]?.[y]) { const v = nm.tot[cd][y]; lines.push([cd, c.name, c.div_no || "", c.grp, c.knmip_ids.join(" "), y, "계", v.patients ?? "", v.uses ?? "", v.amount_k ?? ""].map(x => q(String(x))).join(",")); }
+    for (const t of INST) { const v = nm.typ[cd]?.[y]?.[t]; if (v && (v.uses != null || v.patients != null)) lines.push([cd, c.name, c.div_no || "", c.grp, c.knmip_ids.join(" "), y, t, v.patients ?? "", v.uses ?? "", v.amount_k ?? ""].map(x => q(String(x))).join(",")); }
+  }
+  const a = el("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv" }));
+  a.download = `nmstat_${nm.years[0]}-${nm.years[nm.years.length - 1]}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function renderStats(view, q) {
+  const m0 = await member(view);
+  if (!m0) return;
+  const g = gen;
+  if (!nm) {
+    const wait = el("p", "통계를 불러오고 있습니다…", "sub"); view.appendChild(wait);
+    try { nm = prepStats(await rpc("nmstat_data", { token: m0.token })); } catch (e) { wait.textContent = "불러오지 못했습니다: " + e.message; wait.className = "note"; return; }
+    if (g !== gen) return;
+    wait.remove();
+  }
+  const S = nmView, m = S.metric, last = nm.years[nm.years.length - 1];
+  if (!nm.years.includes(S.year)) S.year = last;
+  const y = S.year, upd = (nm.meta.updated_at || "").slice(0, 10);
+  // 해석에 꼭 필요한 한계 — 항상 보인다
+  const warn = el("div", null, "note");
+  warn.appendChild(el("div", `출처: ${nm.meta.source || "건강보험심사평가원 진료행위정보서비스(공공데이터포털)"}${upd ? " · 갱신 " + upd : ""} · 자료 ${nm.years[0]}~${last}년`));
+  for (const t of ["급여 청구만 셉니다 — 검진 등 비급여는 빠져 있습니다(특히 FDG PET 은 실제보다 적게 보입니다).",
+                   "골밀도는 핵의학 분류 번호 안에 있지만 모든 진료과 합계입니다. 핵의학 합계에서 빼고 따로 보여 줍니다.",
+                   "PET 은 2019년부터입니다. 그 전 PET 은 2019년 수가 개편 전의 옛 코드로 청구돼 이 자료에 없습니다.",
+                   "통계 단위는 심평원 행위 코드 앞 5자리입니다. 표준명칭과의 대응은 코드북 EDI 기준이며, 한 코드에 여러 표준명칭이 속할 수 있습니다."]) warn.appendChild(el("div", "· " + t));
+  view.appendChild(warn);
+  // 조절: 지표 · 연도
+  const ctl = el("div", null, "ctl");
+  const sel = (label, opts, cur, on) => { const l = el("label", label + " "), s = el("select"); for (const [v, t] of opts) { const o = el("option", t); o.value = v; if (String(v) === String(cur)) o.selected = true; s.appendChild(o); } s.onchange = () => on(s.value); l.appendChild(s); ctl.appendChild(l); };
+  sel("지표", Object.entries(METRIC).map(([k, v]) => [k, v[0]]), m, v => { S.metric = v; render(); });
+  sel("기준 연도", [...nm.years].reverse().map(v => [v, v + "년"]), y, v => { S.year = +v; render(); });
+  const dl = button("내려받기 (CSV)", true); dl.onclick = nmCsv; ctl.appendChild(dl);
+  view.appendChild(ctl);
+  // 머리 숫자: 기준 연도 핵의학 합계(골밀도 제외)
+  const nmTotal = yr => { let s = null; for (const gg of nm.groups) if (gg !== BMD) { const v = grpSeries(gg, m).find(p => p.x === yr)?.y; if (v != null) s = (s || 0) + v; } return s; };
+  const tile = el("div", null, "tile"), cur = nmTotal(y);
+  tile.append(el("span", `${y}년 핵의학 영상 ${METRIC[m][0]} (골밀도 제외)`, "sub"), el("b", fmt(cur, m)), delta(cur, nmTotal(y - 1)));
+  view.appendChild(tile);
+  // 검사군별 연도 추이(작은 그림 여러 개 — 검사군마다 크기가 달라 각자 세로축)
+  view.appendChild(el("h2", `검사군별 연도 추이 — ${METRIC[m][0]}`));
+  view.appendChild(el("p", "그림마다 세로축이 다릅니다(최댓값을 위에 적음). 그림을 누르면 아래 코드 표가 그 검사군으로 걸러집니다.", "detail"));
+  const grid = el("div", null, "grid");
+  for (const gg of nm.groups) {
+    const pts = grpSeries(gg, m), v = pts.find(p => p.x === y)?.y, pv = pts.find(p => p.x === y - 1)?.y;
+    const card = el("div", null, "mini"); card.setAttribute("role", "button"); card.tabIndex = 0;
+    card.setAttribute("aria-pressed", S.grp === gg);
+    card.appendChild(el("div", gg === BMD ? "골밀도 (전 진료과)" : gg, "t"));
+    const vl = el("div", `${y}년 ${fmt(v, m)} `, "v"); vl.appendChild(delta(v, pv)); card.appendChild(vl);
+    card.appendChild(lineChart(pts, m));
+    const pick = () => { S.grp = S.grp === gg ? null : gg; S.open = null; render(); };
+    card.onclick = pick; card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } };
+    grid.appendChild(card);
+  }
+  view.appendChild(grid);
+  const det = el("details"); det.appendChild(el("summary", "연도별 표로 보기"));
+  const [tt, tb] = table(["연도", ...nm.groups]); tt.querySelectorAll("th").forEach((th, i) => i && th.classList.add("num"));
+  for (const yr of [...nm.years].reverse()) { const tr = el("tr"); tr.appendChild(el("td", yr, "id")); for (const gg of nm.groups) tr.appendChild(el("td", fmt(grpSeries(gg, m).find(p => p.x === yr)?.y, m, true), "num")); tb.appendChild(tr); }
+  const tw = el("div", null, "wrap"); tw.appendChild(tt); det.appendChild(tw); view.appendChild(det);
+  // 요양기관 종별 비교(기준 연도)
+  view.appendChild(el("h2", `요양기관 종별 비교 — ${y}년 ${METRIC[m][0]}`));
+  view.appendChild(el("p", "칸 옆 작은 숫자 = 그 검사군 안에서 차지하는 비율.", "detail"));
+  const [ct, cb] = table(["검사군", ...INST, "계"]); ct.querySelectorAll("th").forEach((th, i) => i && th.classList.add("num"));
+  const rowFor = (label, cds, strong) => {
+    const tr = el("tr"); tr.appendChild(el("td", label, strong ? "id" : ""));
+    const per = INST.map(t => { let s = null; for (const cd of cds) { const v = val(nm.typ[cd]?.[y]?.[t], m); if (v != null) s = (s || 0) + v; } return s; });
+    let all = null; for (const cd of cds) { const v = val(nm.tot[cd]?.[y], m); if (v != null) all = (all || 0) + v; }
+    for (const v of per) { const td = el("td", fmt(v, m, true), "num"); if (v != null && all) td.appendChild(el("span", Math.round(v / all * 100) + "%", "share")); tr.appendChild(td); }
+    tr.appendChild(el("td", fmt(all, m, true), "num")); cb.appendChild(tr);
+  };
+  const byGrp = gg => [...nm.codes.values()].filter(c => c.grp === gg).map(c => c.st5_cd);
+  rowFor("핵의학 영상 합계 (골밀도 제외)", [...nm.codes.values()].filter(c => c.grp !== BMD).map(c => c.st5_cd), true);
+  for (const gg of nm.groups) rowFor(gg === BMD ? "골밀도 (전 진료과)" : gg, byGrp(gg));
+  const cw = el("div", null, "wrap"); cw.appendChild(ct); view.appendChild(cw);
+  // 코드별 상세
+  view.appendChild(el("h2", `코드별 — ${y}년 ${METRIC[m][0]}`));
+  const fl = el("p", null, "detail");
+  if (S.grp) { fl.append(`검사군: ${S.grp} `); const all = button("모두 보기", true); all.onclick = () => { S.grp = null; render(); }; fl.appendChild(all); }
+  fl.append("행을 누르면 그 코드의 연도 추이와 요양기관 종별 값이 열립니다.");
+  view.appendChild(fl);
+  const rows = [...nm.codes.values()].filter(c => (!S.grp || c.grp === S.grp) &&
+    (!q || [c.st5_cd, c.name, c.div_no, c.grp, ...c.knmip_ids].some(x => (x || "").toLowerCase().includes(q))))
+    .map(c => ({ c, v: val(nm.tot[c.st5_cd]?.[y], m), p: val(nm.tot[c.st5_cd]?.[y - 1], m) }))
+    .sort((a, b) => (a.c.grp === BMD) - (b.c.grp === BMD) || (b.v ?? -1) - (a.v ?? -1) || a.c.st5_cd.localeCompare(b.c.st5_cd));   // 골밀도(전 진료과)는 맨 뒤
+  const [kt, kb] = table(["코드", "심평원 수가 이름", "분류 번호", "검사군", "대응 표준명칭", METRIC[m][0], "전년 대비"]);
+  kt.querySelectorAll("th")[5].classList.add("num"); kt.querySelectorAll("th")[6].classList.add("num");
+  for (const { c, v, p } of rows) {
+    const tr = el("tr", null, "pick"); tr.tabIndex = 0;
+    tr.append(el("td", c.st5_cd, "code"), el("td", c.name), el("td", c.div_no || "", "detail"), el("td", c.grp, "detail"),
+              el("td", c.knmip_ids.length ? c.knmip_ids.join(", ") : (c.in_codebook ? "" : "코드북에 없음"), "detail"), el("td", fmt(v, m, true), "num"));
+    const d = pct(v, p); tr.appendChild(el("td", d == null ? "" : `${d >= 0 ? "▲" : "▼"} ${Math.abs(d).toFixed(1)}%`, "num detail"));
+    const toggle = () => { S.open = S.open === c.st5_cd ? null : c.st5_cd; render(); };
+    tr.onclick = toggle; tr.onkeydown = e => { if (e.key === "Enter") toggle(); };
+    kb.appendChild(tr);
+    if (S.open === c.st5_cd) {
+      const xr = el("tr"), xd = el("td"); xd.colSpan = 7;
+      const inner = el("div"); inner.style.cssText = "display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;padding:4px 0";
+      const left = el("div"); left.style.cssText = "flex:1 1 300px;max-width:460px";
+      left.appendChild(el("div", `${c.st5_cd} ${c.name} — 연도 추이`, "detail"));
+      left.appendChild(lineChart(nm.years.map(yr => ({ x: yr, y: val(nm.tot[c.st5_cd]?.[yr], m) })), m, 130, 460));
+      const [it, ib] = table(["요양기관 종별", METRIC[m][0], "환자 수", "1인당 시행"]); it.style.minWidth = "0";
+      it.querySelectorAll("th").forEach((th, i) => i && th.classList.add("num"));
+      for (const t of INST) {
+        const r = nm.typ[c.st5_cd]?.[y]?.[t], tr2 = el("tr");
+        tr2.append(el("td", t, "detail"), el("td", fmt(val(r, m), m, true), "num"), el("td", fmt(r?.patients, "patients", true), "num"),
+                   el("td", r?.uses && r?.patients ? (r.uses / r.patients).toFixed(2) : "—", "num"));
+        ib.appendChild(tr2);
+      }
+      const right = el("div"); right.style.cssText = "flex:1 1 280px"; right.appendChild(el("div", `${y}년 요양기관 종별`, "detail")); right.appendChild(it);
+      inner.append(left, right); xd.appendChild(inner); xr.appendChild(xd); kb.appendChild(xr);
+    }
+  }
+  view.appendChild(el("p", `${rows.length}개 코드` + (q ? " (찾은 것)" : ""), "detail"));
+  const kw = el("div", null, "wrap"); kw.appendChild(kt); view.appendChild(kw);
+}
 function renderAuth(view) {
   let mode = "login";
   const box = el("div"); view.appendChild(box);
@@ -192,7 +421,7 @@ function renderAuth(view) {
     box.appendChild(nav);
     const msg = el("p", "", "sub");
     if (mode === "login") {
-      box.appendChild(el("p", "신청은 관리자 승인을 받은 회원만 할 수 있습니다. 조회는 누구나 할 수 있습니다.", "sub"));
+      box.appendChild(el("p", "등록 신청과 통계는 관리자 승인을 받은 회원만 이용할 수 있습니다. 검사명칭 조회는 누구나 할 수 있습니다.", "sub"));
       const u = field("아이디"), pw = field("비밀번호", "password"), go = button("로그인");
       go.onclick = async () => {
         try {
