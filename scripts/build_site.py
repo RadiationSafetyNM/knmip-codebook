@@ -1,6 +1,7 @@
 """조회 웹페이지 만들기: site/index.html + 판본마다 자료(JSON·CSV) → site/_build/  (GitHub Pages 가 이 폴더를 올린다)."""
 import csv
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -13,7 +14,9 @@ OUT = ROOT / "site/_build"
 def main() -> None:
     shutil.rmtree(OUT, ignore_errors=True)
     (OUT / "data").mkdir(parents=True)
-    shutil.copy(ROOT / "site/index.html", OUT / "index.html")
+    # 관리자 연락처는 저장소에 적지 않고 만들 때 넣는다(환경 변수 KNMIP_ADMIN_CONTACT — GitHub 저장소 변수에서 옴)
+    page = (ROOT / "site/index.html").read_text(encoding="utf-8")
+    (OUT / "index.html").write_text(page.replace("__ADMIN_CONTACT__", os.environ.get("KNMIP_ADMIN_CONTACT", "")), encoding="utf-8")
     shutil.copy(ROOT / "docs/RELEASES.md", OUT / "RELEASES.md")
     index = []
     for v in knmip.VERSIONS:

@@ -107,7 +107,7 @@ function render() {
 }
 // ── 등록 신청: 회원(아이디·비밀번호, 실명·이메일 없음) → 관리자 승인 → 신청 ─────────────────────────
 // 세션 토큰은 이 탭에만(sessionStorage) 둔다. 비밀번호·복구 코드는 저장하지 않는다.
-const ADMIN_CONTACT = "";       // 승인 요청을 받을 관리자 메일 — 정해지면 적는다
+const ADMIN_CONTACT = "__ADMIN_CONTACT__".startsWith("__") ? "" : "__ADMIN_CONTACT__";   // 승인 요청을 받을 관리자 메일 — 만들 때 환경 변수 KNMIP_ADMIN_CONTACT 로 넣는다
 let pending = null;
 const store = { get() { try { return sessionStorage.getItem("knmip_token"); } catch (e) { return null; } },
                 set(t) { try { t ? sessionStorage.setItem("knmip_token", t) : sessionStorage.removeItem("knmip_token"); } catch (e) {} } };
