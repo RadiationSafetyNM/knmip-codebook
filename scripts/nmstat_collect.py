@@ -5,6 +5,7 @@
 - 결과 = data/nmstat/counts.json  {"<코드>|<연도>": [요양기관 종별 줄…]} — git 제외(회원 전용 서비스의 원자료).
 - 이미 받은 연도는 건너뛰고, 최근 --refresh 개 연도는 매번 다시 받는다(심평원이 늦게 고칠 수 있어서).
 - 인증키 = DATA_GO_KR_KEY (.env). 개발계정 하루 10,000건.
+- 한 건이라도 끝내 실패하면 종료 코드 1 — 예약 실행에서 뒤의 올리기(연도 단위 덮어쓰기)가 돌지 않게.
 """
 from __future__ import annotations
 
@@ -31,10 +32,11 @@ def main() -> None:
              if c["category"] in ("핵의학 영상", "골밀도(따로)")]
     last = date.today().year - 1
     years = list(range(a.from_year, last + 1))
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     todo = [(c, y) for c in codes for y in years if f"{c}|{y}" not in cache or y > last - a.refresh]
     print(f"코드 {len(codes)} × 연도 {years[0]}~{years[-1]} — 받을 것 {len(todo)}건(이미 {len(cache)}건)")
-    done = 0
+    done, failed = 0, []
     for c, y in todo:
         for attempt in range(3):
             try:
@@ -45,14 +47,17 @@ def main() -> None:
             except Exception as exc:
                 if attempt == 2:
                     print(f"  실패 {c} {y}: {exc}", file=sys.stderr)
+                    failed.append((c, y))
                 time.sleep(2 * (attempt + 1))
         done += 1
         if done % 100 == 0:
             CACHE.write_text(json.dumps(cache, ensure_ascii=False))
             print(f"  {done}/{len(todo)}", flush=True)
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
     CACHE.write_text(json.dumps(cache, ensure_ascii=False))
     print(f"끝: {len(cache)}건 → {CACHE}")
+    if failed:
+        # 실패가 하나라도 있으면 멈춘다 — 그 연도를 빠진 채 올리면 DB 의 멀쩡한 줄이 지워진다(올리기는 연도 단위 덮어쓰기).
+        sys.exit(f"실패 {len(failed)}건 — 올리기를 건너뜀")
 
 
 if __name__ == "__main__":
