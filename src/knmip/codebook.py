@@ -78,6 +78,8 @@ def compose(picks: dict, book: dict | None = None) -> tuple[str, str]:
     post = part("post.region", HIDE3) + part("post.acquisition", HIDE1) + part("post.modality", HIDE3 | {"sss"})
     # 엑셀: 뒤 촬영의 부위·획득방법·장비 중 하나라도 이름에 나오면 " +" 로 잇는다(조영제만 있으면 잇지 않음)
     name += (" +" if post else "") + post + part("post.contrast", HIDE1, " W/ ")
+    if (book.get("rules") or {}).get("trim_names"):     # 1.1~: 의약품이 이름에서 빠질 때 생기는 앞 공백을 지움
+        name = name.strip()
     code = ".".join([
         i["rp"],
         i["pre.region"] + i["pre.acquisition"] + i["pre.modality"] + i["pre.contrast"],
@@ -115,10 +117,19 @@ def check(book: dict | None = None) -> dict:
             mismatch.append(f"{e['knmip_id']}: 이름이 적힌 값과 다름 — {name!r} / {want_name!r}")
         if code != want_code:
             mismatch.append(f"{e['knmip_id']}: 코드가 적힌 값과 다름 — {code!r} / {want_code!r}")
+        retired = (e.get("status") or "active") == "retired"      # 폐기 항목은 이름·코드 겹침에서 뺀다(번호는 계속 고유)
         for k, v in (("knmip_id", e["knmip_id"]), ("name", name), ("code", code)):
+            if retired and k != "knmip_id":
+                continue
             if v in seen[k]:
                 duplicates.append(f"{k}: {v!r} — {seen[k][v]} · {e['knmip_id']}")
             seen[k].setdefault(v, e["knmip_id"])
+    for sheet, items in book["attributes"].items():
+        ids: dict[str, str] = {}
+        for it in items:
+            if it["id"] in ids and it["id"] not in ("uuuu", "nnnn", "uuu", "nnn", "xxx", "uu", "nn", "u", "n", "x", "s", "sss"):
+                duplicates.append(f"속성 번호({sheet}): {it['id']!r} — {ids[it['id']]} · {it['name']}")
+            ids.setdefault(it["id"], it["name"])
     return {"mismatch": mismatch, "duplicates": duplicates}
 
 
@@ -132,6 +143,8 @@ def check(book: dict | None = None) -> dict:
 #   new_id            식별 번호가 겹친 항목에 새 번호를 줌 — knmip_id, where, new_id
 #   add_entry         항목 추가 — entry{knmip_id, picks, edi, …}
 #   retire            항목 폐기 — knmip_id, [replaced_by]
+#   reid_attribute    속성 값의 번호를 바꿈(번호가 겹칠 때) — sheet, name, new_id
+#   rule_trim_names   이름 앞뒤 공백을 지우는 규칙을 켬(그 판본부터)
 def load_changes(version: str) -> dict:
     with resources.files("knmip").joinpath(f"data/knmip_changes_v{version}.json").open(encoding="utf-8") as f:
         return json.load(f)
@@ -156,6 +169,7 @@ def apply(base: dict, change: dict) -> tuple[dict, list[dict]]:
     reasons: dict[int, list] = {}
     used = {e["knmip_id"] for e in book["entries"]}
     date = change["date"]
+    trim_reason = None
     for c in change["changes"]:
         op = c["op"]
         if op == "rename_attribute":
@@ -169,6 +183,20 @@ def apply(base: dict, change: dict) -> tuple[dict, list[dict]]:
                     if key.split(".")[-1] in kinds and val == c["old"]:
                         e["picks"][key] = c["new"]
                         reasons.setdefault(id(e), []).append(c["reason"])
+        elif op == "reid_attribute":
+            items = [it for it in book["attributes"][c["sheet"]] if it["name"] == c["name"]]
+            if len(items) != 1:
+                raise ValueError(f"{c['sheet']} 표에 {c['name']!r} 이(가) {len(items)}개")
+            if any(it["id"] == c["new_id"] for it in book["attributes"][c["sheet"]]):
+                raise ValueError(f"{c['sheet']} 표에 이미 있는 번호: {c['new_id']}")
+            items[0]["id"] = c["new_id"]
+            kinds = [k for k, v in SHEET.items() if v == c["sheet"]]
+            for e in book["entries"]:
+                if any(key.split(".")[-1] in kinds and val == c["name"] for key, val in e["picks"].items()):
+                    reasons.setdefault(id(e), []).append(c["reason"])
+        elif op == "rule_trim_names":
+            book.setdefault("rules", {})["trim_names"] = True
+            trim_reason = c["reason"]
         elif op == "add_attribute":
             if any(it["id"] == c["item"]["id"] or it["name"].casefold() == c["item"]["name"].casefold()
                    for it in book["attributes"][c["sheet"]]):
@@ -212,6 +240,8 @@ def apply(base: dict, change: dict) -> tuple[dict, list[dict]]:
     diffs = []
     for e in book["entries"]:
         name, code = compose(e["picks"], book)
+        if trim_reason and before[id(e)][1] is not None and before[id(e)][1] != before[id(e)][1].strip():
+            reasons.setdefault(id(e), []).append(trim_reason)
         e.pop("excel_name", None), e.pop("excel_code", None)
         e["name"], e["code"] = name, code
         was = before[id(e)]
@@ -231,11 +261,12 @@ def release_notes(change: dict, diffs: list[dict]) -> str:
     by_reason: dict[str, list] = {}
     for d in diffs:
         by_reason.setdefault(d["reasons"][0], []).append(d)
-    attr = [c for c in change["changes"] if c["op"] in ("rename_attribute", "add_attribute")]
+    attr = [c for c in change["changes"] if c["op"] in ("rename_attribute", "add_attribute", "reid_attribute")]
     if attr:
         out += ["### 속성 표", ""]
         for c in attr:
             out.append(f"- {c['sheet']}: `{c['old']}` → `{c['new']}` — {c['reason']}" if c["op"] == "rename_attribute"
+                       else f"- {c['sheet']}: `{c['name']}` 번호 → `{c['new_id']}` — {c['reason']}" if c["op"] == "reid_attribute"
                        else f"- {c['sheet']}: `{c['item']['name']}` ({c['item']['id']}) 추가 — {c['reason']}")
         out.append("")
     out += ["### 검사명칭", ""]

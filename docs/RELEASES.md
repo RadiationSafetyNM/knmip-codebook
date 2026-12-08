@@ -5,7 +5,7 @@
 
 ## 1.1 — 2026-12-08 (개정안 — 학회 승인 전)
 
-1.0(2021 이사회 승인본)을 프로그램으로 옮기면서 찾은 표기 오류와 식별 번호 겹침을 바로잡은 개정안. 검사의 뜻이 바뀌는 변경은 없다.
+1.0(2021 이사회 승인본)을 프로그램으로 옮기면서 찾은 표기 오류·겹침을 바로잡은 개정안. 검사의 뜻이 바뀌는 변경은 없다(겹친 항목은 폐기하고 대체 항목을 적음).
 
 ### 속성 표
 
@@ -15,6 +15,7 @@
 - Purpose: `Venograpy` → `Venography` — 표기 오류 정정(Venograpy → Venography)
 - Pharmaceuticals: `T3 Supression` → `T3 Suppression` — 표기 오류 정정(Supression → Suppression)
 - View: `Saggital` → `Sagittal` — 표기 오류 정정(Saggital → Sagittal)
+- Radiopharmaceuticals: `[99mTc]Tc-HDP` 번호 → `Tc20` — 속성 번호 겹침 해소: [99mTc]Tc-MDP 와 [99mTc]Tc-HDP 가 같은 번호 Tc00 을 쓰고 있었음(HDP 로 검사명을 만들면 MDP 와 코드가 같아짐) — HDP 에 새 번호
 
 ### 검사명칭
 
@@ -57,10 +58,10 @@
 - `CV10`: [99mTc]Tc-Tetrafosmin Myocardial Stress only SEPCT W/ Adenosine → [99mTc]Tc-Tetrafosmin Myocardial Stress only SPECT W/ Adenosine
 - `CV11`: [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Adenosine → [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Adenosine
 - `CV12`: [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SEPCT W/ Dobutamine → [201Tl]Tl/[99mTc]Tc-MIBI Myocardial Stress/Rest SPECT W/ Dobutamine
-- `CV13`: [99mTc]Tc-MIBI Myocardial Stress only SEPCT W/ Adenosine → [99mTc]Tc-MIBI Myocardial Stress only SPECT W/ Adenosine
+- `CV13` 폐기: [99mTc]Tc-MIBI Myocardial Stress only SPECT W/ Adenosine
 - `CV14`: [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SEPCT W/ Adenosine → [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Adenosine
-- `CV15`: [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress only SEPCT W/ Dobutamine → [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress only SPECT W/ Dobutamine
-- `CV16`: [99mTc]Tc-Tetrafosmin Myocardial Stress only SEPCT W/ Adenosine → [99mTc]Tc-Tetrafosmin Myocardial Stress only SPECT W/ Adenosine
+- `CV15`: [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress only SEPCT W/ Dobutamine → [201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Dobutamine · 코드 `Mx01.xxxxxxxx.O09SSoSPTxSoxBx.xxxxxxxx` → `Mx01.xxxxxxxx.O09SSRSPTxSRxBx.xxxxxxxx`
+- `CV16` 폐기: [99mTc]Tc-Tetrafosmin Myocardial Stress only SPECT W/ Adenosine
 - `CV17`: [201Tl]Tl Myocardial Rest only SEPCT → [201Tl]Tl Myocardial Rest only SPECT
 - `CV18`: [99mTc]Tc-MIBI Myocardial Rest only SEPCT → [99mTc]Tc-MIBI Myocardial Rest only SPECT
 - `CV19`: [99mTc]Tc-Tetrafosmin Myocardial Rest only SEPCT → [99mTc]Tc-Tetrafosmin Myocardial Rest only SPECT
@@ -77,13 +78,33 @@
 - `TM12`: [99mTc]Tc-MIBI Tumor SEPCT → [99mTc]Tc-MIBI Tumor SPECT
 - `TM15`: [111In]In-Octreotide Tumor SEPCT → [111In]In-Octreotide Tumor SPECT
 
+**이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것** — 17개
+
+- `GI08`:  Esophageal Transit Time Scan → Esophageal Transit Time Scan
+- `GI09`:  Gastric Emptying Time Scan → Gastric Emptying Time Scan
+- `GI10`:  GI Bleeding Scan → GI Bleeding Scan
+- `GI11`:  Meckel's Diverticulum Scan → Meckel's Diverticulum Scan
+- `GI12`:  Salivary gland Scan → Salivary gland Scan
+- `GI13`:  Lacrimal duct Scan → Lacrimal duct Scan
+- `GI14`:  Other GI system Scan → Other GI system Scan
+- `Th10`:  Thyroid Washout Scan W/ KClO4 → Thyroid Washout Scan W/ KClO4
+- `Th12`:  Thyroid Scan W/ TSH Stimulation → Thyroid Scan W/ TSH Stimulation
+- `Th17`:  Other Endocrine system Scan → Other Endocrine system Scan
+- `Nr08`:  Other Neurology system Scan → Other Neurology system Scan
+- `MS13`:  Other Musculoskeletal system Scan → Other Musculoskeletal system Scan
+- `UR10`:  Peno gram → Peno gram
+- `UR11`:  Salpingo gram → Salpingo gram
+- `UR12`:  Otrher Urology system Scan → Otrher Urology system Scan
+- `CV40`:  Other Cardiorespiratory system Scan → Other Cardiorespiratory system Scan
+- `TM17`:  Other Oncologic Scan → Other Oncologic Scan
+
 **표기 오류 정정(Supression → Suppression)** — 1개
 
-- `Th11`:  Thyroid Scan W/ T3 Supression →  Thyroid Scan W/ T3 Suppression
+- `Th11`:  Thyroid Scan W/ T3 Supression → Thyroid Scan W/ T3 Suppression
 
 **표기 오류 정정(Densinometry → Densitometry)** — 1개
 
-- `MS12`:  Bone Densinometry →  Bone Densitometry
+- `MS12`:  Bone Densinometry → Bone Densitometry
 
 **표기 오류 정정(Venograpy → Venography)** — 2개
 
@@ -92,7 +113,7 @@
 
 ### 이번에 고치지 않은 것 (확인 필요)
 
-- CV06 과 CV13, CV10 과 CV16 은 고른 속성이 완전히 같아 이름·코드가 같다(둘 다 Stress only SPECT W/ Adenosine). 한쪽이 다른 부하 약물을 뜻했는지, 중복이라 폐기할지 작성자 확인이 필요하다.
+- 학회 통계의 'r/s - Rest'·'r/s - Stress' 두 줄이 코드북에서는 부하 약물(Adenosine / Dobutamine)로 나뉘어 있다(CV00·CV01 등). 통계는 휴식·부하 촬영을 세고 코드북은 부하 약물을 가르는 것이라 뜻이 다르다 — 통계 사이트와 연결할 때 대응 방식을 정해야 한다.
 - 코드의 본 검사 부분에 목적 ID 가 두 번 들어가고, 앞 촬영의 장비가 이름에 ID 로 들어간다. 이미 승인된 코드 모양이라 그대로 두었다.
 - 2021년 이후 새로 쓰이는 방사성의약품·보험 EDI 코드 변경은 아직 반영하지 않았다.
 

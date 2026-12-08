@@ -220,7 +220,7 @@
    },
    {
     "name": "[99mTc]Tc-HDP",
-    "id": "Tc00",
+    "id": "Tc20",
     "RID": "RID11743",
     "(Possible) Attribute on RadLex Playbook": "PHARMACEUTICAL"
    },
@@ -3818,12 +3818,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Esophageal Transit Time Scan",
+   "name": "Esophageal Transit Time Scan",
    "code": "uuuu.xxxxxxxx.O07STTSCNxTTxxx.xxxxxxxx"
   },
   {
@@ -3853,12 +3853,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Gastric Emptying Time Scan",
+   "name": "Gastric Emptying Time Scan",
    "code": "uuuu.xxxxxxxx.O15SETSCNxETxxx.xxxxxxxx"
   },
   {
@@ -3888,12 +3888,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " GI Bleeding Scan",
+   "name": "GI Bleeding Scan",
    "code": "uuuu.xxxxxxxx.O18SBlSCNxBlxxx.xxxxxxxx"
   },
   {
@@ -3923,12 +3923,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Meckel's Diverticulum Scan",
+   "name": "Meckel's Diverticulum Scan",
    "code": "uuuu.xxxxxxxx.O19SnnSCNxnnxxx.xxxxxxxx"
   },
   {
@@ -3958,12 +3958,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Salivary gland Scan",
+   "name": "Salivary gland Scan",
    "code": "uuuu.xxxxxxxx.O03SuuSCNxuuxxx.xxxxxxxx"
   },
   {
@@ -3993,12 +3993,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Lacrimal duct Scan",
+   "name": "Lacrimal duct Scan",
    "code": "uuuu.xxxxxxxx.O02SuuSCNxuuxxx.xxxxxxxx"
   },
   {
@@ -4028,12 +4028,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Other GI system Scan",
+   "name": "Other GI system Scan",
    "code": "uuuu.xxxxxxxx.O27SuuSCNxuuxxx.xxxxxxxx"
   },
   {
@@ -4378,12 +4378,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Thyroid Washout Scan W/ KClO4",
+   "name": "Thyroid Washout Scan W/ KClO4",
    "code": "uuuu.xxxxxxxx.O04SWsSCNxWsxKx.xxxxxxxx"
   },
   {
@@ -4414,11 +4414,11 @@
    "status": "active",
    "first_release_date": "2021-12-08",
    "last_update_date": "2026-12-08",
-   "last_update_reason": "표기 오류 정정(Supression → Suppression)",
+   "last_update_reason": "표기 오류 정정(Supression → Suppression) / 이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Thyroid Scan W/ T3 Suppression",
+   "name": "Thyroid Scan W/ T3 Suppression",
    "code": "uuuu.xxxxxxxx.O04SuuSCNxuux3x.xxxxxxxx"
   },
   {
@@ -4448,12 +4448,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Thyroid Scan W/ TSH Stimulation",
+   "name": "Thyroid Scan W/ TSH Stimulation",
    "code": "uuuu.xxxxxxxx.O04SuuSCNxuuxTx.xxxxxxxx"
   },
   {
@@ -4623,12 +4623,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Other Endocrine system Scan",
+   "name": "Other Endocrine system Scan",
    "code": "uuuu.xxxxxxxx.O28SnnSCNxnnxxx.xxxxxxxx"
   },
   {
@@ -4903,12 +4903,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Other Neurology system Scan",
+   "name": "Other Neurology system Scan",
    "code": "uuuu.xxxxxxxx.O29SnnSCNxnnxxx.xxxxxxxx"
   },
   {
@@ -5359,11 +5359,11 @@
    "status": "active",
    "first_release_date": "2021-12-08",
    "last_update_date": "2026-12-08",
-   "last_update_reason": "표기 오류 정정(Densinometry → Densitometry)",
+   "last_update_reason": "표기 오류 정정(Densinometry → Densitometry) / 이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Bone Densitometry",
+   "name": "Bone Densitometry",
    "code": "nnnn.xxxxxxxx.nnnSnnBMDxnnxxx.xxxxxxxx"
   },
   {
@@ -5393,12 +5393,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Other Musculoskeletal system Scan",
+   "name": "Other Musculoskeletal system Scan",
    "code": "uuuu.xxxxxxxx.O30SnnSCNxnnxxx.xxxxxxxx"
   },
   {
@@ -5778,12 +5778,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Peno gram",
+   "name": "Peno gram",
    "code": "uuuu.xxxxxxxx.O23SnnGRMxnnxxx.xxxxxxxx"
   },
   {
@@ -5813,12 +5813,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Salpingo gram",
+   "name": "Salpingo gram",
    "code": "uuuu.xxxxxxxx.O24SnnGRMxnnxxx.xxxxxxxx"
   },
   {
@@ -5848,12 +5848,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Otrher Urology system Scan",
+   "name": "Otrher Urology system Scan",
    "code": "uuuu.xxxxxxxx.O31SnnSCNxnnxxx.xxxxxxxx"
   },
   {
@@ -6336,13 +6336,13 @@
     "post.modality": "not performed",
     "post.contrast": "not performed"
    },
-   "status": "active",
+   "status": "retired",
    "first_release_date": "2021-12-08",
-   "last_update_date": "2026-12-08",
-   "last_update_reason": "표기 오류 정정(SEPCT → SPECT)",
-   "expire_date": null,
-   "expire_reason": null,
-   "replaced_by": null,
+   "last_update_date": null,
+   "last_update_reason": null,
+   "expire_date": "2026-12-08",
+   "expire_reason": "중복 폐기: CV06 과 모든 속성이 같음. Tl/MIBI 이중핵종 묶음(CV11·CV12)의 세 번째 줄로 'Stress only' 를 복사하면서 의약품이 MIBI 단독으로 남은 것으로 보임 — 이중핵종 부하 단독 검사는 실제 프로토콜이 아니어서 폐기",
+   "replaced_by": "CV06",
    "name": "[99mTc]Tc-MIBI Myocardial Stress only SPECT W/ Adenosine",
    "code": "Tc03.xxxxxxxx.O09SSoSPTxSoxAx.xxxxxxxx"
   },
@@ -6395,7 +6395,7 @@
     "pre.contrast": "not performed",
     "main.region": "Myocardial",
     "main.acquisition": "Static",
-    "main.purpose": "Stress only",
+    "main.purpose": "Stress/Rest",
     "main.modality": "SPECT",
     "main.contrast": "not performed",
     "main.gating": "not performed",
@@ -6409,12 +6409,12 @@
    "status": "active",
    "first_release_date": "2021-12-08",
    "last_update_date": "2026-12-08",
-   "last_update_reason": "표기 오류 정정(SEPCT → SPECT)",
+   "last_update_reason": "표기 오류 정정(SEPCT → SPECT) / 목적 정정: 학회 통계 명칭이 'r/s - Stress'(부하/휴식 검사의 부하 쪽)인데 'Stress only' 로 골라져 있었음 — 같은 형태의 CV01·CV05·CV09·CV12 와 맞춤",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": "[201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress only SPECT W/ Dobutamine",
-   "code": "Mx01.xxxxxxxx.O09SSoSPTxSoxBx.xxxxxxxx"
+   "name": "[201Tl]Tl/[99mTc]Tc-Tetrafosmin Myocardial Stress/Rest SPECT W/ Dobutamine",
+   "code": "Mx01.xxxxxxxx.O09SSRSPTxSRxBx.xxxxxxxx"
   },
   {
    "knmip_id": "CV16",
@@ -6441,13 +6441,13 @@
     "post.modality": "not performed",
     "post.contrast": "not performed"
    },
-   "status": "active",
+   "status": "retired",
    "first_release_date": "2021-12-08",
-   "last_update_date": "2026-12-08",
-   "last_update_reason": "표기 오류 정정(SEPCT → SPECT)",
-   "expire_date": null,
-   "expire_reason": null,
-   "replaced_by": null,
+   "last_update_date": null,
+   "last_update_reason": null,
+   "expire_date": "2026-12-08",
+   "expire_reason": "중복 폐기: CV10 과 모든 속성이 같음. Tl/Tetrafosmin 이중핵종 묶음(CV14·CV15)의 세 번째 줄을 복사하면서 의약품이 Tetrafosmin 단독으로 남은 것으로 보임 — 같은 이유로 폐기",
+   "replaced_by": "CV10",
    "name": "[99mTc]Tc-Tetrafosmin Myocardial Stress only SPECT W/ Adenosine",
    "code": "Tc04.xxxxxxxx.O09SSoSPTxSoxAx.xxxxxxxx"
   },
@@ -7283,12 +7283,12 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Other Cardiorespiratory system Scan",
+   "name": "Other Cardiorespiratory system Scan",
    "code": "uuuu.xxxxxxxx.O32SnnSCNxnnxxx.xxxxxxxx"
   },
   {
@@ -7913,14 +7913,17 @@
    },
    "status": "active",
    "first_release_date": "2021-12-08",
-   "last_update_date": null,
-   "last_update_reason": null,
+   "last_update_date": "2026-12-08",
+   "last_update_reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것",
    "expire_date": null,
    "expire_reason": null,
    "replaced_by": null,
-   "name": " Other Oncologic Scan",
+   "name": "Other Oncologic Scan",
    "code": "uuuu.xxxxxxxx.O33SnnSCNxnnxxx.xxxxxxxx"
   }
  ],
+ "rules": {
+  "trim_names": true
+ },
  "based_on": "1.0"
 }

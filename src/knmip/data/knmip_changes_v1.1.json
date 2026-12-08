@@ -3,7 +3,7 @@
  "based_on": "1.0",
  "date": "2026-12-08",
  "status": "개정안 — 학회 승인 전",
- "summary": "1.0(2021 이사회 승인본)을 프로그램으로 옮기면서 찾은 표기 오류와 식별 번호 겹침을 바로잡은 개정안. 검사의 뜻이 바뀌는 변경은 없다.",
+ "summary": "1.0(2021 이사회 승인본)을 프로그램으로 옮기면서 찾은 표기 오류·겹침을 바로잡은 개정안. 검사의 뜻이 바뀌는 변경은 없다(겹친 항목은 폐기하고 대체 항목을 적음).",
  "changes": [
   {
    "op": "rename_attribute",
@@ -87,10 +87,40 @@
    },
    "new_id": "GI17",
    "reason": "식별 번호 겹침 해소: 한 번호를 콜로이드와 피테이트 두 항목이 함께 쓰고 있었음(피테이트 쪽에 새 번호)"
+  },
+  {
+   "op": "reid_attribute",
+   "sheet": "Radiopharmaceuticals",
+   "name": "[99mTc]Tc-HDP",
+   "new_id": "Tc20",
+   "reason": "속성 번호 겹침 해소: [99mTc]Tc-MDP 와 [99mTc]Tc-HDP 가 같은 번호 Tc00 을 쓰고 있었음(HDP 로 검사명을 만들면 MDP 와 코드가 같아짐) — HDP 에 새 번호"
+  },
+  {
+   "op": "retire",
+   "knmip_id": "CV13",
+   "replaced_by": "CV06",
+   "reason": "중복 폐기: CV06 과 모든 속성이 같음. Tl/MIBI 이중핵종 묶음(CV11·CV12)의 세 번째 줄로 'Stress only' 를 복사하면서 의약품이 MIBI 단독으로 남은 것으로 보임 — 이중핵종 부하 단독 검사는 실제 프로토콜이 아니어서 폐기"
+  },
+  {
+   "op": "retire",
+   "knmip_id": "CV16",
+   "replaced_by": "CV10",
+   "reason": "중복 폐기: CV10 과 모든 속성이 같음. Tl/Tetrafosmin 이중핵종 묶음(CV14·CV15)의 세 번째 줄을 복사하면서 의약품이 Tetrafosmin 단독으로 남은 것으로 보임 — 같은 이유로 폐기"
+  },
+  {
+   "op": "set_pick",
+   "knmip_id": "CV15",
+   "pick": "main.purpose",
+   "value": "Stress/Rest",
+   "reason": "목적 정정: 학회 통계 명칭이 'r/s - Stress'(부하/휴식 검사의 부하 쪽)인데 'Stress only' 로 골라져 있었음 — 같은 형태의 CV01·CV05·CV09·CV12 와 맞춤"
+  },
+  {
+   "op": "rule_trim_names",
+   "reason": "이름 앞 공백 제거: 방사성의약품이 이름에 나오지 않는 검사(위 배출·출혈 등)의 표준명칭이 공백으로 시작하던 것"
   }
  ],
  "open_issues": [
-  "CV06 과 CV13, CV10 과 CV16 은 고른 속성이 완전히 같아 이름·코드가 같다(둘 다 Stress only SPECT W/ Adenosine). 한쪽이 다른 부하 약물을 뜻했는지, 중복이라 폐기할지 작성자 확인이 필요하다.",
+  "학회 통계의 'r/s - Rest'·'r/s - Stress' 두 줄이 코드북에서는 부하 약물(Adenosine / Dobutamine)로 나뉘어 있다(CV00·CV01 등). 통계는 휴식·부하 촬영을 세고 코드북은 부하 약물을 가르는 것이라 뜻이 다르다 — 통계 사이트와 연결할 때 대응 방식을 정해야 한다.",
   "코드의 본 검사 부분에 목적 ID 가 두 번 들어가고, 앞 촬영의 장비가 이름에 ID 로 들어간다. 이미 승인된 코드 모양이라 그대로 두었다.",
   "2021년 이후 새로 쓰이는 방사성의약품·보험 EDI 코드 변경은 아직 반영하지 않았다."
  ]

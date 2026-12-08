@@ -7,7 +7,7 @@ def test_baseline_reproduces_every_excel_name_and_code():
     result = knmip.check(book)
     assert result["mismatch"] == []                 # 180개 모두 엑셀 수식 결과와 같음
     # 원본에 있던 겹침(1.0 에서는 그대로 둠): 식별 번호 3 + 이름·코드가 같은 쌍 3
-    assert len(result["duplicates"]) == 9
+    assert len(result["duplicates"]) == 10                    # + 속성 번호 겹침 1(Tc00: MDP·HDP)
     assert sum(d.startswith("knmip_id") for d in result["duplicates"]) == 3
 
 
@@ -37,7 +37,7 @@ def test_revision_is_built_from_change_list_and_ids_are_never_reused():
            [(e["knmip_id"], e["name"], e["code"]) for e in saved["entries"]]        # 저장된 1.1 = 1.0 + 변경 목록
     result = knmip.check(saved)
     assert result["mismatch"] == [] and not any(d.startswith("knmip_id") for d in result["duplicates"])
-    assert len(result["duplicates"]) == 4                     # 남은 것: 작성자 확인이 필요한 심근 두 쌍
+    assert result["duplicates"] == []                         # 1.1 에서는 겹침이 하나도 없다
     names = {e["knmip_id"]: e for e in saved["entries"]}
     assert names["P017"]["name"] == "[18F]Florapronol Brain PET/CT" and names["P017"]["last_update_date"] == "2026-12-08"
     assert (names["P028"]["name"], names["P027"]["name"], names["P025"]["name"]) == (
@@ -58,3 +58,15 @@ def test_revision_is_built_from_change_list_and_ids_are_never_reused():
     out, _ = knmip.apply(base, retire)
     cv13 = next(e for e in out["entries"] if e["knmip_id"] == "CV13")
     assert len(out["entries"]) == 180 and (cv13["status"], cv13["replaced_by"]) == ("retired", "CV06")
+
+
+def test_v11_resolves_every_duplicate():
+    book = knmip.load("1.1")
+    by = {e["knmip_id"]: e for e in book["entries"]}
+    assert (by["CV13"]["status"], by["CV13"]["replaced_by"]) == ("retired", "CV06")
+    assert (by["CV16"]["status"], by["CV16"]["replaced_by"]) == ("retired", "CV10")
+    assert by["CV15"]["picks"]["main.purpose"] == "Stress/Rest" and "Stress/Rest" in by["CV15"]["name"]
+    assert next(it["id"] for it in book["attributes"]["Radiopharmaceuticals"] if it["name"] == "[99mTc]Tc-HDP") == "Tc20"
+    assert not any(e["name"] != e["name"].strip() for e in knmip.entries(book))
+    assert len(book["entries"]) == 180                        # 지우지 않고 폐기 표시만
+    assert any(" Esophageal" in e["name"] for e in knmip.entries(knmip.load("1.0")))   # 1.0 은 그대로
