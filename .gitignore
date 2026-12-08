@@ -5,3 +5,4 @@ site/_build/
 knmip_local.json
 uv.lock
 .env
+data/nmstat/
