@@ -45,11 +45,14 @@
   td .share { color:var(--mute); font-size:11px; margin-left:4px; }
   tr.pick { cursor:pointer; } tr.pick:hover td { background:var(--bg); }
   details summary { cursor:pointer; color:var(--accent); font-size:13px; margin:8px 0; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  #acct { font:inherit; font-size:14px; white-space:nowrap; padding:6px 14px; border-radius:8px; border:1px solid var(--accent); background:var(--card); color:var(--accent); cursor:pointer; }
+  #acct[aria-pressed=true] { background:var(--accent); color:#fff; }
 </style>
 </head>
 <body>
 <header>
-  <h1>KNMIP Codebook</h1>
+  <div class="top"><h1>KNMIP Codebook</h1><button id="acct" type="button" aria-label="회원 — 로그인·가입">로그인 / 가입</button></div>
   <div class="sub">선량조사용 영상검사 분류 및 명칭 · 대한핵의학회 — 병원이 쓰는 검사명은 그대로 두고, 선량 자료를 모을 때 이 표준명칭으로 바꿉니다.</div>
   <div class="bar">
     <label>판본 <select id="ver" aria-label="판본"></select></label>
@@ -86,6 +89,7 @@ function render() {
   const q = $("q").value.trim().toLowerCase(), view = $("view"); view.replaceChildren(); gen++;
   $("note").textContent = book.status === "승인" ? "" : `이 판본(${book.version})은 「${book.status}」 상태입니다. 승인된 판본은 ${index.current} 입니다.`;
   for (const b of $("tabs").children) b.setAttribute("aria-selected", b.dataset.k === tab);
+  updateAcct();
   if (tab === "entries") {
     const rows = book.entries.filter(e => !q || [e.knmip_id, e.name, e.code, e.edi, e.ksnm_statistics_name].some(x => (x || "").toLowerCase().includes(q)));
     $("count").textContent = `판본 ${book.version} (${book.released} · ${book.status}) — 검사명칭 ${book.entries.length}개` + (q ? ` 중 ${rows.length}개` : "");
@@ -115,6 +119,9 @@ function render() {
   } else if (tab === "request") {
     $("count").textContent = "코드북에 없는 방사성의약품·검사명을 등록 신청합니다(승인된 회원만). 환자 정보는 넣지 않습니다.";
     renderRequest(view);
+  } else if (tab === "account") {
+    $("count").textContent = "KNMIP 회원 — 등록 신청과 통계에 쓰는 계정 하나입니다(아이디·비밀번호만, 실명·이메일 없음). 검사명칭 조회는 가입 없이 누구나 할 수 있습니다.";
+    renderAccount(view);
   } else if (tab === "stats") {
     $("count").textContent = "건강보험 급여 청구로 본 핵의학 검사 통계(심평원, 2010년~). 승인된 회원만 봅니다. 찾기 칸은 아래 코드 표를 거릅니다.";
     renderStats(view, q);
@@ -130,7 +137,22 @@ function render() {
 const ADMIN_CONTACT = "__ADMIN_CONTACT__".startsWith("__") ? "" : "__ADMIN_CONTACT__";   // 승인 요청을 받을 관리자 메일 — 만들 때 환경 변수 KNMIP_ADMIN_CONTACT 로 넣는다
 let pending = null;
 const store = { get() { try { return sessionStorage.getItem("knmip_token"); } catch (e) { return null; } },
-                set(t) { try { t ? sessionStorage.setItem("knmip_token", t) : sessionStorage.removeItem("knmip_token"); } catch (e) {} } };
+                set(t) { try { t ? sessionStorage.setItem("knmip_token", t) : sessionStorage.removeItem("knmip_token"); } catch (e) {} meNow = null; updateAcct(); } };
+// 오른쪽 위 회원 버튼: 어느 탭에서든 로그인·가입·내 상태로 간다(회원 화면 = tab "account")
+let meNow = null;
+function updateAcct() {
+  const b = $("acct"); if (!b) return;
+  b.textContent = meNow ? `회원 ${meNow.username}` + (meNow.status === "active" ? "" : " (승인 대기)") : store.get() ? "회원" : "로그인 / 가입";
+  b.setAttribute("aria-pressed", tab === "account");
+}
+async function renderAccount(view) {
+  const m = await member(view);
+  if (!m) return;
+  view.appendChild(el("p", "승인된 회원입니다. 아래 기능을 쓸 수 있습니다.", "sub"));
+  for (const [k, t, d] of [["request", "등록 신청", "코드북에 없는 방사성의약품·검사명 신청"], ["stats", "통계 (회원)", "건강보험 급여 청구로 본 핵의학 검사 통계"]]) {
+    const row = el("p"); const b = button(t); b.onclick = () => { tab = k; render(); }; row.append(b, el("span", d, "detail")); view.appendChild(row);
+  }
+}
 const field = (ph, type) => { const i = el("input"); i.type = type || "text"; i.placeholder = ph; i.setAttribute("aria-label", ph); i.autocomplete = type === "password" ? "current-password" : "username"; i.style.cssText = "font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);width:min(320px,100%);margin:4px 8px 4px 0;background:var(--card);color:var(--ink)"; return i; };
 const button = (t, plain) => { const b = el("button", t); b.style.cssText = plain ? "font:inherit;border:none;background:none;color:var(--accent);cursor:pointer;text-decoration:underline;padding:0;margin-right:12px" : "font:inherit;padding:7px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:4px 8px 4px 0"; return b; };
 // 회원 확인(등록 신청·통계 공용): 로그인 안 했으면 로그인 화면, 승인 대기면 안내를 그리고 null. 승인 회원이면 {me, token}.
@@ -142,6 +164,7 @@ async function member(view) {
   if (token) { try { me = (await rpc("knmip_me", { token }))[0]; } catch (e) { store.set(null); } }
   if (g !== gen) return null;                                   // 그사이 다른 탭으로 옮겼으면 그리지 않는다
   if (!me) { renderAuth(view); return null; }
+  meNow = me; updateAcct();
   view.appendChild(el("h2", `회원 ${me.username}`));
   const out = button("로그아웃", true); out.onclick = async () => { try { await rpc("knmip_logout", { token }); } catch (e) {} store.set(null); nm = null; render(); };
   view.appendChild(out);
@@ -424,7 +447,7 @@ function renderAuth(view) {
     const busy = async (btn, fn) => { btn.disabled = true; say("확인하고 있습니다…"); try { await fn(); } catch (e) { say(e.message, true); } finally { btn.disabled = false; } };
     const onEnter = (btn, ...inputs) => { for (const i of inputs) i.addEventListener("keydown", e => { if (e.key === "Enter") btn.click(); }); };
     if (mode === "login") {
-      box.appendChild(el("p", "등록 신청과 통계는 관리자 승인을 받은 회원만 이용할 수 있습니다. 검사명칭 조회는 누구나 할 수 있습니다.", "sub"));
+      box.appendChild(el("p", "등록 신청과 통계는 관리자 승인을 받은 회원만 이용할 수 있습니다. 검사명칭 조회는 누구나 할 수 있습니다. 처음이면 위의 「가입」을 누르세요.", "sub"));
       const u = field("아이디"), pw = field("비밀번호", "password"), go = button("로그인");
       go.onclick = () => busy(go, async () => {
         const r = (await rpc("knmip_login", { username: u.value, password: pw.value }))[0];
@@ -477,6 +500,10 @@ function renderAuth(view) {
   for (const [k, label] of TABS) { const b = el("button", label); b.dataset.k = k; b.setAttribute("role", "tab"); b.onclick = () => { tab = k; render(); }; $("tabs").appendChild(b); }
   $("ver").onchange = () => loadVersion($("ver").value);
   $("q").oninput = render;
+  $("acct").onclick = () => { tab = "account"; render(); };
+  updateAcct();
+  const t0 = store.get();
+  if (t0) rpc("knmip_me", { token: t0 }).then(r => { if (r[0]) { meNow = r[0]; updateAcct(); } else store.set(null); }).catch(() => store.set(null));
   loadVersion(index.current);
 })().catch(e => { $("count").textContent = "불러오지 못했습니다: " + e.message; });
 </script>
