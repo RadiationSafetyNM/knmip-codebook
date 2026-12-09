@@ -105,7 +105,7 @@ async function renderRp(view, q) {
   const note = el("div", null, "note");
   for (const t of [`출처: ${rp.source} · 파일 ${rp.file} · 정리 ${rp.made}`,
                    "막대 하나가 품목 하나입니다(왼쪽 끝 = 허가일, 오른쪽 끝 = 취소일). 용량만 다르고 허가·취소일이 같은 품목은 한 줄로 묶었습니다.",
-                   "「취소」는 허가 취소·자진 취하·양도양수를 가리지 않습니다(사유는 이 자료에 없음). 생산·수입 실적과 약값도 이 자료에 없습니다.",
+                   "「취소」는 허가 취소·자진 취하·양도양수를 가리지 않습니다(사유는 이 자료에 없음). 생산·수입 실적은 아래 표에 따로 있습니다(식약처, 2019년부터).",
                    "「급여 코드 있음」은 건강보험 제품코드가 적힌 품목입니다. 없다고 해서 쓰이지 않았다는 뜻은 아닙니다."]) note.appendChild(el("div", "· " + t));
   view.appendChild(note);
   const ctl = el("div", null, "ctl"), sel = el("select");
@@ -145,6 +145,23 @@ async function renderRp(view, q) {
     trk.appendChild(bar); row.append(lab, trk); gt.appendChild(row);
   }
   view.appendChild(gt);
+  // 생산·수입 실적(식약처, 2019년~): 생산 = 원, 수입 = 미국 달러 — 단위가 달라 합치지 않는다
+  const py = rp.perf_years || [], withPerf = items.filter(r => r.perf);
+  if (py.length && withPerf.length) {
+    view.appendChild(el("h2", `생산·수입 실적 (${py[0]}~${py[py.length - 1]}년)`));
+    view.appendChild(el("p", `출처: ${rp.perf_source}. 국내 생산은 원, 수입은 미국 달러로 보고된 값 그대로입니다(환산하지 않음). 빈칸은 그해 보고가 없는 것입니다. 실적이 한 번도 없는 품목은 뺐습니다.`, "detail"));
+    const won = v => v >= 100 ? (v / 100).toFixed(1) + "억 원" : Math.round(v * 100).toLocaleString() + "만 원";
+    const usd = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : v >= 1e4 ? "$" + Math.round(v / 1e3).toLocaleString() + "K" : "$" + Math.round(v).toLocaleString();
+    const [pt, pb] = table(["분류", "제품", "업체", "구분", ...py.map(y => y + "")]);
+    for (const r of withPerf) for (const part of ["생산", "수입"]) {
+      if (!py.some(y => r.perf[y]?.[part])) continue;
+      const tr = el("tr"); for (const v of [r.g, r.n, r.c, part]) tr.appendChild(el("td", v)); tr.children[3].style.whiteSpace = "nowrap";
+      for (const y of py) { const v = r.perf[y]?.[part]; tr.appendChild(el("td", v ? (part === "생산" ? won(v) : usd(v)) : "", "num")); }
+      pb.appendChild(tr);
+    }
+    for (const th of pt.querySelectorAll("th")) if (/^\d{4}$/.test(th.textContent)) th.className = "num";
+    view.appendChild(pt);
+  }
   const det = el("details"); det.appendChild(el("summary", "표로 보기"));
   const [tb, body] = table(["분류", "제품", "업체", "허가일", "취소일", "용량 수", "급여 코드"]);
   for (const r of items) { const tr = el("tr"); for (const v of [r.g, r.n, r.c, r.a, r.x || "유지 중", r.k, r.paid ? "있음" : ""]) tr.appendChild(el("td", v)); body.appendChild(tr); }

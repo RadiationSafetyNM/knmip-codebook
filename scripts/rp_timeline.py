@@ -44,7 +44,7 @@ def main() -> None:
         k = r["품목기준코드"]
         it = items.setdefault(k, {"n": re.sub(r"\s*\([^()]*\d[^()]*\)\s*$", "", r["한글상품명"]).strip(),
                                   "c": re.sub(r"\(주\)|주식회사|\(유\)|\(재\)", "", r["업체명"]).strip(),
-                                  "a": r["품목허가일자"] or None, "x": r["취소일자"] or None, "atc": atc, "paid": False})
+                                  "a": r["품목허가일자"] or None, "x": r["취소일자"] or None, "atc": atc, "paid": False, "ids": [k]})
         it["paid"] = it["paid"] or bool((r.get("제품코드(개정후)") or "").strip())
     # 같은 업체가 같은 날 허가받아 같은 날 끝난 품목(용량만 다른 것)은 한 줄로 묶는다
     merged: dict[tuple, dict] = {}
@@ -60,13 +60,26 @@ def main() -> None:
                 i += 1
             m["n"] = (m["n"][:i].rstrip("(0123456789. ") or m["n"])
             m["k"] += 1
+            m["ids"] += it["ids"]
             m["paid"] = m["paid"] or it["paid"]
         else:
             merged[k] = {**it, "k": 1}
     rows = list(merged.values())
+    # 생산·수입 실적(식약처, scripts/rp_perf.py 가 받아 둔 것)을 줄마다 더해 붙인다 — 생산 = 백만 원, 수입 = 미국 달러
+    perf_path = ROOT / "stats" / "rp_perf.json"
+    perf = json.loads(perf_path.read_text()) if perf_path.exists() else {"rows": {}, "years": []}
+    for r in rows:
+        p: dict[str, dict[str, float]] = {}
+        for i in r["ids"]:
+            for y, d in perf["rows"].get(i, {}).items():
+                for part, v in d.items():
+                    p.setdefault(y, {})[part] = round(p.get(y, {}).get(part, 0) + v, 3)
+        if p:
+            r["perf"] = p
     rows.sort(key=lambda r: (not r["tx"], r["g"], r["a"]))
     out = {"source": "건강보험심사평가원 약가마스터 의약품표준코드(공공데이터포털)", "made": date.today().isoformat(),
-           "file": sys.argv[2] if len(sys.argv) > 2 else Path(sys.argv[1]).name, "items": rows}
+           "file": sys.argv[2] if len(sys.argv) > 2 else Path(sys.argv[1]).name,
+           "perf_years": sorted(perf["years"]), "perf_source": "식품의약품안전처 의약품 생산수입실적(공공데이터포털)", "items": rows}
     (ROOT / "stats" / "rp_products.json").write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"품목 {len(items)}개 → {len(rows)}줄(치료용 {sum(r['tx'] for r in rows)}) → stats/rp_products.json")
 
