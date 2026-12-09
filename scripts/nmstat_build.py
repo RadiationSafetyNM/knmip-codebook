@@ -67,22 +67,34 @@ def build() -> tuple[list[dict], list[list], dict]:
                   "in_codebook": bool(links.get(c["st5Cd"])), "knmip_ids": sorted(set(links.get(c["st5Cd"], [])))}
                  for c in codes]
     known = {c["st5_cd"] for c in code_rows}
+    # PET 옛 코드(2019 수가 개편 전) → 지금 코드에 더한다(지금 코드가 부위별로 여러 약을 묶으므로 뜻이 같다)
+    old = json.loads((ROOT / "stats" / "hira_nm_old_codes.json").read_text())
+    to_new = {o["old"]: o["new"] for o in old["codes"]}
     num = lambda v: int(v) if v not in (None, "") else None
-    count_rows, years = [], set()
+    acc: dict[tuple, list] = {}
     for key, items in counts.items():
         code, year = key.split("|")
+        if code in to_new:
+            if int(year) > old["until_year"]:
+                continue
+            code = to_new[code]
         if code not in known:
             continue
         for it in items:
             if "error" in it or it.get("totUseQty") in (None, "") and it.get("ptntCnt") in (None, ""):
                 continue
-            count_rows.append([code, int(year), it.get("diagCdNm", "?"), num(it.get("ptntCnt")), num(it.get("totUseQty")),
-                               num(it.get("diagAmt"))])
-            years.add(int(year))
+            k = (code, int(year), it.get("diagCdNm", "?"))
+            vals = [num(it.get("ptntCnt")), num(it.get("totUseQty")), num(it.get("diagAmt"))]
+            if k in acc:   # 같은 해·종별에 지금 코드와 옛 코드가 함께 있으면 더한다(환자 수는 겹칠 수 있어 근사)
+                acc[k] = [None if a is None and b is None else (a or 0) + (b or 0) for a, b in zip(acc[k], vals)]
+            else:
+                acc[k] = vals
+    count_rows = [[c, y, t, *v] for (c, y, t), v in sorted(acc.items())]
+    years = {y for _, y, _ in acc}
     meta = {"updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "source": "건강보험심사평가원 진료행위정보서비스·수가기준정보조회서비스(공공데이터포털) — 급여 청구 기준",
             "years": f"{min(years)}-{max(years)}" if years else "",
-            "note": "골밀도는 모든 진료과 합계. PET(HK010 등)은 2019년 수가 개편 이후 코드만 — 그 전 PET 은 옛 코드라 빠져 있음."}
+            "note": "골밀도는 모든 진료과 합계. PET 2010~2019 는 2019년 수가 개편 전 옛 코드(HZ331~336 등 20개)를 지금 코드(HK010~060)에 더한 값 — 대응표 stats/hira_nm_old_codes.json. 2019 는 옛·새 코드 합산(환자 수는 겹칠 수 있음)."}
     return code_rows, count_rows, meta
 
 
