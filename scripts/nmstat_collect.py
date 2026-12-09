@@ -38,17 +38,17 @@ def main() -> None:
     print(f"코드 {len(codes)} × 연도 {years[0]}~{years[-1]} — 받을 것 {len(todo)}건(이미 {len(cache)}건)")
     done, failed = 0, []
     for c, y in todo:
-        for attempt in range(3):
+        for attempt in range(5):
             try:
                 _, items = x.call("mdlrtActionInfoService/getMdlrtActionByClassesStats", pageNo=1, numOfRows=10,
                                   year=str(y), stdType="1", st5Cd=c)
                 cache[f"{c}|{y}"] = items
                 break
             except Exception as exc:
-                if attempt == 2:
+                if attempt == 4:
                     print(f"  실패 {c} {y}: {exc}", file=sys.stderr)
                     failed.append((c, y))
-                time.sleep(2 * (attempt + 1))
+                time.sleep(5 * 2 ** attempt)          # 서버 자원 부족(resultCode 99)은 잠시 뒤 풀린다: 5·10·20·40초
         done += 1
         if done % 100 == 0:
             CACHE.write_text(json.dumps(cache, ensure_ascii=False))

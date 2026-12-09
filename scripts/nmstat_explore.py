@@ -38,6 +38,10 @@ def call(path: str, **params) -> tuple[int, list[dict]]:
     err = re.search(r"<(?:errMsg|returnAuthMsg)>([^<]*)", t)
     if err and "NORMAL" not in err.group(1):
         raise RuntimeError(err.group(1))
+    # 정상 응답 머리(resultCode 00)가 없으면 실패로 본다 — 부하 때 오는 엉뚱한 응답을 "자료 없음"으로 읽으면
+    # 수집이 빈 값을 쌓고, 연도 단위 덮어쓰기에서 멀쩡한 줄이 지워진다.
+    if not re.search(r"<resultCode>0+</resultCode>", t):
+        raise RuntimeError("정상 응답이 아님: " + re.sub(r"\s+", " ", t[:160]))
     total = int((re.search(r"<totalCount>(\d+)", t) or [0, 0])[1])
     items = [dict(re.findall(r"<(\w+)>([^<]*)</\1>", it)) for it in re.findall(r"<item>(.*?)</item>", t, re.S)]
     return total, items
