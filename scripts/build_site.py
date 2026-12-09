@@ -18,6 +18,7 @@ def main() -> None:
     page = (ROOT / "site/index.html").read_text(encoding="utf-8")
     (OUT / "index.html").write_text(page.replace("__ADMIN_CONTACT__", os.environ.get("KNMIP_ADMIN_CONTACT", "")), encoding="utf-8")
     shutil.copy(ROOT / "docs/RELEASES.md", OUT / "RELEASES.md")
+    shutil.copy(ROOT / "stats/rp_link.json", OUT / "data/rp_link.json")           # 약별 공급 ↔ 검사 잇기(건수는 없음)
     shutil.copy(ROOT / "stats/rp_products.json", OUT / "data/rp_products.json")   # 방사성의약품 허가·취소 연표(공개 자료)
     index = []
     for v in knmip.VERSIONS:

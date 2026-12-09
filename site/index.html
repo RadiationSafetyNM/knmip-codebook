@@ -342,6 +342,7 @@ const BMD = "골밀도", TX = "치료", TXI = "치료 후 영상";
 const SEP = new Set([TX, TXI, BMD]);          // 핵의학 영상 합계에서 빼고 따로 보여 주는 군
 const GLABEL = { [BMD]: "골밀도 (전 진료과)", [TX]: "치료 (개봉선원)", [TXI]: "치료 후 영상 (체내섭취평가)" };
 const glabel = g => GLABEL[g] || g;
+let rpLink = null;
 let nm = null, nmView = { metric: "uses", year: null, grp: null, open: null };
 function prepStats(d) {
   const codes = new Map(d.codes.map(c => [c.st5_cd, c]));
@@ -499,6 +500,27 @@ async function renderStats(view, q) {
   rowFor("핵의학 영상 합계 (골밀도·치료 제외)", [...nm.codes.values()].filter(c => !SEP.has(c.grp)).map(c => c.st5_cd), true);
   for (const gg of nm.groups) rowFor(glabel(gg), byGrp(gg));
   const cw = el("div", null, "wrap"); cw.appendChild(ct); view.appendChild(cw);
+  // 약별 공급과 검사: 코드북(약 ↔ EDI)으로 검사 건수를 약별로 나누고, 식약처 생산·수입 실적과 나란히 놓는다
+  if (!rpLink) { try { rpLink = await (await fetch("data/rp_link.json")).json(); } catch (e) { rpLink = { groups: [] }; } if (g !== gen) return; }
+  if (rpLink.groups.length) {
+    const FX = 1300, py = rpLink.perf_years || [], hasPerf = py.includes(y);
+    view.appendChild(el("h2", `약별 공급과 검사 — ${y}년`));
+    view.appendChild(el("p", `검사 건수 = 심평원 시행 횟수를 코드북(판본 ${rpLink.book})의 「방사성의약품 ↔ EDI」로 약별로 나눈 값입니다(한 코드에 약이 여럿이면 2019년 학회 건수 비로 나눔 — 추정). 공급 = 식약처 생산·수입 실적(${py[0]}~${py[py.length - 1]}년, 생산은 원·수입은 달러). 건당 약값은 수입을 1달러 ${FX.toLocaleString()}원으로 바꿔 더한 어림값이며, 비급여 검사가 빠져 있어 PET 은 실제보다 크게 나옵니다.`, "detail"));
+    const [lt, lb] = table(["약", "형태", "검사 건수", "유지 품목", "공급 업체", "국내 생산", "수입", "건당 약값(어림)"]);
+    for (const [i, th] of [...lt.querySelectorAll("th")].entries()) if ([2, 3, 5, 6, 7].includes(i)) th.className = "num";
+    for (const g of rpLink.groups) {
+      let ex = 0; for (const cd in g.codes) ex += (nm.tot[cd]?.[y]?.uses || 0) * g.codes[cd];
+      const p = g.perf[y] || {}, won = (p["생산"] || 0) * 1e6, usd = p["수입"] || 0, tr = el("tr");
+      const cells = [g.name, g.kind, Math.round(ex).toLocaleString(), g.active, g.firms.length + "곳",
+                     !hasPerf ? "" : won ? (won / 1e8).toFixed(1) + "억 원" : "—", !hasPerf ? "" : usd ? "$" + Math.round(usd / 1e4).toLocaleString() + "만" : "—",
+                     hasPerf && ex >= 1 && (won || usd) ? Math.round((won + usd * FX) / ex / 100) * 100 >= 1e4 ? ((won + usd * FX) / ex / 1e4).toFixed(1) + "만 원" : (Math.round((won + usd * FX) / ex / 100) * 100).toLocaleString() + "원" : ""];
+      cells.forEach((v, i) => { const td = el("td", v, [2, 3, 5, 6, 7].includes(i) ? "num" : null); if (i === 4) td.title = g.firms.join(", "); tr.appendChild(td); });
+      lb.appendChild(tr);
+    }
+    const lw = el("div", null, "wrap"); lw.appendChild(lt); view.appendChild(lw);
+    if (!hasPerf) view.appendChild(el("p", `${y}년은 생산·수입 실적이 없습니다(식약처 자료는 ${py[0]}년부터).`, "detail"));
+    view.appendChild(el("p", "유지 품목이 있는데 실적이 「—」인 약(MAA·PYP·I-123 MIBG 등)은 실적 보고가 다른 이름으로 올라갔거나 빠진 것일 수 있습니다. 업체 수 칸에 마우스를 올리면 업체 이름이 나옵니다.", "detail"));
+  }
   // 코드별 상세
   view.appendChild(el("h2", `코드별 — ${y}년 ${METRIC[m][0]}`));
   const fl = el("p", null, "detail");
