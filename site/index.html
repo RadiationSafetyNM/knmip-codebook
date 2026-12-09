@@ -112,7 +112,11 @@ async function renderRp(view, q) {
   for (const [k, t] of [["tx", "치료용"], ["dx", "진단용"], ["all", "전체"]]) { const o = el("option", t); o.value = k; o.selected = k === rpView; sel.appendChild(o); }
   sel.onchange = () => { rpView = sel.value; render(); };
   const lb = el("label", "범위 "); lb.appendChild(sel); ctl.appendChild(lb); view.appendChild(ctl);
-  const items = rp.items.filter(r => (rpView === "all" || (rpView === "tx") === r.tx) && (!q || (r.n + " " + r.c + " " + r.g).toLowerCase().includes(q)));
+  // 치료용은 핵종·약별로, 진단용은 공급 형태(제너레이터·키트·완제품)별로 묶는다
+  const K = r => r.tx ? r.g : r.f, organ = r => r.tx ? "" : r.g.replace("진단 — ", "");
+  const items = rp.items.filter(r => (rpView === "all" || (rpView === "tx") === r.tx) && (!q || (r.n + " " + r.c + " " + r.g + " " + r.f).toLowerCase().includes(q)))
+    .sort((a, b) => (b.tx - a.tx) || K(a).localeCompare(K(b), "ko") || a.a.localeCompare(b.a));
+  if (rpView !== "tx") view.appendChild(el("p", "진단용은 공급 형태로 묶었습니다. ① 제너레이터에서 Tc-99m 을 뽑아 ② 키트에 넣어 병원에서 표지합니다 — 검사 한 건에 두 품목이 함께 쓰입니다. ③ 은 조제소에서 미리 표지해 단위 용량으로 공급하던 품목, ④·⑤ 는 바로 쓰는 완제품입니다. 형태는 제품 이름과 ATC 코드로 자동 분류한 것이라 틀린 곳이 있을 수 있습니다.", "detail"));
   if (!items.length) { view.appendChild(el("p", "해당하는 품목이 없습니다.", "detail")); return; }
   const y0 = Math.floor(Math.min(...items.map(r => yr(r.a))) / 5) * 5, y1 = now.getFullYear() + 1, t0 = T(y0 + "-01-01"), t1 = T(y1 + "-01-01");
   const P = t => (Math.min(Math.max(t, t0), t1) - t0) / (t1 - t0) * 100;
@@ -134,9 +138,9 @@ async function renderRp(view, q) {
   gt.append(axis, tip);
   let g = null;
   for (const r of items) {
-    if (r.g !== g) { g = r.g; const n = items.filter(x => x.g === g); gt.appendChild(el("div", `${g} — ${n.reduce((s, x) => s + x.k, 0)}개 품목 중 유지 ${n.filter(x => !x.x).reduce((s, x) => s + x.k, 0)}개`, "grp")); }
+    if (K(r) !== g) { g = K(r); const n = items.filter(x => K(x) === g); gt.appendChild(el("div", `${g} — ${n.reduce((s, x) => s + x.k, 0)}개 품목 중 유지 ${n.filter(x => !x.x).reduce((s, x) => s + x.k, 0)}개`, "grp")); }
     const row = el("div", null, "row"), lab = el("div", r.n + (r.k > 1 ? ` (${r.k}개 용량)` : ""), "lab"), trk = el("div", null, "trk"), bar = el("div", null, "gb " + (r.x ? "end" : "on"));
-    lab.appendChild(el("small", r.c)); lab.title = r.n + " — " + r.c;
+    lab.appendChild(el("small", r.c + (organ(r) ? " · " + organ(r) : ""))); lab.title = r.n + " — " + r.c;
     const a = P(T(r.a)), b = r.x ? P(T(r.x)) : 100; bar.style.left = a + "%"; bar.style.width = Math.max(b - a, 0.3) + "%";
     const text = `${r.n} · ${r.c} · 허가 ${r.a} · ${r.x ? "취소 " + r.x : "유지 중"}${r.paid ? " · 급여 코드 있음" : ""}`;
     row.setAttribute("aria-label", text);
@@ -153,18 +157,28 @@ async function renderRp(view, q) {
     const won = v => v >= 100 ? (v / 100).toFixed(1) + "억 원" : Math.round(v * 100).toLocaleString() + "만 원";
     const usd = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : v >= 1e4 ? "$" + Math.round(v / 1e3).toLocaleString() + "K" : "$" + Math.round(v).toLocaleString();
     const [pt, pb] = table(["분류", "제품", "업체", "구분", ...py.map(y => y + "")]);
-    for (const r of withPerf) for (const part of ["생산", "수입"]) {
-      if (!py.some(y => r.perf[y]?.[part])) continue;
-      const tr = el("tr"); for (const v of [r.g, r.n, r.c, part]) tr.appendChild(el("td", v)); tr.children[3].style.whiteSpace = "nowrap";
-      for (const y of py) { const v = r.perf[y]?.[part]; tr.appendChild(el("td", v ? (part === "생산" ? won(v) : usd(v)) : "", "num")); }
+    const gsum = {};   // 묶음별 합(생산·수입 따로)
+    for (const r of withPerf) for (const y of py) for (const part of ["생산", "수입"]) { const v = r.perf[y]?.[part]; if (v) ((gsum[K(r)] ??= {})[part] ??= {})[y] = ((gsum[K(r)][part][y]) || 0) + v; }
+    for (const k of Object.keys(gsum)) for (const part of ["생산", "수입"]) if (gsum[k][part]) {
+      const tr = el("tr"); for (const v of [k, "합계", "", part]) tr.appendChild(el("td", v)); tr.style.fontWeight = "700"; tr.children[3].style.whiteSpace = "nowrap";
+      for (const y of py) { const v = gsum[k][part][y]; tr.appendChild(el("td", v ? (part === "생산" ? won(v) : usd(v)) : "", "num")); }
       pb.appendChild(tr);
     }
-    for (const th of pt.querySelectorAll("th")) if (/^\d{4}$/.test(th.textContent)) th.className = "num";
+    // 품목이 많으면(진단용) 묶음 합계만 먼저 보이고 품목별 줄은 접어 둔다
+    const [it, ib] = withPerf.length > 12 ? table(["분류", "제품", "업체", "구분", ...py.map(y => y + "")]) : [null, pb];
+    for (const r of withPerf) for (const part of ["생산", "수입"]) {
+      if (!py.some(y => r.perf[y]?.[part])) continue;
+      const tr = el("tr"); for (const v of [K(r), r.n, r.c, part]) tr.appendChild(el("td", v)); tr.children[3].style.whiteSpace = "nowrap";
+      for (const y of py) { const v = r.perf[y]?.[part]; tr.appendChild(el("td", v ? (part === "생산" ? won(v) : usd(v)) : "", "num")); }
+      ib.appendChild(tr);
+    }
+    for (const t of [pt, it]) if (t) for (const th of t.querySelectorAll("th")) if (/^\d{4}$/.test(th.textContent)) th.className = "num";
     view.appendChild(pt);
+    if (it) { const d = el("details"); d.append(el("summary", `품목별 실적 보기 (${withPerf.length}개 품목)`), it); view.appendChild(d); }
   }
   const det = el("details"); det.appendChild(el("summary", "표로 보기"));
   const [tb, body] = table(["분류", "제품", "업체", "허가일", "취소일", "용량 수", "급여 코드"]);
-  for (const r of items) { const tr = el("tr"); for (const v of [r.g, r.n, r.c, r.a, r.x || "유지 중", r.k, r.paid ? "있음" : ""]) tr.appendChild(el("td", v)); body.appendChild(tr); }
+  for (const r of items) { const tr = el("tr"); for (const v of [K(r) + (organ(r) ? " / " + organ(r) : ""), r.n, r.c, r.a, r.x || "유지 중", r.k, r.paid ? "있음" : ""]) tr.appendChild(el("td", v)); body.appendChild(tr); }
   det.appendChild(tb); view.appendChild(det);
 }
 async function loadVersion(v) { book = await (await fetch(`data/v${v}.json`)).json(); render(); }

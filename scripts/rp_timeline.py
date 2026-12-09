@@ -30,6 +30,28 @@ def group(atc: str) -> tuple[str, bool]:
     return DX.get(atc[:4], "분류 없음(ATC 미기재)"), False
 
 
+PET_ATC = ("V09AX04", "V09AX05", "V09AX06", "V09AX07", "V09GX04", "V09IX04", "V09IX05", "V09IX06", "V09IX07", "V09IX08",
+           "V09IX09", "V09IX10", "V09IX11", "V09IX12", "V09IX13", "V09IX14", "V09IX15", "V09IX16", "V09IX17")
+OTHER_ATC = ("V09GX01", "V09HX01", "V09FX02", "V09FX03", "V09AB", "V09IX01", "V09IX02", "V09IB", "V09XX", "V09CX01", "V09EX")
+
+
+def form(name: str, atc: str) -> str:
+    """진단용 품목의 공급 형태 — 제너레이터·키트는 병원에서 표지해 쓰고, 나머지는 바로 쓰는 완제품이다."""
+    if re.search(r"제너레이터|제네레이터", name):
+        return "① 제너레이터 (Mo-99/Tc-99m)"
+    if atc.startswith("V04"):
+        return "⑥ 기타 (C-14 요소 호기 검사 등)"
+    if atc.startswith(PET_ATC) or re.search(r"18\s?F|F-?18|13N|N-13|11C|C-11|68Ga|Ga-68|에프디지|FDG", name):
+        return "⑤ PET 완제품 (F-18 등)"
+    if re.search(r"테크네튬\(99|99mTc|99MTC|99엠티씨|과테크네[튬티]", name):
+        return "③ Tc-99m 조제 완제품 (표지된 단위 용량)"
+    if atc.startswith(OTHER_ATC) or re.search(r"탈륨|201|갈륨|67Ga|123|131|인듐|111|크롬|51Cr|제논|133", name):
+        return "④ 다른 핵종 완제품 (Tl-201·I-123·Ga-67 등)"
+    if atc.startswith("V09"):
+        return "② 키트 (Tc-99m 표지용 콜드 키트)"
+    return "⑦ 분류 못함 (ATC 없음)"
+
+
 def main() -> None:
     raw = Path(sys.argv[1]).read_bytes()
     try:
@@ -44,7 +66,7 @@ def main() -> None:
         k = r["품목기준코드"]
         it = items.setdefault(k, {"n": re.sub(r"\s*\([^()]*\d[^()]*\)\s*$", "", r["한글상품명"]).strip(),
                                   "c": re.sub(r"\(주\)|주식회사|\(유\)|\(재\)", "", r["업체명"]).strip(),
-                                  "a": r["품목허가일자"] or None, "x": r["취소일자"] or None, "atc": atc, "paid": False, "ids": [k]})
+                                  "full": r["한글상품명"], "a": r["품목허가일자"] or None, "x": r["취소일자"] or None, "atc": atc, "paid": False, "ids": [k]})
         it["paid"] = it["paid"] or bool((r.get("제품코드(개정후)") or "").strip())
     # 같은 업체가 같은 날 허가받아 같은 날 끝난 품목(용량만 다른 것)은 한 줄로 묶는다
     merged: dict[tuple, dict] = {}
@@ -52,13 +74,15 @@ def main() -> None:
         if not it["a"]:
             continue
         it["g"], it["tx"] = group(it["atc"])
-        k = (it["c"], it["g"], it["a"], it["x"])
+        it["f"] = "치료용" if it["tx"] else form(it["full"], it["atc"])
+        k = (it["c"], it["g"], it["f"], it["a"], it["x"])
         if k in merged:
             m = merged[k]
             i = 0
             while i < min(len(m["n"]), len(it["n"])) and m["n"][i] == it["n"][i]:
                 i += 1
-            m["n"] = (m["n"][:i].rstrip("(0123456789. ") or m["n"])
+            if i >= 6:   # 앞머리가 충분히 같을 때만 줄인다(아니면 첫 품목 이름을 둔다)
+                m["n"] = m["n"][:i].rstrip("(0123456789. ")
             m["k"] += 1
             m["ids"] += it["ids"]
             m["paid"] = m["paid"] or it["paid"]
@@ -76,6 +100,8 @@ def main() -> None:
                     p.setdefault(y, {})[part] = round(p.get(y, {}).get(part, 0) + v, 3)
         if p:
             r["perf"] = p
+    for r in rows:
+        r.pop("full", None)
     rows.sort(key=lambda r: (not r["tx"], r["g"], r["a"]))
     out = {"source": "건강보험심사평가원 약가마스터 의약품표준코드(공공데이터포털)", "made": date.today().isoformat(),
            "file": sys.argv[2] if len(sys.argv) > 2 else Path(sys.argv[1]).name,
