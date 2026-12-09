@@ -237,7 +237,10 @@ async function renderRequest(view) {
 // 자료는 nmstat_data(token) 한 번으로 받아(약 300 KB) 이 탭에서만 메모리에 둔다. 저장하지 않는다.
 const INST = ["상급종합병원", "종합병원", "병원급", "의원급", "보건기관등"];
 const METRIC = { uses: ["시행 횟수", "회"], patients: ["환자 수", "명"], amount_k: ["진료금액", "억 원"] };
-const BMD = "골밀도";
+const BMD = "골밀도", TX = "치료", TXI = "치료 후 영상";
+const SEP = new Set([TX, TXI, BMD]);          // 핵의학 영상 합계에서 빼고 따로 보여 주는 군
+const GLABEL = { [BMD]: "골밀도 (전 진료과)", [TX]: "치료 (개봉선원)", [TXI]: "치료 후 영상 (체내섭취평가)" };
+const glabel = g => GLABEL[g] || g;
 let nm = null, nmView = { metric: "uses", year: null, grp: null, open: null };
 function prepStats(d) {
   const codes = new Map(d.codes.map(c => [c.st5_cd, c]));
@@ -257,8 +260,8 @@ function prepStats(d) {
   const ys = [...years].sort((a, b) => a - b), last = ys[ys.length - 1];
   const grpSum = {};
   for (const [cd, c] of codes) for (const y in tot[cd] || {}) ((grpSum[c.grp] ??= {})[y] ??= 0, grpSum[c.grp][y] += tot[cd][y].uses || 0);
-  const groups = Object.keys(grpSum).filter(g => g !== BMD).sort((a, b) => (grpSum[b][last] || 0) - (grpSum[a][last] || 0));
-  if (grpSum[BMD]) groups.push(BMD);
+  const groups = Object.keys(grpSum).filter(g => !SEP.has(g)).sort((a, b) => (grpSum[b][last] || 0) - (grpSum[a][last] || 0));
+  for (const g of [TX, TXI, BMD]) if (grpSum[g]) groups.push(g);
   return { meta: d.meta || {}, codes, tot, typ, years: ys, groups };
 }
 const val = (v, m) => v == null || v[m] == null ? null : m === "amount_k" ? v[m] / 1e5 : v[m];     // 진료금액: 천 원 → 억 원
@@ -343,6 +346,7 @@ async function renderStats(view, q) {
   warn.appendChild(el("div", `출처: ${nm.meta.source || "건강보험심사평가원 진료행위정보서비스(공공데이터포털)"}${upd ? " · 갱신 " + upd : ""} · 자료 ${nm.years[0]}~${last}년`));
   for (const t of ["급여 청구만 셉니다 — 검진 등 비급여는 빠져 있습니다(특히 FDG PET 은 실제보다 적게 보입니다).",
                    "골밀도는 핵의학 분류 번호 안에 있지만 모든 진료과 합계입니다. 핵의학 합계에서 빼고 따로 보여 줍니다.",
+                   "치료는 투여 방법 단위입니다 — 경구(HD071)는 사실상 I-131, 정맥(HD072)은 MIBG·Lu-177·Ra-223 등을 묶은 값, 기타(HD073)는 Y-90 등(다른 과 시행 포함 가능). 비급여 치료(플루빅토 등)는 없습니다. 치료와 치료 후 영상은 영상 합계에서 뺍니다.",
                    "PET 2010~2018년은 2019년 수가 개편 전의 옛 코드(HZ331 등)를 지금 코드에 합친 값입니다(2019년은 옛·새 코드 합산). 2014년 하반기 FDG PET 급여 축소로 2015년에 크게 줄었습니다.",
                    "통계 단위는 심평원 행위 코드 앞 5자리입니다. 표준명칭과의 대응은 코드북 EDI 기준이며, 한 코드에 여러 표준명칭이 속할 수 있습니다."]) warn.appendChild(el("div", "· " + t));
   view.appendChild(warn);
@@ -354,9 +358,9 @@ async function renderStats(view, q) {
   const dl = button("내려받기 (CSV)", true); dl.onclick = nmCsv; ctl.appendChild(dl);
   view.appendChild(ctl);
   // 머리 숫자: 기준 연도 핵의학 합계(골밀도 제외)
-  const nmTotal = yr => { let s = null; for (const gg of nm.groups) if (gg !== BMD) { const v = grpSeries(gg, m).find(p => p.x === yr)?.y; if (v != null) s = (s || 0) + v; } return s; };
+  const nmTotal = yr => { let s = null; for (const gg of nm.groups) if (!SEP.has(gg)) { const v = grpSeries(gg, m).find(p => p.x === yr)?.y; if (v != null) s = (s || 0) + v; } return s; };
   const tile = el("div", null, "tile"), cur = nmTotal(y);
-  tile.append(el("span", `${y}년 핵의학 영상 ${METRIC[m][0]} (골밀도 제외)`, "sub"), el("b", fmt(cur, m)), delta(cur, nmTotal(y - 1)));
+  tile.append(el("span", `${y}년 핵의학 영상 ${METRIC[m][0]} (골밀도·치료 제외)`, "sub"), el("b", fmt(cur, m)), delta(cur, nmTotal(y - 1)));
   view.appendChild(tile);
   // 검사군별 연도 추이(작은 그림 여러 개 — 검사군마다 크기가 달라 각자 세로축)
   view.appendChild(el("h2", `검사군별 연도 추이 — ${METRIC[m][0]}`));
@@ -366,7 +370,7 @@ async function renderStats(view, q) {
     const pts = grpSeries(gg, m), v = pts.find(p => p.x === y)?.y, pv = pts.find(p => p.x === y - 1)?.y;
     const card = el("div", null, "mini"); card.setAttribute("role", "button"); card.tabIndex = 0;
     card.setAttribute("aria-pressed", S.grp === gg);
-    card.appendChild(el("div", gg === BMD ? "골밀도 (전 진료과)" : gg, "t"));
+    card.appendChild(el("div", glabel(gg), "t"));
     const vl = el("div", `${y}년 ${fmt(v, m)} `, "v"); vl.appendChild(delta(v, pv)); card.appendChild(vl);
     card.appendChild(lineChart(pts, m));
     const pick = () => { S.grp = S.grp === gg ? null : gg; S.open = null; render(); };
@@ -390,8 +394,8 @@ async function renderStats(view, q) {
     tr.appendChild(el("td", fmt(all, m, true), "num")); cb.appendChild(tr);
   };
   const byGrp = gg => [...nm.codes.values()].filter(c => c.grp === gg).map(c => c.st5_cd);
-  rowFor("핵의학 영상 합계 (골밀도 제외)", [...nm.codes.values()].filter(c => c.grp !== BMD).map(c => c.st5_cd), true);
-  for (const gg of nm.groups) rowFor(gg === BMD ? "골밀도 (전 진료과)" : gg, byGrp(gg));
+  rowFor("핵의학 영상 합계 (골밀도·치료 제외)", [...nm.codes.values()].filter(c => !SEP.has(c.grp)).map(c => c.st5_cd), true);
+  for (const gg of nm.groups) rowFor(glabel(gg), byGrp(gg));
   const cw = el("div", null, "wrap"); cw.appendChild(ct); view.appendChild(cw);
   // 코드별 상세
   view.appendChild(el("h2", `코드별 — ${y}년 ${METRIC[m][0]}`));
@@ -402,7 +406,7 @@ async function renderStats(view, q) {
   const rows = [...nm.codes.values()].filter(c => (!S.grp || c.grp === S.grp) &&
     (!q || [c.st5_cd, c.name, c.div_no, c.grp, ...c.knmip_ids].some(x => (x || "").toLowerCase().includes(q))))
     .map(c => ({ c, v: val(nm.tot[c.st5_cd]?.[y], m), p: val(nm.tot[c.st5_cd]?.[y - 1], m) }))
-    .sort((a, b) => (a.c.grp === BMD) - (b.c.grp === BMD) || (b.v ?? -1) - (a.v ?? -1) || a.c.st5_cd.localeCompare(b.c.st5_cd));   // 골밀도(전 진료과)는 맨 뒤
+    .sort((a, b) => SEP.has(a.c.grp) - SEP.has(b.c.grp) || (b.v ?? -1) - (a.v ?? -1) || a.c.st5_cd.localeCompare(b.c.st5_cd));   // 골밀도(전 진료과)는 맨 뒤
   const [kt, kb] = table(["코드", "심평원 수가 이름", "분류 번호", "검사군", "대응 표준명칭", METRIC[m][0], "전년 대비"]);
   kt.querySelectorAll("th")[5].classList.add("num"); kt.querySelectorAll("th")[6].classList.add("num");
   for (const { c, v, p } of rows) {

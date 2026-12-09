@@ -1238,5 +1238,47 @@
   "uses_2019": 92,
   "uses_2023": null,
   "uses_2024": 1
+ },
+ {
+  "st5Cd": "HD071",
+  "name": "개봉선원치료-경구투여방법",
+  "div": "다407가",
+  "category": "핵의학 치료",
+  "in_codebook": false
+ },
+ {
+  "st5Cd": "HD072",
+  "name": "개봉선원치료-정맥주사방법",
+  "div": "다407나",
+  "category": "핵의학 치료",
+  "in_codebook": false
+ },
+ {
+  "st5Cd": "HD073",
+  "name": "개봉선원치료-기타방법[복막천자,흉강천자,관절천자등]",
+  "div": "다407다",
+  "category": "핵의학 치료",
+  "in_codebook": false
+ },
+ {
+  "st5Cd": "HD074",
+  "name": "체내섭취평가-전신스캔방법",
+  "div": "다407-1가",
+  "category": "핵의학 치료",
+  "in_codebook": false
+ },
+ {
+  "st5Cd": "HD075",
+  "name": "체내섭취평가-단일광자전산화단층촬영방법",
+  "div": "다407-1나",
+  "category": "핵의학 치료",
+  "in_codebook": false
+ },
+ {
+  "st5Cd": "HD076",
+  "name": "체내섭취평가-양전자방출단층촬영방법",
+  "div": "다407-1다",
+  "category": "핵의학 치료",
+  "in_codebook": false
  }
 ]

@@ -30,7 +30,7 @@ def main() -> None:
     ap.add_argument("--refresh", type=int, default=2, help="매번 다시 받을 최근 연도 수")
     a = ap.parse_args()
     codes = [c["st5Cd"] for c in json.loads((ROOT / "stats" / "hira_nm_codes.json").read_text())
-             if c["category"] in ("핵의학 영상", "골밀도(따로)")]
+             if c["category"] in ("핵의학 영상", "골밀도(따로)", "핵의학 치료")]
     old = json.loads((ROOT / "stats" / "hira_nm_old_codes.json").read_text())
     last = date.today().year - 1
     years = list(range(a.from_year, last + 1))

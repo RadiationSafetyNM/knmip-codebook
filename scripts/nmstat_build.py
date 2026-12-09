@@ -39,6 +39,11 @@ GROUPS = [
 ]
 
 
+# 핵의학 치료(분류 번호 다407 — 방사선치료 장 안): 개봉선원치료 = 투여 방법 단위(경구 HD071 ≈ I-131, 정맥 HD072 = MIBG·Lu-177·Ra-223 등 묶음,
+# 기타 HD073 = Y-90 등). 체내섭취평가(다407-1, HD074~076)는 치료 뒤 촬영이라 "치료 후 영상"으로 따로 둔다(같은 환자를 치료와 겹쳐 세지 않게).
+THERAPY = {"HD071", "HD072", "HD073"}
+
+
 def group_of(name: str) -> str:
     return next((g for g, rx in GROUPS if re.search(rx, name)), "기타")
 
@@ -59,11 +64,12 @@ def knmip_links() -> dict[str, list[str]]:
 
 def build() -> tuple[list[dict], list[list], dict]:
     codes = [c for c in json.loads((ROOT / "stats" / "hira_nm_codes.json").read_text())
-             if c["category"] in ("핵의학 영상", "골밀도(따로)")]
+             if c["category"] in ("핵의학 영상", "골밀도(따로)", "핵의학 치료")]
     counts = json.loads((ROOT / "data" / "nmstat" / "counts.json").read_text())
     links = knmip_links()
     code_rows = [{"st5_cd": c["st5Cd"], "name": c["name"], "div_no": c["div"], "category": c["category"],
-                  "grp": group_of(c["name"]) if c["category"] == "핵의학 영상" else "골밀도",
+                  "grp": group_of(c["name"]) if c["category"] == "핵의학 영상" else "골밀도" if c["category"] == "골밀도(따로)"
+                         else "치료" if c["st5Cd"] in THERAPY else "치료 후 영상",
                   "in_codebook": bool(links.get(c["st5Cd"])), "knmip_ids": sorted(set(links.get(c["st5Cd"], [])))}
                  for c in codes]
     known = {c["st5_cd"] for c in code_rows}
@@ -94,7 +100,7 @@ def build() -> tuple[list[dict], list[list], dict]:
     meta = {"updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "source": "건강보험심사평가원 진료행위정보서비스·수가기준정보조회서비스(공공데이터포털) — 급여 청구 기준",
             "years": f"{min(years)}-{max(years)}" if years else "",
-            "note": "골밀도는 모든 진료과 합계. PET 2010~2019 는 2019년 수가 개편 전 옛 코드(HZ331~336 등 20개)를 지금 코드(HK010~060)에 더한 값 — 대응표 stats/hira_nm_old_codes.json. 2019 는 옛·새 코드 합산(환자 수는 겹칠 수 있음)."}
+            "note": "골밀도는 모든 진료과 합계. 치료(HD071~073)는 투여 방법 단위 — 경구 HD071 ≈ I-131, 정맥 HD072 는 여러 약 묶음, 비급여(플루빅토 등) 없음, Y-90 등은 다른 과 시행 포함 가능. PET 2010~2019 는 2019년 수가 개편 전 옛 코드(HZ331~336 등 20개)를 지금 코드(HK010~060)에 더한 값 — 대응표 stats/hira_nm_old_codes.json. 2019 는 옛·새 코드 합산(환자 수는 겹칠 수 있음)."}
     return code_rows, count_rows, meta
 
 
