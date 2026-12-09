@@ -105,6 +105,7 @@ async function renderRp(view, q) {
   const note = el("div", null, "note");
   for (const t of [`출처: ${rp.source} · 파일 ${rp.file} · 정리 ${rp.made}`,
                    "막대 하나가 품목 하나입니다(왼쪽 끝 = 허가일, 오른쪽 끝 = 취소일). 용량만 다르고 허가·취소일이 같은 품목은 한 줄로 묶었습니다.",
+                   "I-131 은 업체마다 용량별로 따로 허가받기도, 한 품목에 여러 용량을 담기도 했습니다. 그래서 품목 수 대신 용량 범위(mCi)와 종 수를 같은 형식으로 적었습니다.",
                    "「취소」는 허가 취소·자진 취하·양도양수를 가리지 않습니다(사유는 이 자료에 없음). 생산·수입 실적은 아래 표에 따로 있습니다(식약처, 2019년부터).",
                    "「급여 코드 있음」은 건강보험 제품코드가 적힌 품목입니다. 없다고 해서 쓰이지 않았다는 뜻은 아닙니다."]) note.appendChild(el("div", "· " + t));
   view.appendChild(note);
@@ -138,11 +139,12 @@ async function renderRp(view, q) {
   gt.append(axis, tip);
   let g = null;
   for (const r of items) {
-    if (K(r) !== g) { g = K(r); const n = items.filter(x => K(x) === g); gt.appendChild(el("div", `${g} — ${n.reduce((s, x) => s + x.k, 0)}개 품목 중 유지 ${n.filter(x => !x.x).reduce((s, x) => s + x.k, 0)}개`, "grp")); }
-    const row = el("div", null, "row"), lab = el("div", r.n + (r.k > 1 ? ` (${r.k}개 용량)` : ""), "lab"), trk = el("div", null, "trk"), bar = el("div", null, "gb " + (r.x ? "end" : "on"));
+    if (K(r) !== g) { g = K(r); const n = items.filter(x => K(x) === g); gt.appendChild(el("div", `${g} — ${n.reduce((s, x) => s + x.k, 0)}개 품목 중 유지 ${n.filter(x => !x.x).reduce((s, x) => s + x.k, 0)}개 · 업체 ${new Set(n.map(x => x.c)).size}곳 중 유지 ${new Set(n.filter(x => !x.x).map(x => x.c)).size}곳`, "grp")); }
+    const mc = v => (+v).toLocaleString(), dose = r.d ? (r.d.length > 1 ? `${mc(r.d[0])}~${mc(r.d[r.d.length - 1])} mCi · ${r.d.length}종` : `${mc(r.d[0])} mCi`) : r.k > 1 ? `${r.k}개 품목` : "";
+    const row = el("div", null, "row"), lab = el("div", r.n + (dose ? ` (${dose})` : ""), "lab"), trk = el("div", null, "trk"), bar = el("div", null, "gb " + (r.x ? "end" : "on"));
     lab.appendChild(el("small", r.c + (organ(r) ? " · " + organ(r) : ""))); lab.title = r.n + " — " + r.c;
     const a = P(T(r.a)), b = r.x ? P(T(r.x)) : 100; bar.style.left = a + "%"; bar.style.width = Math.max(b - a, 0.3) + "%";
-    const text = `${r.n} · ${r.c} · 허가 ${r.a} · ${r.x ? "취소 " + r.x : "유지 중"}${r.paid ? " · 급여 코드 있음" : ""}`;
+    const text = `${r.n} · ${r.c}${r.d ? " · 용량 " + r.d.map(mc).join(", ") + " mCi" : ""} · 허가 ${r.a} · ${r.x ? "취소 " + r.x : "유지 중"}${r.paid ? " · 급여 코드 있음" : ""}`;
     row.setAttribute("aria-label", text);
     const show = ev => { const b = gt.getBoundingClientRect(); tip.textContent = text; tip.style.display = "block"; tip.style.whiteSpace = "normal"; tip.style.maxWidth = "280px"; tip.style.left = Math.min(Math.max(ev.clientX - b.left, 150), b.width - 150) + "px"; tip.style.top = (row.getBoundingClientRect().top - b.top) + "px"; };
     row.addEventListener("pointermove", show); row.addEventListener("pointerdown", show); row.addEventListener("pointerleave", () => tip.style.display = "none");

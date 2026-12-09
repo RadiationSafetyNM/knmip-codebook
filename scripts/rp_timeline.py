@@ -52,6 +52,18 @@ def form(name: str, atc: str) -> str:
     return "⑦ 분류 못함 (ATC 없음)"
 
 
+def dose_mci(spec: str, name: str) -> float | None:
+    """I-131 품목의 용량(mCi). 약품규격 칸("100밀리퀴리") → 없으면 제품 이름("…캅셀0.9GBq", "…(I-131)50캅셀")에서."""
+    m = re.fullmatch(r"([\d.]+)밀리퀴리", spec or "")
+    if m:
+        return float(m.group(1))
+    m = re.search(r"([\d.]+)\s*GBq", name)
+    if m:
+        return round(float(m.group(1)) * 27.027)
+    m = re.search(r"\)(\d+)(?:캅셀|캡슐)", name)
+    return float(m.group(1)) if m else None
+
+
 def main() -> None:
     raw = Path(sys.argv[1]).read_bytes()
     try:
@@ -68,6 +80,11 @@ def main() -> None:
                                   "c": re.sub(r"\(주\)|주식회사|\(유\)|\(재\)", "", r["업체명"]).strip(),
                                   "full": r["한글상품명"], "a": r["품목허가일자"] or None, "x": r["취소일자"] or None, "atc": atc, "paid": False, "ids": [k]})
         it["paid"] = it["paid"] or bool((r.get("제품코드(개정후)") or "").strip())
+        if atc.startswith("V10XA"):       # I-131: 업체마다 용량을 품목 이름에 넣기도, 규격 칸에만 넣기도 해서 한 형식으로 모은다
+            it["n"] = re.sub(r"[\d.]+\s*GBq$", "", re.sub(r"\)\d+(캅셀|캡슐)$", r")\1", it["n"]))   # 이름 속 용량은 떼고 d 로 옮긴다
+            d = dose_mci(r.get("약품규격") or "", r["한글상품명"])
+            if d:
+                it.setdefault("d", set()).add(d)
     # 같은 업체가 같은 날 허가받아 같은 날 끝난 품목(용량만 다른 것)은 한 줄로 묶는다
     merged: dict[tuple, dict] = {}
     for it in items.values():
@@ -85,6 +102,8 @@ def main() -> None:
                 m["n"] = m["n"][:i].rstrip("(0123456789. ")
             m["k"] += 1
             m["ids"] += it["ids"]
+            if it.get("d"):
+                m["d"] = m.get("d", set()) | it["d"]
             m["paid"] = m["paid"] or it["paid"]
         else:
             merged[k] = {**it, "k": 1}
@@ -102,6 +121,8 @@ def main() -> None:
             r["perf"] = p
     for r in rows:
         r.pop("full", None)
+        if r.get("d"):
+            r["d"] = sorted(r["d"])
     rows.sort(key=lambda r: (not r["tx"], r["g"], r["a"]))
     out = {"source": "건강보험심사평가원 약가마스터 의약품표준코드(공공데이터포털)", "made": date.today().isoformat(),
            "file": sys.argv[2] if len(sys.argv) > 2 else Path(sys.argv[1]).name,
