@@ -416,7 +416,7 @@ function lineChart(pts, m, h, w, o) {   // o = { xs, name, unit } 를 주면 통
   hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
   return box;
 }
-// 여러 줄 그림(같은 세로축): 출처가 다른 집계를 한 좌표에 겹쳐 비교한다. series = [{ name, color, dash, pts }]
+// 여러 줄 그림(같은 세로축): 출처가 다른 집계를 한 좌표에 겹쳐 비교한다. series = [{ name, color, dash, join, pts }] — join 이면 해가 떨어져 있어도 잇는다(3년 간격 자료)
 function compareChart(series, unit) {
   const NS = "http://www.w3.org/2000/svg", W = 640, H = 240, L = 44, R = 10, T = 10, B = 20;
   const box = el("div", null, "chart"), tip = el("div", "", "tip"), svg = document.createElementNS(NS, "svg");
@@ -435,10 +435,11 @@ function compareChart(series, unit) {
     mk("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: v ? "var(--grid)" : "var(--line)", "stroke-width": 1 });
     mk("text", { x: L - 5, y: Y(v) + 3, "text-anchor": "end" }).textContent = v.toLocaleString("ko-KR");
   }
-  for (let x = x0; x <= x1; x++) if ((x - x0) % 2 === 0 || x === x1) mk("text", { x: X(x), y: H - 5, "text-anchor": "middle" }).textContent = x;
+  const xstep = [1, 2, 5, 10, 20].find(k => (x1 - x0) / k <= 9) || 20;
+  for (let x = Math.ceil(x0 / xstep) * xstep; x <= x1; x += xstep) mk("text", { x: X(x), y: H - 5, "text-anchor": "middle" }).textContent = x;
   for (const s of series) {
     let d = "", prev = null;
-    for (const p of s.pts) { d += (prev != null && p.x === prev + 1 ? "L" : "M") + X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1); prev = p.x; }
+    for (const p of s.pts) { d += (prev != null && (s.join || p.x === prev + 1) ? "L" : "M") + X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1); prev = p.x; }
     const a = { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" };
     if (s.dash) a["stroke-dasharray"] = s.dash;
     mk("path", a);
@@ -447,7 +448,7 @@ function compareChart(series, unit) {
   const hit = mk("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" });
   const show = ev => {
     const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W;
-    const x = Math.max(x0, Math.min(x1, Math.round(x0 + (sx - L) / (W - L - R) * (x1 - x0))));
+    const xr = x0 + (sx - L) / (W - L - R) * (x1 - x0), x = [...new Set(series.flatMap(s => s.pts.map(p => p.x)))].reduce((a, b) => Math.abs(b - xr) < Math.abs(a - xr) ? b : a);
     cross.setAttribute("x1", X(x)); cross.setAttribute("x2", X(x)); cross.setAttribute("visibility", "visible");
     tip.style.whiteSpace = "pre"; tip.style.transform = "translate(-50%,0)";
     tip.textContent = `${x}년\n` + series.map(s => { const p = s.pts.find(q => q.x === x); return `${s.name}: ${p ? Math.round(p.y).toLocaleString("ko-KR") + unit : "—"}`; }).join("\n");
@@ -550,14 +551,14 @@ async function renderStats(view, q) {
     const uses = cds => nm.years.map(yr => { let s = null; for (const cd of cds) { const v = nm.tot[cd]?.[yr]?.uses; if (v != null) s = (s || 0) + v; } return { x: yr, y: s }; });
     const n = v => v == null ? "—" : Math.round(v).toLocaleString("ko-KR");
     view.appendChild(el("h2", "치료 건수 대조 — 심평원과 대한핵의학회"));
-    view.appendChild(el("p", `심평원 = 급여 청구 시행 횟수(수가 코드). 대한핵의학회 = ${ksnmTx.note} 세는 범위가 달라 두 값이 같을 수는 없고, 해마다 비가 고른지를 봅니다.`, "detail"));
-    const pair = el("div"); pair.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px";
+    view.appendChild(el("p", `심평원 = 급여 청구 시행 횟수(수가 코드). 대한핵의학회 = ${ksnmTx.note} 세는 범위가 달라 두 값이 같을 수는 없고, 해마다 비가 고른지를 봅니다. 심평원 통계는 ${nm.years[0]}년부터 있습니다.`, "detail"));
+    const pair = el("div"); pair.style.cssText = "display:grid;gap:14px";
     const [vt, vb] = table(["연도", ...ksnmTx.series.flatMap(s => ["학회 " + s.name, "심평원 " + s.hira_name, "심평원 ÷ 학회"])]);
     vt.querySelectorAll("th").forEach((th, i) => i && th.classList.add("num"));
     const cols = ksnmTx.series.map(s => {
       const soc = Object.entries(s.years).map(([x, v]) => ({ x: +x, y: v })), hira = uses(s.hira);
       const card = el("div"); card.appendChild(el("div", `${s.name} — 학회 대 심평원 ${s.hira_name}`, "t")); card.firstChild.style.cssText = "font-size:13px;font-weight:700;margin-bottom:4px";
-      card.appendChild(compareChart([{ name: "대한핵의학회 " + s.name, color: "var(--s2)", pts: soc }, { name: "심평원 " + s.hira_name, color: "var(--s1)", pts: hira }], " 건"));
+      card.appendChild(compareChart([{ name: "대한핵의학회 " + s.name, color: "var(--s2)", join: true, pts: soc }, { name: "심평원 " + s.hira_name, color: "var(--s1)", pts: hira }], " 건"));
       pair.appendChild(card);
       return { soc, hira };
     });
