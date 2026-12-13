@@ -551,12 +551,12 @@ async function renderStats(view, q) {
     const uses = cds => nm.years.map(yr => { let s = null; for (const cd of cds) { const v = nm.tot[cd]?.[yr]?.uses; if (v != null) s = (s || 0) + v; } return { x: yr, y: s }; });
     const n = v => v == null ? "—" : Math.round(v).toLocaleString("ko-KR");
     view.appendChild(el("h2", "치료 건수 대조 — 심평원과 대한핵의학회"));
-    view.appendChild(el("p", `심평원 = 급여 청구 시행 횟수(수가 코드). 대한핵의학회 = ${ksnmTx.note} 세는 범위가 달라 두 값이 같을 수는 없고, 해마다 비가 고른지를 봅니다. 심평원 통계는 ${nm.years[0]}년부터 있습니다.`, "detail"));
+    view.appendChild(el("p", `심평원 = 급여 청구 시행 횟수(수가 코드). 대한핵의학회 = ${ksnmTx.note} 세는 범위가 달라 두 값이 같을 수는 없고, 해마다 비가 고른지를 봅니다. 심평원 통계가 있는 ${nm.years[0]}년부터 보여 줍니다.`, "detail"));
     const pair = el("div"); pair.style.cssText = "display:grid;gap:14px";
     const [vt, vb] = table(["연도", ...ksnmTx.series.flatMap(s => ["학회 " + s.name, "심평원 " + s.hira_name, "심평원 ÷ 학회"])]);
     vt.querySelectorAll("th").forEach((th, i) => i && th.classList.add("num"));
     const cols = ksnmTx.series.map(s => {
-      const soc = Object.entries(s.years).map(([x, v]) => ({ x: +x, y: v })), hira = uses(s.hira);
+      const soc = Object.entries(s.years).map(([x, v]) => ({ x: +x, y: v })).filter(p => p.x >= nm.years[0]), hira = uses(s.hira);   // 심평원 통계가 있는 해부터만 겹친다
       const card = el("div"); card.appendChild(el("div", `${s.name} — 학회 대 심평원 ${s.hira_name}`, "t")); card.firstChild.style.cssText = "font-size:13px;font-weight:700;margin-bottom:4px";
       card.appendChild(compareChart([{ name: "대한핵의학회 " + s.name, color: "var(--s2)", join: true, pts: soc }, { name: "심평원 " + s.hira_name, color: "var(--s1)", pts: hira }], " 건"));
       pair.appendChild(card);
