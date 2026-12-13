@@ -23,6 +23,10 @@ jobs:
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: uv run python scripts/nmstat_collect.py --from-year $(( $(date +%Y) - 2 )) --refresh 2
+      - name: 치료 코드 구분별 통계(최근 2년 — 입원·외래, 성별·연령대, 시도, 종별)
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: uv run python scripts/nmstat_tx.py --from-year $(( $(date +%Y) - 2 ))
       - name: 가공·올리기(받은 연도만 덮어쓰기)
         env:
           NMSTAT_UPLOAD_TOKEN: ${{ secrets.NMSTAT_UPLOAD_TOKEN }}
@@ -31,6 +35,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats/last_run.json
+          git add stats/last_run.json stats/hira_tx.json
           git diff --cached --quiet || git commit -m "통계 월 수집 기록 $(date +%Y-%m-%d)"
           git push

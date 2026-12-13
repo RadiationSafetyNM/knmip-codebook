@@ -1,0 +1,7922 @@
+{
+ "format": 2,
+ "source": "건강보험심사평가원 진료행위정보서비스(공공데이터포털) — 성별·입원외래별, 성별·연령별, 지역별, 요양기관 종별 통계, 급여 청구 기준",
+ "updated": "2026-12-13",
+ "note": "uses = 시행 횟수, patients = 환자 수, amount_k = 진료 금액(천 원). io·age 는 성별 아래에 있다. 시도는 요양기관 소재지. 빈 칸은 뺐다.",
+ "codes": {
+  "HD071": {
+   "2010": {
+    "total": {
+     "uses": 27922,
+     "patients": 24861,
+     "amount_k": 1334036
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 3092,
+       "patients": 2782,
+       "amount_k": 147785
+      },
+      "외래": {
+       "uses": 2467,
+       "patients": 2206,
+       "amount_k": 118090
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 12465,
+       "patients": 11474,
+       "amount_k": 595107
+      },
+      "외래": {
+       "uses": 9898,
+       "patients": 8874,
+       "amount_k": 473054
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "10_19세": {
+       "uses": 42,
+       "patients": 41,
+       "amount_k": 2001
+      },
+      "20_29세": {
+       "uses": 323,
+       "patients": 285,
+       "amount_k": 15424
+      },
+      "30_39세": {
+       "uses": 1275,
+       "patients": 1102,
+       "amount_k": 61014
+      },
+      "40_49세": {
+       "uses": 1643,
+       "patients": 1465,
+       "amount_k": 78584
+      },
+      "50_59세": {
+       "uses": 1358,
+       "patients": 1213,
+       "amount_k": 64980
+      },
+      "60_69세": {
+       "uses": 691,
+       "patients": 613,
+       "amount_k": 32992
+      },
+      "70_79세": {
+       "uses": 218,
+       "patients": 187,
+       "amount_k": 10450
+      },
+      "80세이상": {
+       "uses": 9,
+       "patients": 8,
+       "amount_k": 430
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 145
+      },
+      "10_19세": {
+       "uses": 158,
+       "patients": 144,
+       "amount_k": 7530
+      },
+      "20_29세": {
+       "uses": 1352,
+       "patients": 1194,
+       "amount_k": 64563
+      },
+      "30_39세": {
+       "uses": 4116,
+       "patients": 3657,
+       "amount_k": 196759
+      },
+      "40_49세": {
+       "uses": 6538,
+       "patients": 5871,
+       "amount_k": 312320
+      },
+      "50_59세": {
+       "uses": 6345,
+       "patients": 5709,
+       "amount_k": 303096
+      },
+      "60_69세": {
+       "uses": 3022,
+       "patients": 2712,
+       "amount_k": 144252
+      },
+      "70_79세": {
+       "uses": 795,
+       "patients": 723,
+       "amount_k": 37931
+      },
+      "80세이상": {
+       "uses": 33,
+       "patients": 31,
+       "amount_k": 1565
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 14992,
+      "patients": 12935,
+      "amount_k": 720991
+     },
+     "부산": {
+      "uses": 2178,
+      "patients": 2117,
+      "amount_k": 102116
+     },
+     "인천": {
+      "uses": 501,
+      "patients": 485,
+      "amount_k": 24179
+     },
+     "대구": {
+      "uses": 1336,
+      "patients": 1232,
+      "amount_k": 64646
+     },
+     "광주": {
+      "uses": 1219,
+      "patients": 873,
+      "amount_k": 57231
+     },
+     "대전": {
+      "uses": 888,
+      "patients": 861,
+      "amount_k": 42587
+     },
+     "울산": {
+      "uses": 331,
+      "patients": 328,
+      "amount_k": 15246
+     },
+     "경기": {
+      "uses": 3929,
+      "patients": 3618,
+      "amount_k": 186244
+     },
+     "강원": {
+      "uses": 184,
+      "patients": 183,
+      "amount_k": 8909
+     },
+     "충북": {
+      "uses": 145,
+      "patients": 134,
+      "amount_k": 7013
+     },
+     "충남": {
+      "uses": 235,
+      "patients": 234,
+      "amount_k": 11439
+     },
+     "전북": {
+      "uses": 707,
+      "patients": 660,
+      "amount_k": 33692
+     },
+     "전남": {
+      "uses": 686,
+      "patients": 678,
+      "amount_k": 31905
+     },
+     "경북": {
+      "uses": 104,
+      "patients": 97,
+      "amount_k": 4845
+     },
+     "경남": {
+      "uses": 347,
+      "patients": 331,
+      "amount_k": 16483
+     },
+     "제주": {
+      "uses": 140,
+      "patients": 135,
+      "amount_k": 6510
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 19661,
+      "patients": 17500,
+      "amount_k": 951756
+     },
+     "종합병원": {
+      "uses": 7612,
+      "patients": 6799,
+      "amount_k": 354141
+     },
+     "병원급": {
+      "uses": 6,
+      "patients": 6,
+      "amount_k": 272
+     },
+     "의원급": {
+      "uses": 643,
+      "patients": 605,
+      "amount_k": 27867
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 5559,
+      "patients": 4884,
+      "amount_k": 265876
+     },
+     "여": {
+      "uses": 22363,
+      "patients": 19977,
+      "amount_k": 1068160
+     }
+    }
+   },
+   "2011": {
+    "total": {
+     "uses": 28196,
+     "patients": 25453,
+     "amount_k": 1160638
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 3533,
+       "patients": 3230,
+       "amount_k": 144328
+      },
+      "외래": {
+       "uses": 2404,
+       "patients": 2174,
+       "amount_k": 100225
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 12755,
+       "patients": 11960,
+       "amount_k": 521020
+      },
+      "외래": {
+       "uses": 9504,
+       "patients": 8524,
+       "amount_k": 395065
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "10_19세": {
+       "uses": 51,
+       "patients": 43,
+       "amount_k": 2092
+      },
+      "20_29세": {
+       "uses": 372,
+       "patients": 338,
+       "amount_k": 15347
+      },
+      "30_39세": {
+       "uses": 1284,
+       "patients": 1134,
+       "amount_k": 52775
+      },
+      "40_49세": {
+       "uses": 1725,
+       "patients": 1548,
+       "amount_k": 71129
+      },
+      "50_59세": {
+       "uses": 1610,
+       "patients": 1435,
+       "amount_k": 66459
+      },
+      "60_69세": {
+       "uses": 677,
+       "patients": 608,
+       "amount_k": 27883
+      },
+      "70_79세": {
+       "uses": 211,
+       "patients": 191,
+       "amount_k": 8623
+      },
+      "80세이상": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 245
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 179
+      },
+      "10_19세": {
+       "uses": 161,
+       "patients": 147,
+       "amount_k": 6629
+      },
+      "20_29세": {
+       "uses": 1224,
+       "patients": 1109,
+       "amount_k": 50331
+      },
+      "30_39세": {
+       "uses": 4137,
+       "patients": 3738,
+       "amount_k": 170296
+      },
+      "40_49세": {
+       "uses": 6294,
+       "patients": 5723,
+       "amount_k": 259037
+      },
+      "50_59세": {
+       "uses": 6616,
+       "patients": 6046,
+       "amount_k": 272323
+      },
+      "60_69세": {
+       "uses": 3026,
+       "patients": 2736,
+       "amount_k": 124504
+      },
+      "70_79세": {
+       "uses": 759,
+       "patients": 700,
+       "amount_k": 31202
+      },
+      "80세이상": {
+       "uses": 38,
+       "patients": 34,
+       "amount_k": 1584
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 14198,
+      "patients": 12449,
+      "amount_k": 589869
+     },
+     "부산": {
+      "uses": 2506,
+      "patients": 2441,
+      "amount_k": 101396
+     },
+     "인천": {
+      "uses": 710,
+      "patients": 702,
+      "amount_k": 29098
+     },
+     "대구": {
+      "uses": 1530,
+      "patients": 1350,
+      "amount_k": 64360
+     },
+     "광주": {
+      "uses": 1070,
+      "patients": 780,
+      "amount_k": 43160
+     },
+     "대전": {
+      "uses": 871,
+      "patients": 848,
+      "amount_k": 35886
+     },
+     "울산": {
+      "uses": 504,
+      "patients": 498,
+      "amount_k": 19644
+     },
+     "경기": {
+      "uses": 4073,
+      "patients": 3793,
+      "amount_k": 165701
+     },
+     "강원": {
+      "uses": 138,
+      "patients": 138,
+      "amount_k": 5761
+     },
+     "충북": {
+      "uses": 146,
+      "patients": 136,
+      "amount_k": 6081
+     },
+     "충남": {
+      "uses": 273,
+      "patients": 267,
+      "amount_k": 11441
+     },
+     "전북": {
+      "uses": 629,
+      "patients": 617,
+      "amount_k": 26013
+     },
+     "전남": {
+      "uses": 671,
+      "patients": 658,
+      "amount_k": 26787
+     },
+     "경북": {
+      "uses": 84,
+      "patients": 83,
+      "amount_k": 3368
+     },
+     "경남": {
+      "uses": 638,
+      "patients": 582,
+      "amount_k": 25863
+     },
+     "제주": {
+      "uses": 155,
+      "patients": 146,
+      "amount_k": 6209
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 18975,
+      "patients": 17021,
+      "amount_k": 794073
+     },
+     "종합병원": {
+      "uses": 8385,
+      "patients": 7652,
+      "amount_k": 335046
+     },
+     "병원급": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 44
+     },
+     "의원급": {
+      "uses": 835,
+      "patients": 821,
+      "amount_k": 31475
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 5937,
+      "patients": 5286,
+      "amount_k": 244553
+     },
+     "여": {
+      "uses": 22259,
+      "patients": 20167,
+      "amount_k": 916085
+     }
+    }
+   },
+   "2012": {
+    "total": {
+     "uses": 28546,
+     "patients": 26735,
+     "amount_k": 1068156
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 3612,
+       "patients": 3503,
+       "amount_k": 134689
+      },
+      "외래": {
+       "uses": 2333,
+       "patients": 2161,
+       "amount_k": 88511
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 13112,
+       "patients": 12742,
+       "amount_k": 486323
+      },
+      "외래": {
+       "uses": 9489,
+       "patients": 8785,
+       "amount_k": 358633
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 129
+      },
+      "10_19세": {
+       "uses": 33,
+       "patients": 31,
+       "amount_k": 1176
+      },
+      "20_29세": {
+       "uses": 382,
+       "patients": 358,
+       "amount_k": 14237
+      },
+      "30_39세": {
+       "uses": 1263,
+       "patients": 1184,
+       "amount_k": 47472
+      },
+      "40_49세": {
+       "uses": 1725,
+       "patients": 1608,
+       "amount_k": 64971
+      },
+      "50_59세": {
+       "uses": 1536,
+       "patients": 1437,
+       "amount_k": 57642
+      },
+      "60_69세": {
+       "uses": 754,
+       "patients": 708,
+       "amount_k": 28261
+      },
+      "70_79세": {
+       "uses": 240,
+       "patients": 230,
+       "amount_k": 8974
+      },
+      "80세이상": {
+       "uses": 9,
+       "patients": 9,
+       "amount_k": 338
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 121
+      },
+      "10_19세": {
+       "uses": 164,
+       "patients": 155,
+       "amount_k": 6184
+      },
+      "20_29세": {
+       "uses": 1209,
+       "patients": 1137,
+       "amount_k": 45498
+      },
+      "30_39세": {
+       "uses": 3915,
+       "patients": 3687,
+       "amount_k": 146431
+      },
+      "40_49세": {
+       "uses": 6247,
+       "patients": 5891,
+       "amount_k": 233671
+      },
+      "50_59세": {
+       "uses": 7014,
+       "patients": 6563,
+       "amount_k": 262255
+      },
+      "60_69세": {
+       "uses": 3115,
+       "patients": 2929,
+       "amount_k": 116259
+      },
+      "70_79세": {
+       "uses": 900,
+       "patients": 841,
+       "amount_k": 33334
+      },
+      "80세이상": {
+       "uses": 34,
+       "patients": 33,
+       "amount_k": 1202
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 13636,
+      "patients": 12682,
+      "amount_k": 518593
+     },
+     "부산": {
+      "uses": 2900,
+      "patients": 2838,
+      "amount_k": 107258
+     },
+     "인천": {
+      "uses": 1044,
+      "patients": 1026,
+      "amount_k": 39252
+     },
+     "대구": {
+      "uses": 1719,
+      "patients": 1651,
+      "amount_k": 65201
+     },
+     "광주": {
+      "uses": 1055,
+      "patients": 821,
+      "amount_k": 39302
+     },
+     "대전": {
+      "uses": 889,
+      "patients": 863,
+      "amount_k": 33264
+     },
+     "울산": {
+      "uses": 461,
+      "patients": 460,
+      "amount_k": 16520
+     },
+     "경기": {
+      "uses": 3868,
+      "patients": 3541,
+      "amount_k": 136709
+     },
+     "강원": {
+      "uses": 187,
+      "patients": 184,
+      "amount_k": 7150
+     },
+     "충북": {
+      "uses": 161,
+      "patients": 158,
+      "amount_k": 6183
+     },
+     "충남": {
+      "uses": 375,
+      "patients": 371,
+      "amount_k": 14419
+     },
+     "전북": {
+      "uses": 593,
+      "patients": 590,
+      "amount_k": 22307
+     },
+     "전남": {
+      "uses": 651,
+      "patients": 637,
+      "amount_k": 24707
+     },
+     "경북": {
+      "uses": 87,
+      "patients": 85,
+      "amount_k": 3208
+     },
+     "경남": {
+      "uses": 727,
+      "patients": 665,
+      "amount_k": 26990
+     },
+     "제주": {
+      "uses": 193,
+      "patients": 191,
+      "amount_k": 7094
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 18984,
+      "patients": 17983,
+      "amount_k": 726581
+     },
+     "종합병원": {
+      "uses": 8448,
+      "patients": 7693,
+      "amount_k": 302551
+     },
+     "병원급": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 44
+     },
+     "의원급": {
+      "uses": 1113,
+      "patients": 1093,
+      "amount_k": 38979
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 5945,
+      "patients": 5549,
+      "amount_k": 223200
+     },
+     "여": {
+      "uses": 22601,
+      "patients": 21186,
+      "amount_k": 844956
+     }
+    }
+   },
+   "2013": {
+    "total": {
+     "uses": 28848,
+     "patients": 26797,
+     "amount_k": 1092659
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 4076,
+       "patients": 3930,
+       "amount_k": 154176
+      },
+      "외래": {
+       "uses": 2343,
+       "patients": 2147,
+       "amount_k": 89454
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 13530,
+       "patients": 13140,
+       "amount_k": 510423
+      },
+      "외래": {
+       "uses": 8898,
+       "patients": 8125,
+       "amount_k": 338607
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 78
+      },
+      "10_19세": {
+       "uses": 43,
+       "patients": 40,
+       "amount_k": 1646
+      },
+      "20_29세": {
+       "uses": 367,
+       "patients": 339,
+       "amount_k": 14014
+      },
+      "30_39세": {
+       "uses": 1384,
+       "patients": 1296,
+       "amount_k": 52818
+      },
+      "40_49세": {
+       "uses": 1849,
+       "patients": 1714,
+       "amount_k": 70214
+      },
+      "50_59세": {
+       "uses": 1671,
+       "patients": 1556,
+       "amount_k": 63169
+      },
+      "60_69세": {
+       "uses": 819,
+       "patients": 743,
+       "amount_k": 31079
+      },
+      "70_79세": {
+       "uses": 265,
+       "patients": 243,
+       "amount_k": 9890
+      },
+      "80세이상": {
+       "uses": 19,
+       "patients": 18,
+       "amount_k": 722
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 170
+      },
+      "10_19세": {
+       "uses": 145,
+       "patients": 133,
+       "amount_k": 5557
+      },
+      "20_29세": {
+       "uses": 1267,
+       "patients": 1154,
+       "amount_k": 48210
+      },
+      "30_39세": {
+       "uses": 3959,
+       "patients": 3711,
+       "amount_k": 150354
+      },
+      "40_49세": {
+       "uses": 6059,
+       "patients": 5651,
+       "amount_k": 228741
+      },
+      "50_59세": {
+       "uses": 6924,
+       "patients": 6468,
+       "amount_k": 262059
+      },
+      "60_69세": {
+       "uses": 3061,
+       "patients": 2847,
+       "amount_k": 115675
+      },
+      "70_79세": {
+       "uses": 956,
+       "patients": 909,
+       "amount_k": 36250
+      },
+      "80세이상": {
+       "uses": 53,
+       "patients": 50,
+       "amount_k": 2015
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 13119,
+      "patients": 12109,
+      "amount_k": 503480
+     },
+     "부산": {
+      "uses": 3040,
+      "patients": 2990,
+      "amount_k": 113980
+     },
+     "인천": {
+      "uses": 1055,
+      "patients": 1028,
+      "amount_k": 40259
+     },
+     "대구": {
+      "uses": 1774,
+      "patients": 1646,
+      "amount_k": 67414
+     },
+     "광주": {
+      "uses": 1034,
+      "patients": 823,
+      "amount_k": 38999
+     },
+     "대전": {
+      "uses": 786,
+      "patients": 776,
+      "amount_k": 29729
+     },
+     "울산": {
+      "uses": 543,
+      "patients": 537,
+      "amount_k": 19953
+     },
+     "경기": {
+      "uses": 4391,
+      "patients": 3924,
+      "amount_k": 160348
+     },
+     "강원": {
+      "uses": 183,
+      "patients": 182,
+      "amount_k": 7071
+     },
+     "충북": {
+      "uses": 146,
+      "patients": 139,
+      "amount_k": 5642
+     },
+     "충남": {
+      "uses": 395,
+      "patients": 389,
+      "amount_k": 15291
+     },
+     "전북": {
+      "uses": 572,
+      "patients": 571,
+      "amount_k": 21725
+     },
+     "전남": {
+      "uses": 822,
+      "patients": 807,
+      "amount_k": 31723
+     },
+     "경북": {
+      "uses": 44,
+      "patients": 44,
+      "amount_k": 1638
+     },
+     "경남": {
+      "uses": 767,
+      "patients": 689,
+      "amount_k": 28858
+     },
+     "제주": {
+      "uses": 176,
+      "patients": 171,
+      "amount_k": 6549
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 18776,
+      "patients": 17555,
+      "amount_k": 725949
+     },
+     "종합병원": {
+      "uses": 8878,
+      "patients": 8111,
+      "amount_k": 324199
+     },
+     "병원급": {
+      "uses": 257,
+      "patients": 255,
+      "amount_k": 9205
+     },
+     "의원급": {
+      "uses": 936,
+      "patients": 924,
+      "amount_k": 33307
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 6419,
+      "patients": 5929,
+      "amount_k": 243630
+     },
+     "여": {
+      "uses": 22429,
+      "patients": 20868,
+      "amount_k": 849030
+     }
+    }
+   },
+   "2014": {
+    "total": {
+     "uses": 23116,
+     "patients": 21577,
+     "amount_k": 923031
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 3508,
+       "patients": 3363,
+       "amount_k": 140606
+      },
+      "외래": {
+       "uses": 2024,
+       "patients": 1847,
+       "amount_k": 80810
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 10684,
+       "patients": 10392,
+       "amount_k": 426675
+      },
+      "외래": {
+       "uses": 6900,
+       "patients": 6335,
+       "amount_k": 274940
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 133
+      },
+      "10_19세": {
+       "uses": 52,
+       "patients": 49,
+       "amount_k": 2104
+      },
+      "20_29세": {
+       "uses": 378,
+       "patients": 350,
+       "amount_k": 15174
+      },
+      "30_39세": {
+       "uses": 1305,
+       "patients": 1196,
+       "amount_k": 52284
+      },
+      "40_49세": {
+       "uses": 1530,
+       "patients": 1426,
+       "amount_k": 61107
+      },
+      "50_59세": {
+       "uses": 1380,
+       "patients": 1290,
+       "amount_k": 55268
+      },
+      "60_69세": {
+       "uses": 662,
+       "patients": 612,
+       "amount_k": 26598
+      },
+      "70_79세": {
+       "uses": 202,
+       "patients": 180,
+       "amount_k": 7940
+      },
+      "80세이상": {
+       "uses": 20,
+       "patients": 18,
+       "amount_k": 808
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 92
+      },
+      "10_19세": {
+       "uses": 133,
+       "patients": 124,
+       "amount_k": 5371
+      },
+      "20_29세": {
+       "uses": 1111,
+       "patients": 1025,
+       "amount_k": 44681
+      },
+      "30_39세": {
+       "uses": 3094,
+       "patients": 2907,
+       "amount_k": 123758
+      },
+      "40_49세": {
+       "uses": 4914,
+       "patients": 4603,
+       "amount_k": 195637
+      },
+      "50_59세": {
+       "uses": 5267,
+       "patients": 4953,
+       "amount_k": 210002
+      },
+      "60_69세": {
+       "uses": 2327,
+       "patients": 2199,
+       "amount_k": 92829
+      },
+      "70_79세": {
+       "uses": 694,
+       "patients": 668,
+       "amount_k": 27658
+      },
+      "80세이상": {
+       "uses": 41,
+       "patients": 38,
+       "amount_k": 1586
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 10417,
+      "patients": 9567,
+      "amount_k": 420177
+     },
+     "부산": {
+      "uses": 2548,
+      "patients": 2514,
+      "amount_k": 101003
+     },
+     "인천": {
+      "uses": 979,
+      "patients": 956,
+      "amount_k": 39548
+     },
+     "대구": {
+      "uses": 1441,
+      "patients": 1359,
+      "amount_k": 57131
+     },
+     "광주": {
+      "uses": 832,
+      "patients": 656,
+      "amount_k": 32845
+     },
+     "대전": {
+      "uses": 491,
+      "patients": 476,
+      "amount_k": 19425
+     },
+     "울산": {
+      "uses": 519,
+      "patients": 515,
+      "amount_k": 20290
+     },
+     "경기": {
+      "uses": 3338,
+      "patients": 3052,
+      "amount_k": 129948
+     },
+     "강원": {
+      "uses": 138,
+      "patients": 136,
+      "amount_k": 5593
+     },
+     "충북": {
+      "uses": 88,
+      "patients": 79,
+      "amount_k": 3620
+     },
+     "충남": {
+      "uses": 370,
+      "patients": 363,
+      "amount_k": 14973
+     },
+     "전북": {
+      "uses": 511,
+      "patients": 506,
+      "amount_k": 20365
+     },
+     "전남": {
+      "uses": 743,
+      "patients": 739,
+      "amount_k": 30355
+     },
+     "경북": {
+      "uses": 23,
+      "patients": 21,
+      "amount_k": 897
+     },
+     "경남": {
+      "uses": 530,
+      "patients": 517,
+      "amount_k": 21051
+     },
+     "제주": {
+      "uses": 148,
+      "patients": 147,
+      "amount_k": 5811
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 15382,
+      "patients": 14434,
+      "amount_k": 625658
+     },
+     "종합병원": {
+      "uses": 6716,
+      "patients": 6182,
+      "amount_k": 259204
+     },
+     "병원급": {
+      "uses": 505,
+      "patients": 491,
+      "amount_k": 18946
+     },
+     "의원급": {
+      "uses": 513,
+      "patients": 503,
+      "amount_k": 19224
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 5532,
+      "patients": 5105,
+      "amount_k": 221416
+     },
+     "여": {
+      "uses": 17584,
+      "patients": 16472,
+      "amount_k": 701615
+     }
+    }
+   },
+   "2015": {
+    "total": {
+     "uses": 13626,
+     "patients": 12723,
+     "amount_k": 606156
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 2188,
+       "patients": 2113,
+       "amount_k": 97599
+      },
+      "외래": {
+       "uses": 1273,
+       "patients": 1179,
+       "amount_k": 56810
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 6157,
+       "patients": 5954,
+       "amount_k": 273269
+      },
+      "외래": {
+       "uses": 4007,
+       "patients": 3725,
+       "amount_k": 178478
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 91
+      },
+      "10_19세": {
+       "uses": 35,
+       "patients": 32,
+       "amount_k": 1562
+      },
+      "20_29세": {
+       "uses": 263,
+       "patients": 251,
+       "amount_k": 11775
+      },
+      "30_39세": {
+       "uses": 757,
+       "patients": 699,
+       "amount_k": 33851
+      },
+      "40_49세": {
+       "uses": 968,
+       "patients": 907,
+       "amount_k": 43218
+      },
+      "50_59세": {
+       "uses": 801,
+       "patients": 753,
+       "amount_k": 35694
+      },
+      "60_69세": {
+       "uses": 460,
+       "patients": 433,
+       "amount_k": 20497
+      },
+      "70_79세": {
+       "uses": 159,
+       "patients": 150,
+       "amount_k": 7058
+      },
+      "80세이상": {
+       "uses": 16,
+       "patients": 14,
+       "amount_k": 665
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 6,
+       "patients": 5,
+       "amount_k": 281
+      },
+      "10_19세": {
+       "uses": 102,
+       "patients": 98,
+       "amount_k": 4572
+      },
+      "20_29세": {
+       "uses": 722,
+       "patients": 666,
+       "amount_k": 32279
+      },
+      "30_39세": {
+       "uses": 1900,
+       "patients": 1748,
+       "amount_k": 84503
+      },
+      "40_49세": {
+       "uses": 2712,
+       "patients": 2532,
+       "amount_k": 120578
+      },
+      "50_59세": {
+       "uses": 2839,
+       "patients": 2691,
+       "amount_k": 126075
+      },
+      "60_69세": {
+       "uses": 1404,
+       "patients": 1323,
+       "amount_k": 62375
+      },
+      "70_79세": {
+       "uses": 448,
+       "patients": 418,
+       "amount_k": 19652
+      },
+      "80세이상": {
+       "uses": 32,
+       "patients": 30,
+       "amount_k": 1432
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 6224,
+      "patients": 5724,
+      "amount_k": 279450
+     },
+     "부산": {
+      "uses": 1340,
+      "patients": 1320,
+      "amount_k": 59041
+     },
+     "인천": {
+      "uses": 610,
+      "patients": 589,
+      "amount_k": 27487
+     },
+     "대구": {
+      "uses": 915,
+      "patients": 855,
+      "amount_k": 40215
+     },
+     "광주": {
+      "uses": 467,
+      "patients": 367,
+      "amount_k": 20567
+     },
+     "대전": {
+      "uses": 303,
+      "patients": 285,
+      "amount_k": 13383
+     },
+     "울산": {
+      "uses": 284,
+      "patients": 283,
+      "amount_k": 12723
+     },
+     "경기": {
+      "uses": 1991,
+      "patients": 1840,
+      "amount_k": 86475
+     },
+     "강원": {
+      "uses": 112,
+      "patients": 110,
+      "amount_k": 5025
+     },
+     "충북": {
+      "uses": 84,
+      "patients": 78,
+      "amount_k": 3798
+     },
+     "충남": {
+      "uses": 174,
+      "patients": 172,
+      "amount_k": 7862
+     },
+     "전북": {
+      "uses": 241,
+      "patients": 241,
+      "amount_k": 10725
+     },
+     "전남": {
+      "uses": 446,
+      "patients": 439,
+      "amount_k": 20136
+     },
+     "경북": {
+      "uses": 7,
+      "patients": 5,
+      "amount_k": 303
+     },
+     "경남": {
+      "uses": 305,
+      "patients": 301,
+      "amount_k": 13619
+     },
+     "제주": {
+      "uses": 123,
+      "patients": 122,
+      "amount_k": 5347
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 9896,
+      "patients": 9274,
+      "amount_k": 447053
+     },
+     "종합병원": {
+      "uses": 3117,
+      "patients": 2859,
+      "amount_k": 133291
+     },
+     "병원급": {
+      "uses": 304,
+      "patients": 294,
+      "amount_k": 12689
+     },
+     "의원급": {
+      "uses": 309,
+      "patients": 308,
+      "amount_k": 13123
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3461,
+      "patients": 3232,
+      "amount_k": 154409
+     },
+     "여": {
+      "uses": 10165,
+      "patients": 9491,
+      "amount_k": 451746
+     }
+    }
+   },
+   "2016": {
+    "total": {
+     "uses": 11849,
+     "patients": 11138,
+     "amount_k": 535010
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 2134,
+       "patients": 2037,
+       "amount_k": 96583
+      },
+      "외래": {
+       "uses": 1066,
+       "patients": 990,
+       "amount_k": 48268
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 5481,
+       "patients": 5331,
+       "amount_k": 247257
+      },
+      "외래": {
+       "uses": 3168,
+       "patients": 2930,
+       "amount_k": 142902
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 147
+      },
+      "10_19세": {
+       "uses": 36,
+       "patients": 33,
+       "amount_k": 1633
+      },
+      "20_29세": {
+       "uses": 275,
+       "patients": 251,
+       "amount_k": 12497
+      },
+      "30_39세": {
+       "uses": 694,
+       "patients": 647,
+       "amount_k": 31494
+      },
+      "40_49세": {
+       "uses": 875,
+       "patients": 818,
+       "amount_k": 39653
+      },
+      "50_59세": {
+       "uses": 772,
+       "patients": 717,
+       "amount_k": 34904
+      },
+      "60_69세": {
+       "uses": 408,
+       "patients": 385,
+       "amount_k": 18511
+      },
+      "70_79세": {
+       "uses": 118,
+       "patients": 110,
+       "amount_k": 5192
+      },
+      "80세이상": {
+       "uses": 18,
+       "patients": 16,
+       "amount_k": 820
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 211
+      },
+      "10_19세": {
+       "uses": 104,
+       "patients": 96,
+       "amount_k": 4717
+      },
+      "20_29세": {
+       "uses": 729,
+       "patients": 684,
+       "amount_k": 33033
+      },
+      "30_39세": {
+       "uses": 1640,
+       "patients": 1535,
+       "amount_k": 74107
+      },
+      "40_49세": {
+       "uses": 2250,
+       "patients": 2156,
+       "amount_k": 101378
+      },
+      "50_59세": {
+       "uses": 2249,
+       "patients": 2126,
+       "amount_k": 101351
+      },
+      "60_69세": {
+       "uses": 1228,
+       "patients": 1149,
+       "amount_k": 55333
+      },
+      "70_79세": {
+       "uses": 412,
+       "patients": 393,
+       "amount_k": 18483
+      },
+      "80세이상": {
+       "uses": 34,
+       "patients": 32,
+       "amount_k": 1544
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 5453,
+      "patients": 5050,
+      "amount_k": 248546
+     },
+     "부산": {
+      "uses": 1282,
+      "patients": 1275,
+      "amount_k": 57258
+     },
+     "인천": {
+      "uses": 567,
+      "patients": 550,
+      "amount_k": 25942
+     },
+     "대구": {
+      "uses": 652,
+      "patients": 623,
+      "amount_k": 28925
+     },
+     "광주": {
+      "uses": 340,
+      "patients": 254,
+      "amount_k": 15156
+     },
+     "대전": {
+      "uses": 259,
+      "patients": 250,
+      "amount_k": 11627
+     },
+     "울산": {
+      "uses": 321,
+      "patients": 321,
+      "amount_k": 14669
+     },
+     "경기": {
+      "uses": 1717,
+      "patients": 1597,
+      "amount_k": 75779
+     },
+     "강원": {
+      "uses": 113,
+      "patients": 111,
+      "amount_k": 5107
+     },
+     "충북": {
+      "uses": 100,
+      "patients": 82,
+      "amount_k": 4588
+     },
+     "충남": {
+      "uses": 162,
+      "patients": 159,
+      "amount_k": 7425
+     },
+     "전북": {
+      "uses": 186,
+      "patients": 185,
+      "amount_k": 8399
+     },
+     "전남": {
+      "uses": 294,
+      "patients": 290,
+      "amount_k": 13443
+     },
+     "경북": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 44
+     },
+     "경남": {
+      "uses": 313,
+      "patients": 308,
+      "amount_k": 14176
+     },
+     "제주": {
+      "uses": 89,
+      "patients": 88,
+      "amount_k": 3926
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 8587,
+      "patients": 8112,
+      "amount_k": 393631
+     },
+     "종합병원": {
+      "uses": 2710,
+      "patients": 2487,
+      "amount_k": 117667
+     },
+     "병원급": {
+      "uses": 276,
+      "patients": 270,
+      "amount_k": 11676
+     },
+     "의원급": {
+      "uses": 276,
+      "patients": 275,
+      "amount_k": 12037
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3200,
+      "patients": 2972,
+      "amount_k": 144851
+     },
+     "여": {
+      "uses": 8649,
+      "patients": 8166,
+      "amount_k": 390159
+     }
+    }
+   },
+   "2017": {
+    "total": {
+     "uses": 10175,
+     "patients": 9556,
+     "amount_k": 481454
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 1975,
+       "patients": 1898,
+       "amount_k": 94025
+      },
+      "외래": {
+       "uses": 815,
+       "patients": 762,
+       "amount_k": 38532
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 4971,
+       "patients": 4791,
+       "amount_k": 235349
+      },
+      "외래": {
+       "uses": 2414,
+       "patients": 2269,
+       "amount_k": 113549
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 51
+      },
+      "10_19세": {
+       "uses": 42,
+       "patients": 35,
+       "amount_k": 2025
+      },
+      "20_29세": {
+       "uses": 266,
+       "patients": 249,
+       "amount_k": 12631
+      },
+      "30_39세": {
+       "uses": 587,
+       "patients": 558,
+       "amount_k": 27964
+      },
+      "40_49세": {
+       "uses": 740,
+       "patients": 698,
+       "amount_k": 35096
+      },
+      "50_59세": {
+       "uses": 624,
+       "patients": 575,
+       "amount_k": 29593
+      },
+      "60_69세": {
+       "uses": 380,
+       "patients": 353,
+       "amount_k": 18062
+      },
+      "70_79세": {
+       "uses": 134,
+       "patients": 128,
+       "amount_k": 6380
+      },
+      "80세이상": {
+       "uses": 16,
+       "patients": 16,
+       "amount_k": 755
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 211
+      },
+      "10_19세": {
+       "uses": 90,
+       "patients": 83,
+       "amount_k": 4312
+      },
+      "20_29세": {
+       "uses": 643,
+       "patients": 601,
+       "amount_k": 30513
+      },
+      "30_39세": {
+       "uses": 1417,
+       "patients": 1340,
+       "amount_k": 67167
+      },
+      "40_49세": {
+       "uses": 1870,
+       "patients": 1766,
+       "amount_k": 88155
+      },
+      "50_59세": {
+       "uses": 1927,
+       "patients": 1812,
+       "amount_k": 90673
+      },
+      "60_69세": {
+       "uses": 1014,
+       "patients": 965,
+       "amount_k": 48065
+      },
+      "70_79세": {
+       "uses": 369,
+       "patients": 347,
+       "amount_k": 17394
+      },
+      "80세이상": {
+       "uses": 51,
+       "patients": 49,
+       "amount_k": 2407
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 4767,
+      "patients": 4442,
+      "amount_k": 227298
+     },
+     "부산": {
+      "uses": 914,
+      "patients": 913,
+      "amount_k": 43093
+     },
+     "인천": {
+      "uses": 499,
+      "patients": 479,
+      "amount_k": 24043
+     },
+     "대구": {
+      "uses": 505,
+      "patients": 468,
+      "amount_k": 23486
+     },
+     "광주": {
+      "uses": 356,
+      "patients": 278,
+      "amount_k": 16642
+     },
+     "대전": {
+      "uses": 226,
+      "patients": 218,
+      "amount_k": 10615
+     },
+     "울산": {
+      "uses": 232,
+      "patients": 232,
+      "amount_k": 11154
+     },
+     "경기": {
+      "uses": 1546,
+      "patients": 1448,
+      "amount_k": 71617
+     },
+     "강원": {
+      "uses": 133,
+      "patients": 127,
+      "amount_k": 6328
+     },
+     "충북": {
+      "uses": 59,
+      "patients": 56,
+      "amount_k": 2750
+     },
+     "충남": {
+      "uses": 136,
+      "patients": 121,
+      "amount_k": 6520
+     },
+     "전북": {
+      "uses": 193,
+      "patients": 191,
+      "amount_k": 9109
+     },
+     "전남": {
+      "uses": 240,
+      "patients": 233,
+      "amount_k": 11503
+     },
+     "경북": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 45
+     },
+     "경남": {
+      "uses": 288,
+      "patients": 281,
+      "amount_k": 13539
+     },
+     "제주": {
+      "uses": 80,
+      "patients": 80,
+      "amount_k": 3712
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 7286,
+      "patients": 6852,
+      "amount_k": 349629
+     },
+     "종합병원": {
+      "uses": 2531,
+      "patients": 2357,
+      "amount_k": 115692
+     },
+     "병원급": {
+      "uses": 219,
+      "patients": 217,
+      "amount_k": 9722
+     },
+     "의원급": {
+      "uses": 139,
+      "patients": 139,
+      "amount_k": 6412
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 2791,
+      "patients": 2606,
+      "amount_k": 132556
+     },
+     "여": {
+      "uses": 7385,
+      "patients": 6950,
+      "amount_k": 348898
+     }
+    }
+   },
+   "2018": {
+    "total": {
+     "uses": 10730,
+     "patients": 10092,
+     "amount_k": 626112
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 2337,
+       "patients": 2199,
+       "amount_k": 136026
+      },
+      "외래": {
+       "uses": 804,
+       "patients": 768,
+       "amount_k": 47124
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 5232,
+       "patients": 5033,
+       "amount_k": 305567
+      },
+      "외래": {
+       "uses": 2357,
+       "patients": 2229,
+       "amount_k": 137395
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 173
+      },
+      "10_19세": {
+       "uses": 39,
+       "patients": 34,
+       "amount_k": 2290
+      },
+      "20_29세": {
+       "uses": 263,
+       "patients": 245,
+       "amount_k": 15531
+      },
+      "30_39세": {
+       "uses": 689,
+       "patients": 642,
+       "amount_k": 40036
+      },
+      "40_49세": {
+       "uses": 851,
+       "patients": 797,
+       "amount_k": 49431
+      },
+      "50_59세": {
+       "uses": 664,
+       "patients": 625,
+       "amount_k": 38921
+      },
+      "60_69세": {
+       "uses": 422,
+       "patients": 398,
+       "amount_k": 24617
+      },
+      "70_79세": {
+       "uses": 183,
+       "patients": 164,
+       "amount_k": 10567
+      },
+      "80세이상": {
+       "uses": 27,
+       "patients": 25,
+       "amount_k": 1584
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 173
+      },
+      "10_19세": {
+       "uses": 83,
+       "patients": 80,
+       "amount_k": 4908
+      },
+      "20_29세": {
+       "uses": 668,
+       "patients": 630,
+       "amount_k": 39244
+      },
+      "30_39세": {
+       "uses": 1470,
+       "patients": 1391,
+       "amount_k": 86168
+      },
+      "40_49세": {
+       "uses": 1919,
+       "patients": 1812,
+       "amount_k": 111835
+      },
+      "50_59세": {
+       "uses": 1847,
+       "patients": 1744,
+       "amount_k": 107525
+      },
+      "60_69세": {
+       "uses": 1142,
+       "patients": 1087,
+       "amount_k": 66361
+      },
+      "70_79세": {
+       "uses": 414,
+       "patients": 395,
+       "amount_k": 24205
+      },
+      "80세이상": {
+       "uses": 43,
+       "patients": 41,
+       "amount_k": 2543
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 5131,
+      "patients": 4792,
+      "amount_k": 301400
+     },
+     "부산": {
+      "uses": 930,
+      "patients": 908,
+      "amount_k": 53959
+     },
+     "인천": {
+      "uses": 444,
+      "patients": 427,
+      "amount_k": 26458
+     },
+     "대구": {
+      "uses": 535,
+      "patients": 495,
+      "amount_k": 30962
+     },
+     "광주": {
+      "uses": 259,
+      "patients": 221,
+      "amount_k": 14908
+     },
+     "대전": {
+      "uses": 182,
+      "patients": 173,
+      "amount_k": 10545
+     },
+     "울산": {
+      "uses": 239,
+      "patients": 238,
+      "amount_k": 13804
+     },
+     "경기": {
+      "uses": 1826,
+      "patients": 1694,
+      "amount_k": 104567
+     },
+     "강원": {
+      "uses": 130,
+      "patients": 125,
+      "amount_k": 7657
+     },
+     "충북": {
+      "uses": 102,
+      "patients": 90,
+      "amount_k": 5942
+     },
+     "충남": {
+      "uses": 137,
+      "patients": 137,
+      "amount_k": 8079
+     },
+     "전북": {
+      "uses": 172,
+      "patients": 170,
+      "amount_k": 10165
+     },
+     "전남": {
+      "uses": 309,
+      "patients": 299,
+      "amount_k": 18118
+     },
+     "경북": {
+      "uses": 5,
+      "patients": 5,
+      "amount_k": 293
+     },
+     "경남": {
+      "uses": 281,
+      "patients": 277,
+      "amount_k": 16437
+     },
+     "제주": {
+      "uses": 49,
+      "patients": 49,
+      "amount_k": 2817
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 7837,
+      "patients": 7427,
+      "amount_k": 466323
+     },
+     "종합병원": {
+      "uses": 2515,
+      "patients": 2309,
+      "amount_k": 138693
+     },
+     "병원급": {
+      "uses": 277,
+      "patients": 263,
+      "amount_k": 15193
+     },
+     "의원급": {
+      "uses": 101,
+      "patients": 100,
+      "amount_k": 5902
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3141,
+      "patients": 2924,
+      "amount_k": 183150
+     },
+     "여": {
+      "uses": 7589,
+      "patients": 7168,
+      "amount_k": 442962
+     }
+    }
+   },
+   "2019": {
+    "total": {
+     "uses": 10519,
+     "patients": 9655,
+     "amount_k": 661817
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 2433,
+       "patients": 2238,
+       "amount_k": 151447
+      },
+      "외래": {
+       "uses": 814,
+       "patients": 772,
+       "amount_k": 52409
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 5161,
+       "patients": 4736,
+       "amount_k": 321920
+      },
+      "외래": {
+       "uses": 2111,
+       "patients": 2016,
+       "amount_k": 136041
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "10_19세": {
+       "uses": 39,
+       "patients": 36,
+       "amount_k": 2484
+      },
+      "20_29세": {
+       "uses": 280,
+       "patients": 252,
+       "amount_k": 17507
+      },
+      "30_39세": {
+       "uses": 715,
+       "patients": 658,
+       "amount_k": 44843
+      },
+      "40_49세": {
+       "uses": 813,
+       "patients": 757,
+       "amount_k": 51289
+      },
+      "50_59세": {
+       "uses": 728,
+       "patients": 669,
+       "amount_k": 45280
+      },
+      "60_69세": {
+       "uses": 438,
+       "patients": 409,
+       "amount_k": 27930
+      },
+      "70_79세": {
+       "uses": 197,
+       "patients": 172,
+       "amount_k": 12178
+      },
+      "80세이상": {
+       "uses": 37,
+       "patients": 35,
+       "amount_k": 2344
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 219
+      },
+      "10_19세": {
+       "uses": 84,
+       "patients": 77,
+       "amount_k": 5415
+      },
+      "20_29세": {
+       "uses": 656,
+       "patients": 614,
+       "amount_k": 41712
+      },
+      "30_39세": {
+       "uses": 1382,
+       "patients": 1292,
+       "amount_k": 87436
+      },
+      "40_49세": {
+       "uses": 1868,
+       "patients": 1636,
+       "amount_k": 117525
+      },
+      "50_59세": {
+       "uses": 1734,
+       "patients": 1601,
+       "amount_k": 108139
+      },
+      "60_69세": {
+       "uses": 1035,
+       "patients": 982,
+       "amount_k": 65386
+      },
+      "70_79세": {
+       "uses": 446,
+       "patients": 420,
+       "amount_k": 28307
+      },
+      "80세이상": {
+       "uses": 64,
+       "patients": 58,
+       "amount_k": 3822
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 4945,
+      "patients": 4528,
+      "amount_k": 316967
+     },
+     "부산": {
+      "uses": 919,
+      "patients": 856,
+      "amount_k": 55901
+     },
+     "인천": {
+      "uses": 558,
+      "patients": 537,
+      "amount_k": 36454
+     },
+     "대구": {
+      "uses": 502,
+      "patients": 481,
+      "amount_k": 32280
+     },
+     "광주": {
+      "uses": 283,
+      "patients": 243,
+      "amount_k": 18102
+     },
+     "대전": {
+      "uses": 215,
+      "patients": 205,
+      "amount_k": 13732
+     },
+     "울산": {
+      "uses": 301,
+      "patients": 194,
+      "amount_k": 12443
+     },
+     "경기": {
+      "uses": 1752,
+      "patients": 1613,
+      "amount_k": 107905
+     },
+     "강원": {
+      "uses": 86,
+      "patients": 85,
+      "amount_k": 5556
+     },
+     "충북": {
+      "uses": 113,
+      "patients": 89,
+      "amount_k": 7443
+     },
+     "충남": {
+      "uses": 135,
+      "patients": 133,
+      "amount_k": 8905
+     },
+     "전북": {
+      "uses": 140,
+      "patients": 139,
+      "amount_k": 9089
+     },
+     "전남": {
+      "uses": 272,
+      "patients": 266,
+      "amount_k": 17892
+     },
+     "경북": {
+      "uses": 10,
+      "patients": 10,
+      "amount_k": 632
+     },
+     "경남": {
+      "uses": 237,
+      "patients": 234,
+      "amount_k": 15287
+     },
+     "제주": {
+      "uses": 51,
+      "patients": 49,
+      "amount_k": 3228
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 7489,
+      "patients": 7104,
+      "amount_k": 492010
+     },
+     "종합병원": {
+      "uses": 2730,
+      "patients": 2267,
+      "amount_k": 151276
+     },
+     "병원급": {
+      "uses": 212,
+      "patients": 209,
+      "amount_k": 12801
+     },
+     "의원급": {
+      "uses": 88,
+      "patients": 84,
+      "amount_k": 5730
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3247,
+      "patients": 2978,
+      "amount_k": 203856
+     },
+     "여": {
+      "uses": 7272,
+      "patients": 6677,
+      "amount_k": 457961
+     }
+    }
+   },
+   "2020": {
+    "total": {
+     "uses": 10068,
+     "patients": 9241,
+     "amount_k": 672807
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 2401,
+       "patients": 2197,
+       "amount_k": 158453
+      },
+      "외래": {
+       "uses": 685,
+       "patients": 641,
+       "amount_k": 47531
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 5015,
+       "patients": 4610,
+       "amount_k": 330354
+      },
+      "외래": {
+       "uses": 1967,
+       "patients": 1885,
+       "amount_k": 136469
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 143
+      },
+      "10_19세": {
+       "uses": 29,
+       "patients": 26,
+       "amount_k": 1948
+      },
+      "20_29세": {
+       "uses": 254,
+       "patients": 228,
+       "amount_k": 17212
+      },
+      "30_39세": {
+       "uses": 680,
+       "patients": 625,
+       "amount_k": 45697
+      },
+      "40_49세": {
+       "uses": 828,
+       "patients": 763,
+       "amount_k": 55455
+      },
+      "50_59세": {
+       "uses": 693,
+       "patients": 621,
+       "amount_k": 45733
+      },
+      "60_69세": {
+       "uses": 419,
+       "patients": 387,
+       "amount_k": 27847
+      },
+      "70_79세": {
+       "uses": 154,
+       "patients": 143,
+       "amount_k": 10201
+      },
+      "80세이상": {
+       "uses": 27,
+       "patients": 24,
+       "amount_k": 1749
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 2,
+       "patients": 1,
+       "amount_k": 186
+      },
+      "10_19세": {
+       "uses": 116,
+       "patients": 108,
+       "amount_k": 8013
+      },
+      "20_29세": {
+       "uses": 720,
+       "patients": 677,
+       "amount_k": 49377
+      },
+      "30_39세": {
+       "uses": 1289,
+       "patients": 1201,
+       "amount_k": 86662
+      },
+      "40_49세": {
+       "uses": 1663,
+       "patients": 1544,
+       "amount_k": 111211
+      },
+      "50_59세": {
+       "uses": 1629,
+       "patients": 1487,
+       "amount_k": 107878
+      },
+      "60_69세": {
+       "uses": 1052,
+       "patients": 965,
+       "amount_k": 69909
+      },
+      "70_79세": {
+       "uses": 451,
+       "patients": 406,
+       "amount_k": 29679
+      },
+      "80세이상": {
+       "uses": 60,
+       "patients": 53,
+       "amount_k": 3909
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 4659,
+      "patients": 4308,
+      "amount_k": 318371
+     },
+     "부산": {
+      "uses": 869,
+      "patients": 797,
+      "amount_k": 55969
+     },
+     "인천": {
+      "uses": 467,
+      "patients": 455,
+      "amount_k": 32937
+     },
+     "대구": {
+      "uses": 490,
+      "patients": 458,
+      "amount_k": 33982
+     },
+     "광주": {
+      "uses": 179,
+      "patients": 160,
+      "amount_k": 12391
+     },
+     "대전": {
+      "uses": 237,
+      "patients": 208,
+      "amount_k": 15227
+     },
+     "울산": {
+      "uses": 476,
+      "patients": 362,
+      "amount_k": 25117
+     },
+     "경기": {
+      "uses": 1604,
+      "patients": 1442,
+      "amount_k": 103270
+     },
+     "강원": {
+      "uses": 88,
+      "patients": 87,
+      "amount_k": 6132
+     },
+     "충북": {
+      "uses": 96,
+      "patients": 85,
+      "amount_k": 6790
+     },
+     "충남": {
+      "uses": 123,
+      "patients": 122,
+      "amount_k": 8737
+     },
+     "전북": {
+      "uses": 140,
+      "patients": 140,
+      "amount_k": 9786
+     },
+     "전남": {
+      "uses": 254,
+      "patients": 251,
+      "amount_k": 18046
+     },
+     "경북": {
+      "uses": 4,
+      "patients": 3,
+      "amount_k": 270
+     },
+     "경남": {
+      "uses": 237,
+      "patients": 235,
+      "amount_k": 16426
+     },
+     "제주": {
+      "uses": 143,
+      "patients": 139,
+      "amount_k": 9220
+     },
+     "세종": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 137
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 6714,
+      "patients": 6476,
+      "amount_k": 476407
+     },
+     "종합병원": {
+      "uses": 2986,
+      "patients": 2429,
+      "amount_k": 172102
+     },
+     "병원급": {
+      "uses": 214,
+      "patients": 211,
+      "amount_k": 13938
+     },
+     "의원급": {
+      "uses": 154,
+      "patients": 143,
+      "amount_k": 10360
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3086,
+      "patients": 2808,
+      "amount_k": 205984
+     },
+     "여": {
+      "uses": 6982,
+      "patients": 6433,
+      "amount_k": 466823
+     }
+    }
+   },
+   "2021": {
+    "total": {
+     "uses": 10068,
+     "patients": 9286,
+     "amount_k": 690608
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 2507,
+       "patients": 2292,
+       "amount_k": 169783
+      },
+      "외래": {
+       "uses": 762,
+       "patients": 724,
+       "amount_k": 54242
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 4958,
+       "patients": 4592,
+       "amount_k": 335619
+      },
+      "외래": {
+       "uses": 1841,
+       "patients": 1770,
+       "amount_k": 130964
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "10_19세": {
+       "uses": 27,
+       "patients": 27,
+       "amount_k": 1937
+      },
+      "20_29세": {
+       "uses": 297,
+       "patients": 254,
+       "amount_k": 20252
+      },
+      "30_39세": {
+       "uses": 734,
+       "patients": 672,
+       "amount_k": 50277
+      },
+      "40_49세": {
+       "uses": 832,
+       "patients": 771,
+       "amount_k": 57381
+      },
+      "50_59세": {
+       "uses": 739,
+       "patients": 674,
+       "amount_k": 50002
+      },
+      "60_69세": {
+       "uses": 447,
+       "patients": 415,
+       "amount_k": 31070
+      },
+      "70_79세": {
+       "uses": 166,
+       "patients": 154,
+       "amount_k": 11315
+      },
+      "80세이상": {
+       "uses": 27,
+       "patients": 24,
+       "amount_k": 1792
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 72
+      },
+      "10_19세": {
+       "uses": 94,
+       "patients": 83,
+       "amount_k": 6585
+      },
+      "20_29세": {
+       "uses": 703,
+       "patients": 657,
+       "amount_k": 48913
+      },
+      "30_39세": {
+       "uses": 1284,
+       "patients": 1194,
+       "amount_k": 88583
+      },
+      "40_49세": {
+       "uses": 1637,
+       "patients": 1531,
+       "amount_k": 112273
+      },
+      "50_59세": {
+       "uses": 1546,
+       "patients": 1439,
+       "amount_k": 105372
+      },
+      "60_69세": {
+       "uses": 1071,
+       "patients": 977,
+       "amount_k": 73301
+      },
+      "70_79세": {
+       "uses": 401,
+       "patients": 366,
+       "amount_k": 27193
+      },
+      "80세이상": {
+       "uses": 61,
+       "patients": 56,
+       "amount_k": 4291
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 4409,
+      "patients": 4092,
+      "amount_k": 311930
+     },
+     "부산": {
+      "uses": 953,
+      "patients": 888,
+      "amount_k": 62508
+     },
+     "인천": {
+      "uses": 488,
+      "patients": 485,
+      "amount_k": 35156
+     },
+     "대구": {
+      "uses": 485,
+      "patients": 463,
+      "amount_k": 34440
+     },
+     "광주": {
+      "uses": 173,
+      "patients": 151,
+      "amount_k": 12259
+     },
+     "대전": {
+      "uses": 209,
+      "patients": 189,
+      "amount_k": 13652
+     },
+     "울산": {
+      "uses": 533,
+      "patients": 419,
+      "amount_k": 29884
+     },
+     "경기": {
+      "uses": 1755,
+      "patients": 1576,
+      "amount_k": 114672
+     },
+     "강원": {
+      "uses": 75,
+      "patients": 69,
+      "amount_k": 5379
+     },
+     "충북": {
+      "uses": 79,
+      "patients": 70,
+      "amount_k": 5707
+     },
+     "충남": {
+      "uses": 129,
+      "patients": 124,
+      "amount_k": 9324
+     },
+     "전북": {
+      "uses": 154,
+      "patients": 154,
+      "amount_k": 10948
+     },
+     "전남": {
+      "uses": 281,
+      "patients": 278,
+      "amount_k": 20265
+     },
+     "경북": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 70
+     },
+     "경남": {
+      "uses": 278,
+      "patients": 274,
+      "amount_k": 19899
+     },
+     "제주": {
+      "uses": 59,
+      "patients": 59,
+      "amount_k": 4100
+     },
+     "세종": {
+      "uses": 6,
+      "patients": 6,
+      "amount_k": 417
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 6806,
+      "patients": 6445,
+      "amount_k": 483759
+     },
+     "종합병원": {
+      "uses": 2818,
+      "patients": 2417,
+      "amount_k": 176707
+     },
+     "병원급": {
+      "uses": 339,
+      "patients": 334,
+      "amount_k": 22531
+     },
+     "의원급": {
+      "uses": 105,
+      "patients": 105,
+      "amount_k": 7612
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3269,
+      "patients": 2988,
+      "amount_k": 224025
+     },
+     "여": {
+      "uses": 6799,
+      "patients": 6298,
+      "amount_k": 466583
+     }
+    }
+   },
+   "2022": {
+    "total": {
+     "uses": 9347,
+     "patients": 8688,
+     "amount_k": 646764
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 2364,
+       "patients": 2169,
+       "amount_k": 160470
+      },
+      "외래": {
+       "uses": 641,
+       "patients": 615,
+       "amount_k": 46178
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 4649,
+       "patients": 4323,
+       "amount_k": 318177
+      },
+      "외래": {
+       "uses": 1693,
+       "patients": 1642,
+       "amount_k": 121938
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "10_19세": {
+       "uses": 23,
+       "patients": 20,
+       "amount_k": 1676
+      },
+      "20_29세": {
+       "uses": 286,
+       "patients": 261,
+       "amount_k": 19793
+      },
+      "30_39세": {
+       "uses": 637,
+       "patients": 587,
+       "amount_k": 44471
+      },
+      "40_49세": {
+       "uses": 821,
+       "patients": 745,
+       "amount_k": 55432
+      },
+      "50_59세": {
+       "uses": 636,
+       "patients": 590,
+       "amount_k": 43998
+      },
+      "60_69세": {
+       "uses": 437,
+       "patients": 405,
+       "amount_k": 30059
+      },
+      "70_79세": {
+       "uses": 134,
+       "patients": 123,
+       "amount_k": 9194
+      },
+      "80세이상": {
+       "uses": 31,
+       "patients": 26,
+       "amount_k": 2025
+      }
+     },
+     "여": {
+      "10_19세": {
+       "uses": 80,
+       "patients": 77,
+       "amount_k": 5735
+      },
+      "20_29세": {
+       "uses": 667,
+       "patients": 635,
+       "amount_k": 47067
+      },
+      "30_39세": {
+       "uses": 1159,
+       "patients": 1100,
+       "amount_k": 81579
+      },
+      "40_49세": {
+       "uses": 1624,
+       "patients": 1524,
+       "amount_k": 112494
+      },
+      "50_59세": {
+       "uses": 1405,
+       "patients": 1301,
+       "amount_k": 96358
+      },
+      "60_69세": {
+       "uses": 949,
+       "patients": 878,
+       "amount_k": 65124
+      },
+      "70_79세": {
+       "uses": 385,
+       "patients": 356,
+       "amount_k": 26634
+      },
+      "80세이상": {
+       "uses": 73,
+       "patients": 69,
+       "amount_k": 5125
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 4238,
+      "patients": 3967,
+      "amount_k": 299180
+     },
+     "부산": {
+      "uses": 878,
+      "patients": 813,
+      "amount_k": 58411
+     },
+     "인천": {
+      "uses": 415,
+      "patients": 412,
+      "amount_k": 30326
+     },
+     "대구": {
+      "uses": 461,
+      "patients": 441,
+      "amount_k": 33167
+     },
+     "광주": {
+      "uses": 136,
+      "patients": 116,
+      "amount_k": 9700
+     },
+     "대전": {
+      "uses": 207,
+      "patients": 179,
+      "amount_k": 13112
+     },
+     "울산": {
+      "uses": 441,
+      "patients": 345,
+      "amount_k": 24959
+     },
+     "경기": {
+      "uses": 1604,
+      "patients": 1469,
+      "amount_k": 107633
+     },
+     "강원": {
+      "uses": 82,
+      "patients": 71,
+      "amount_k": 5990
+     },
+     "충북": {
+      "uses": 45,
+      "patients": 45,
+      "amount_k": 3305
+     },
+     "충남": {
+      "uses": 138,
+      "patients": 137,
+      "amount_k": 10107
+     },
+     "전북": {
+      "uses": 121,
+      "patients": 121,
+      "amount_k": 8727
+     },
+     "전남": {
+      "uses": 257,
+      "patients": 255,
+      "amount_k": 18768
+     },
+     "경북": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 71
+     },
+     "경남": {
+      "uses": 257,
+      "patients": 254,
+      "amount_k": 18652
+     },
+     "제주": {
+      "uses": 58,
+      "patients": 58,
+      "amount_k": 4091
+     },
+     "세종": {
+      "uses": 8,
+      "patients": 8,
+      "amount_k": 565
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 6257,
+      "patients": 6007,
+      "amount_k": 451052
+     },
+     "종합병원": {
+      "uses": 2880,
+      "patients": 2482,
+      "amount_k": 180865
+     },
+     "병원급": {
+      "uses": 118,
+      "patients": 115,
+      "amount_k": 7988
+     },
+     "의원급": {
+      "uses": 92,
+      "patients": 91,
+      "amount_k": 6859
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3005,
+      "patients": 2755,
+      "amount_k": 206648
+     },
+     "여": {
+      "uses": 6342,
+      "patients": 5933,
+      "amount_k": 440116
+     }
+    }
+   },
+   "2023": {
+    "total": {
+     "uses": 10653,
+     "patients": 9904,
+     "amount_k": 752506
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 2809,
+       "patients": 2593,
+       "amount_k": 195844
+      },
+      "외래": {
+       "uses": 710,
+       "patients": 688,
+       "amount_k": 51967
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 5365,
+       "patients": 4990,
+       "amount_k": 375148
+      },
+      "외래": {
+       "uses": 1769,
+       "patients": 1721,
+       "amount_k": 129547
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 75
+      },
+      "10_19세": {
+       "uses": 32,
+       "patients": 31,
+       "amount_k": 2291
+      },
+      "20_29세": {
+       "uses": 366,
+       "patients": 333,
+       "amount_k": 25645
+      },
+      "30_39세": {
+       "uses": 721,
+       "patients": 674,
+       "amount_k": 50869
+      },
+      "40_49세": {
+       "uses": 893,
+       "patients": 825,
+       "amount_k": 63031
+      },
+      "50_59세": {
+       "uses": 696,
+       "patients": 652,
+       "amount_k": 49459
+      },
+      "60_69세": {
+       "uses": 562,
+       "patients": 512,
+       "amount_k": 39394
+      },
+      "70_79세": {
+       "uses": 207,
+       "patients": 184,
+       "amount_k": 14088
+      },
+      "80세이상": {
+       "uses": 41,
+       "patients": 35,
+       "amount_k": 2960
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 75
+      },
+      "10_19세": {
+       "uses": 82,
+       "patients": 75,
+       "amount_k": 6010
+      },
+      "20_29세": {
+       "uses": 745,
+       "patients": 700,
+       "amount_k": 52976
+      },
+      "30_39세": {
+       "uses": 1394,
+       "patients": 1325,
+       "amount_k": 99585
+      },
+      "40_49세": {
+       "uses": 1684,
+       "patients": 1574,
+       "amount_k": 119387
+      },
+      "50_59세": {
+       "uses": 1528,
+       "patients": 1432,
+       "amount_k": 108196
+      },
+      "60_69세": {
+       "uses": 1163,
+       "patients": 1063,
+       "amount_k": 80401
+      },
+      "70_79세": {
+       "uses": 456,
+       "patients": 423,
+       "amount_k": 32311
+      },
+      "80세이상": {
+       "uses": 80,
+       "patients": 78,
+       "amount_k": 5753
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 4954,
+      "patients": 4607,
+      "amount_k": 355048
+     },
+     "부산": {
+      "uses": 991,
+      "patients": 928,
+      "amount_k": 67787
+     },
+     "인천": {
+      "uses": 516,
+      "patients": 508,
+      "amount_k": 38288
+     },
+     "대구": {
+      "uses": 441,
+      "patients": 429,
+      "amount_k": 32308
+     },
+     "광주": {
+      "uses": 113,
+      "patients": 100,
+      "amount_k": 8190
+     },
+     "대전": {
+      "uses": 261,
+      "patients": 229,
+      "amount_k": 17163
+     },
+     "울산": {
+      "uses": 462,
+      "patients": 364,
+      "amount_k": 27046
+     },
+     "경기": {
+      "uses": 1759,
+      "patients": 1630,
+      "amount_k": 121385
+     },
+     "강원": {
+      "uses": 88,
+      "patients": 81,
+      "amount_k": 6492
+     },
+     "충북": {
+      "uses": 77,
+      "patients": 71,
+      "amount_k": 5679
+     },
+     "충남": {
+      "uses": 194,
+      "patients": 191,
+      "amount_k": 14434
+     },
+     "전북": {
+      "uses": 149,
+      "patients": 147,
+      "amount_k": 10938
+     },
+     "전남": {
+      "uses": 301,
+      "patients": 295,
+      "amount_k": 22333
+     },
+     "경남": {
+      "uses": 294,
+      "patients": 286,
+      "amount_k": 21617
+     },
+     "제주": {
+      "uses": 45,
+      "patients": 45,
+      "amount_k": 3225
+     },
+     "세종": {
+      "uses": 8,
+      "patients": 8,
+      "amount_k": 571
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 7439,
+      "patients": 7135,
+      "amount_k": 546127
+     },
+     "종합병원": {
+      "uses": 3050,
+      "patients": 2627,
+      "amount_k": 194644
+     },
+     "병원급": {
+      "uses": 89,
+      "patients": 86,
+      "amount_k": 6024
+     },
+     "의원급": {
+      "uses": 75,
+      "patients": 73,
+      "amount_k": 5711
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3519,
+      "patients": 3243,
+      "amount_k": 247812
+     },
+     "여": {
+      "uses": 7134,
+      "patients": 6661,
+      "amount_k": 504695
+     }
+    }
+   },
+   "2024": {
+    "total": {
+     "uses": 9695,
+     "patients": 8992,
+     "amount_k": 707078
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 2666,
+       "patients": 2426,
+       "amount_k": 192037
+      },
+      "외래": {
+       "uses": 602,
+       "patients": 591,
+       "amount_k": 45462
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 4824,
+       "patients": 4469,
+       "amount_k": 348473
+      },
+      "외래": {
+       "uses": 1603,
+       "patients": 1558,
+       "amount_k": 121107
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "10_19세": {
+       "uses": 19,
+       "patients": 18,
+       "amount_k": 1380
+      },
+      "20_29세": {
+       "uses": 279,
+       "patients": 261,
+       "amount_k": 20625
+      },
+      "30_39세": {
+       "uses": 715,
+       "patients": 667,
+       "amount_k": 52280
+      },
+      "40_49세": {
+       "uses": 829,
+       "patients": 777,
+       "amount_k": 61434
+      },
+      "50_59세": {
+       "uses": 673,
+       "patients": 615,
+       "amount_k": 48305
+      },
+      "60_69세": {
+       "uses": 511,
+       "patients": 463,
+       "amount_k": 36425
+      },
+      "70_79세": {
+       "uses": 198,
+       "patients": 173,
+       "amount_k": 13679
+      },
+      "80세이상": {
+       "uses": 44,
+       "patients": 42,
+       "amount_k": 3371
+      }
+     },
+     "여": {
+      "10_19세": {
+       "uses": 84,
+       "patients": 76,
+       "amount_k": 6172
+      },
+      "20_29세": {
+       "uses": 722,
+       "patients": 672,
+       "amount_k": 53028
+      },
+      "30_39세": {
+       "uses": 1213,
+       "patients": 1149,
+       "amount_k": 89808
+      },
+      "40_49세": {
+       "uses": 1555,
+       "patients": 1465,
+       "amount_k": 114320
+      },
+      "50_59세": {
+       "uses": 1397,
+       "patients": 1288,
+       "amount_k": 100574
+      },
+      "60_69세": {
+       "uses": 996,
+       "patients": 922,
+       "amount_k": 72196
+      },
+      "70_79세": {
+       "uses": 372,
+       "patients": 338,
+       "amount_k": 27032
+      },
+      "80세이상": {
+       "uses": 88,
+       "patients": 80,
+       "amount_k": 6450
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 4268,
+      "patients": 3933,
+      "amount_k": 315623
+     },
+     "부산": {
+      "uses": 854,
+      "patients": 806,
+      "amount_k": 60677
+     },
+     "인천": {
+      "uses": 476,
+      "patients": 465,
+      "amount_k": 36597
+     },
+     "대구": {
+      "uses": 413,
+      "patients": 406,
+      "amount_k": 31337
+     },
+     "광주": {
+      "uses": 138,
+      "patients": 123,
+      "amount_k": 10310
+     },
+     "대전": {
+      "uses": 205,
+      "patients": 187,
+      "amount_k": 14400
+     },
+     "울산": {
+      "uses": 387,
+      "patients": 295,
+      "amount_k": 22332
+     },
+     "경기": {
+      "uses": 1842,
+      "patients": 1688,
+      "amount_k": 131171
+     },
+     "강원": {
+      "uses": 76,
+      "patients": 76,
+      "amount_k": 5806
+     },
+     "충북": {
+      "uses": 71,
+      "patients": 70,
+      "amount_k": 5450
+     },
+     "충남": {
+      "uses": 206,
+      "patients": 204,
+      "amount_k": 15594
+     },
+     "전북": {
+      "uses": 139,
+      "patients": 138,
+      "amount_k": 10510
+     },
+     "전남": {
+      "uses": 242,
+      "patients": 240,
+      "amount_k": 18570
+     },
+     "경남": {
+      "uses": 317,
+      "patients": 307,
+      "amount_k": 24200
+     },
+     "제주": {
+      "uses": 57,
+      "patients": 57,
+      "amount_k": 4210
+     },
+     "세종": {
+      "uses": 4,
+      "patients": 4,
+      "amount_k": 294
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 6788,
+      "patients": 6469,
+      "amount_k": 514968
+     },
+     "종합병원": {
+      "uses": 2801,
+      "patients": 2421,
+      "amount_k": 184276
+     },
+     "병원급": {
+      "uses": 54,
+      "patients": 54,
+      "amount_k": 3806
+     },
+     "의원급": {
+      "uses": 52,
+      "patients": 52,
+      "amount_k": 4029
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3268,
+      "patients": 3008,
+      "amount_k": 237499
+     },
+     "여": {
+      "uses": 6427,
+      "patients": 5984,
+      "amount_k": 469580
+     }
+    }
+   },
+   "2025": {
+    "total": {
+     "uses": 9849,
+     "patients": 9133,
+     "amount_k": 727990
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 2708,
+       "patients": 2515,
+       "amount_k": 197650
+      },
+      "외래": {
+       "uses": 724,
+       "patients": 697,
+       "amount_k": 55497
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 4770,
+       "patients": 4425,
+       "amount_k": 348604
+      },
+      "외래": {
+       "uses": 1647,
+       "patients": 1594,
+       "amount_k": 126239
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 78
+      },
+      "10_19세": {
+       "uses": 31,
+       "patients": 26,
+       "amount_k": 2099
+      },
+      "20_29세": {
+       "uses": 309,
+       "patients": 283,
+       "amount_k": 22988
+      },
+      "30_39세": {
+       "uses": 774,
+       "patients": 730,
+       "amount_k": 57578
+      },
+      "40_49세": {
+       "uses": 791,
+       "patients": 744,
+       "amount_k": 58470
+      },
+      "50_59세": {
+       "uses": 751,
+       "patients": 692,
+       "amount_k": 55379
+      },
+      "60_69세": {
+       "uses": 535,
+       "patients": 493,
+       "amount_k": 39473
+      },
+      "70_79세": {
+       "uses": 211,
+       "patients": 189,
+       "amount_k": 14905
+      },
+      "80세이상": {
+       "uses": 29,
+       "patients": 26,
+       "amount_k": 2177
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 78
+      },
+      "10_19세": {
+       "uses": 56,
+       "patients": 51,
+       "amount_k": 4167
+      },
+      "20_29세": {
+       "uses": 718,
+       "patients": 668,
+       "amount_k": 53057
+      },
+      "30_39세": {
+       "uses": 1312,
+       "patients": 1251,
+       "amount_k": 98762
+      },
+      "40_49세": {
+       "uses": 1502,
+       "patients": 1410,
+       "amount_k": 111344
+      },
+      "50_59세": {
+       "uses": 1348,
+       "patients": 1236,
+       "amount_k": 99181
+      },
+      "60_69세": {
+       "uses": 1004,
+       "patients": 923,
+       "amount_k": 73821
+      },
+      "70_79세": {
+       "uses": 393,
+       "patients": 360,
+       "amount_k": 28591
+      },
+      "80세이상": {
+       "uses": 83,
+       "patients": 71,
+       "amount_k": 5842
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 4464,
+      "patients": 4070,
+      "amount_k": 330986
+     },
+     "부산": {
+      "uses": 839,
+      "patients": 828,
+      "amount_k": 63099
+     },
+     "인천": {
+      "uses": 386,
+      "patients": 381,
+      "amount_k": 30131
+     },
+     "대구": {
+      "uses": 371,
+      "patients": 363,
+      "amount_k": 28585
+     },
+     "광주": {
+      "uses": 163,
+      "patients": 140,
+      "amount_k": 12284
+     },
+     "대전": {
+      "uses": 242,
+      "patients": 233,
+      "amount_k": 18218
+     },
+     "울산": {
+      "uses": 369,
+      "patients": 289,
+      "amount_k": 22228
+     },
+     "경기": {
+      "uses": 1933,
+      "patients": 1782,
+      "amount_k": 138922
+     },
+     "강원": {
+      "uses": 98,
+      "patients": 95,
+      "amount_k": 7623
+     },
+     "충북": {
+      "uses": 41,
+      "patients": 40,
+      "amount_k": 3203
+     },
+     "충남": {
+      "uses": 209,
+      "patients": 209,
+      "amount_k": 16189
+     },
+     "전북": {
+      "uses": 170,
+      "patients": 169,
+      "amount_k": 13016
+     },
+     "전남": {
+      "uses": 219,
+      "patients": 202,
+      "amount_k": 17034
+     },
+     "경남": {
+      "uses": 267,
+      "patients": 262,
+      "amount_k": 20632
+     },
+     "제주": {
+      "uses": 68,
+      "patients": 65,
+      "amount_k": 5093
+     },
+     "세종": {
+      "uses": 10,
+      "patients": 10,
+      "amount_k": 748
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 6355,
+      "patients": 6122,
+      "amount_k": 490667
+     },
+     "종합병원": {
+      "uses": 3352,
+      "patients": 2874,
+      "amount_k": 226643
+     },
+     "병원급": {
+      "uses": 60,
+      "patients": 59,
+      "amount_k": 4291
+     },
+     "의원급": {
+      "uses": 82,
+      "patients": 82,
+      "amount_k": 6390
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3432,
+      "patients": 3175,
+      "amount_k": 253147
+     },
+     "여": {
+      "uses": 6417,
+      "patients": 5958,
+      "amount_k": 474843
+     }
+    }
+   }
+  },
+  "HD072": {
+   "2010": {
+    "total": {
+     "uses": 119,
+     "patients": 111,
+     "amount_k": 6241
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 22,
+       "patients": 21,
+       "amount_k": 1230
+      },
+      "외래": {
+       "uses": 33,
+       "patients": 29,
+       "amount_k": 1701
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 17,
+       "patients": 16,
+       "amount_k": 918
+      },
+      "외래": {
+       "uses": 47,
+       "patients": 45,
+       "amount_k": 2392
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 8,
+       "patients": 8,
+       "amount_k": 504
+      },
+      "10_19세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 105
+      },
+      "20_29세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 102
+      },
+      "30_39세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 203
+      },
+      "40_49세": {
+       "uses": 15,
+       "patients": 12,
+       "amount_k": 769
+      },
+      "50_59세": {
+       "uses": 9,
+       "patients": 9,
+       "amount_k": 467
+      },
+      "60_69세": {
+       "uses": 10,
+       "patients": 9,
+       "amount_k": 517
+      },
+      "70_79세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 211
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 53
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 190
+      },
+      "10_19세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 53
+      },
+      "20_29세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 203
+      },
+      "30_39세": {
+       "uses": 11,
+       "patients": 10,
+       "amount_k": 564
+      },
+      "40_49세": {
+       "uses": 13,
+       "patients": 13,
+       "amount_k": 670
+      },
+      "50_59세": {
+       "uses": 14,
+       "patients": 13,
+       "amount_k": 714
+      },
+      "60_69세": {
+       "uses": 12,
+       "patients": 12,
+       "amount_k": 613
+      },
+      "70_79세": {
+       "uses": 6,
+       "patients": 5,
+       "amount_k": 304
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 36,
+      "patients": 33,
+      "amount_k": 1992
+     },
+     "부산": {
+      "uses": 5,
+      "patients": 5,
+      "amount_k": 264
+     },
+     "인천": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 106
+     },
+     "대전": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 105
+     },
+     "경기": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 51
+     },
+     "강원": {
+      "uses": 67,
+      "patients": 62,
+      "amount_k": 3403
+     },
+     "충남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 53
+     },
+     "전북": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 105
+     },
+     "전남": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 162
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 44,
+      "patients": 42,
+      "amount_k": 2427
+     },
+     "종합병원": {
+      "uses": 75,
+      "patients": 70,
+      "amount_k": 3814
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 55,
+      "patients": 50,
+      "amount_k": 2931
+     },
+     "여": {
+      "uses": 64,
+      "patients": 61,
+      "amount_k": 3310
+     }
+    }
+   },
+   "2011": {
+    "total": {
+     "uses": 125,
+     "patients": 117,
+     "amount_k": 5954
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 29,
+       "patients": 25,
+       "amount_k": 1473
+      },
+      "외래": {
+       "uses": 23,
+       "patients": 22,
+       "amount_k": 1049
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 22,
+       "patients": 21,
+       "amount_k": 1113
+      },
+      "외래": {
+       "uses": 51,
+       "patients": 50,
+       "amount_k": 2319
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 14,
+       "patients": 13,
+       "amount_k": 772
+      },
+      "10_19세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 184
+      },
+      "20_29세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 45
+      },
+      "30_39세": {
+       "uses": 6,
+       "patients": 5,
+       "amount_k": 274
+      },
+      "40_49세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 224
+      },
+      "50_59세": {
+       "uses": 7,
+       "patients": 7,
+       "amount_k": 324
+      },
+      "60_69세": {
+       "uses": 7,
+       "patients": 7,
+       "amount_k": 331
+      },
+      "70_79세": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 277
+      },
+      "80세이상": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 93
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 8,
+       "patients": 7,
+       "amount_k": 469
+      },
+      "10_19세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 93
+      },
+      "20_29세": {
+       "uses": 5,
+       "patients": 5,
+       "amount_k": 224
+      },
+      "30_39세": {
+       "uses": 13,
+       "patients": 13,
+       "amount_k": 591
+      },
+      "40_49세": {
+       "uses": 15,
+       "patients": 13,
+       "amount_k": 684
+      },
+      "50_59세": {
+       "uses": 14,
+       "patients": 14,
+       "amount_k": 645
+      },
+      "60_69세": {
+       "uses": 10,
+       "patients": 10,
+       "amount_k": 459
+      },
+      "70_79세": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 268
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 53,
+      "patients": 46,
+      "amount_k": 2697
+     },
+     "부산": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 51
+     },
+     "인천": {
+      "uses": 4,
+      "patients": 4,
+      "amount_k": 186
+     },
+     "대구": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 46
+     },
+     "강원": {
+      "uses": 65,
+      "patients": 64,
+      "amount_k": 2930
+     },
+     "전남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 45
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 56,
+      "patients": 49,
+      "amount_k": 2840
+     },
+     "종합병원": {
+      "uses": 69,
+      "patients": 68,
+      "amount_k": 3114
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 52,
+      "patients": 47,
+      "amount_k": 2523
+     },
+     "여": {
+      "uses": 73,
+      "patients": 70,
+      "amount_k": 3432
+     }
+    }
+   },
+   "2012": {
+    "total": {
+     "uses": 132,
+     "patients": 116,
+     "amount_k": 5974
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 26,
+       "patients": 20,
+       "amount_k": 1237
+      },
+      "외래": {
+       "uses": 35,
+       "patients": 32,
+       "amount_k": 1541
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 24,
+       "patients": 20,
+       "amount_k": 1148
+      },
+      "외래": {
+       "uses": 47,
+       "patients": 45,
+       "amount_k": 2049
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 9,
+       "patients": 8,
+       "amount_k": 476
+      },
+      "10_19세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 135
+      },
+      "20_29세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 176
+      },
+      "30_39세": {
+       "uses": 6,
+       "patients": 5,
+       "amount_k": 266
+      },
+      "40_49세": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 262
+      },
+      "50_59세": {
+       "uses": 10,
+       "patients": 10,
+       "amount_k": 440
+      },
+      "60_69세": {
+       "uses": 11,
+       "patients": 8,
+       "amount_k": 490
+      },
+      "70_79세": {
+       "uses": 12,
+       "patients": 10,
+       "amount_k": 533
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 10,
+       "patients": 7,
+       "amount_k": 524
+      },
+      "10_19세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 45
+      },
+      "20_29세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 221
+      },
+      "30_39세": {
+       "uses": 10,
+       "patients": 9,
+       "amount_k": 437
+      },
+      "40_49세": {
+       "uses": 14,
+       "patients": 13,
+       "amount_k": 609
+      },
+      "50_59세": {
+       "uses": 20,
+       "patients": 19,
+       "amount_k": 877
+      },
+      "60_69세": {
+       "uses": 10,
+       "patients": 10,
+       "amount_k": 438
+      },
+      "70_79세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 45
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 64,
+      "patients": 51,
+      "amount_k": 2999
+     },
+     "대구": {
+      "uses": 5,
+      "patients": 4,
+      "amount_k": 251
+     },
+     "경기": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 86
+     },
+     "강원": {
+      "uses": 60,
+      "patients": 58,
+      "amount_k": 2592
+     },
+     "충남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 45
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 69,
+      "patients": 55,
+      "amount_k": 3254
+     },
+     "종합병원": {
+      "uses": 63,
+      "patients": 61,
+      "amount_k": 2720
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 61,
+      "patients": 52,
+      "amount_k": 2778
+     },
+     "여": {
+      "uses": 71,
+      "patients": 64,
+      "amount_k": 3196
+     }
+    }
+   },
+   "2013": {
+    "total": {
+     "uses": 107,
+     "patients": 96,
+     "amount_k": 4980
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 30,
+       "patients": 27,
+       "amount_k": 1453
+      },
+      "외래": {
+       "uses": 14,
+       "patients": 14,
+       "amount_k": 621
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 25,
+       "patients": 19,
+       "amount_k": 1226
+      },
+      "외래": {
+       "uses": 38,
+       "patients": 38,
+       "amount_k": 1679
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 11,
+       "patients": 10,
+       "amount_k": 593
+      },
+      "10_19세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 183
+      },
+      "20_29세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 137
+      },
+      "30_39세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 133
+      },
+      "40_49세": {
+       "uses": 5,
+       "patients": 5,
+       "amount_k": 221
+      },
+      "50_59세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 228
+      },
+      "60_69세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 178
+      },
+      "70_79세": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 266
+      },
+      "80세이상": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 136
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 12,
+       "patients": 8,
+       "amount_k": 632
+      },
+      "10_19세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 92
+      },
+      "20_29세": {
+       "uses": 7,
+       "patients": 5,
+       "amount_k": 317
+      },
+      "30_39세": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 265
+      },
+      "40_49세": {
+       "uses": 6,
+       "patients": 5,
+       "amount_k": 269
+      },
+      "50_59세": {
+       "uses": 20,
+       "patients": 20,
+       "amount_k": 888
+      },
+      "60_69세": {
+       "uses": 5,
+       "patients": 5,
+       "amount_k": 223
+      },
+      "70_79세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 176
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 44
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 55,
+      "patients": 44,
+      "amount_k": 2681
+     },
+     "대구": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 46
+     },
+     "대전": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 46
+     },
+     "경기": {
+      "uses": 4,
+      "patients": 4,
+      "amount_k": 182
+     },
+     "강원": {
+      "uses": 46,
+      "patients": 46,
+      "amount_k": 2025
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 57,
+      "patients": 46,
+      "amount_k": 2779
+     },
+     "종합병원": {
+      "uses": 50,
+      "patients": 50,
+      "amount_k": 2201
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 44,
+      "patients": 40,
+      "amount_k": 2074
+     },
+     "여": {
+      "uses": 63,
+      "patients": 56,
+      "amount_k": 2905
+     }
+    }
+   },
+   "2014": {
+    "total": {
+     "uses": 147,
+     "patients": 141,
+     "amount_k": 7230
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 39,
+       "patients": 38,
+       "amount_k": 2044
+      },
+      "외래": {
+       "uses": 27,
+       "patients": 25,
+       "amount_k": 1251
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 30,
+       "patients": 27,
+       "amount_k": 1568
+      },
+      "외래": {
+       "uses": 51,
+       "patients": 51,
+       "amount_k": 2367
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 21,
+       "patients": 21,
+       "amount_k": 1201
+      },
+      "10_19세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 93
+      },
+      "20_29세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 142
+      },
+      "30_39세": {
+       "uses": 5,
+       "patients": 5,
+       "amount_k": 237
+      },
+      "40_49세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 188
+      },
+      "50_59세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 182
+      },
+      "60_69세": {
+       "uses": 12,
+       "patients": 12,
+       "amount_k": 563
+      },
+      "70_79세": {
+       "uses": 11,
+       "patients": 9,
+       "amount_k": 492
+      },
+      "80세이상": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 197
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 13,
+       "patients": 13,
+       "amount_k": 730
+      },
+      "10_19세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 197
+      },
+      "20_29세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 143
+      },
+      "30_39세": {
+       "uses": 11,
+       "patients": 11,
+       "amount_k": 513
+      },
+      "40_49세": {
+       "uses": 16,
+       "patients": 16,
+       "amount_k": 767
+      },
+      "50_59세": {
+       "uses": 17,
+       "patients": 17,
+       "amount_k": 792
+      },
+      "60_69세": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 277
+      },
+      "70_79세": {
+       "uses": 11,
+       "patients": 8,
+       "amount_k": 517
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 59,
+      "patients": 56,
+      "amount_k": 3131
+     },
+     "부산": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 47
+     },
+     "인천": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 139
+     },
+     "울산": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 54
+     },
+     "경기": {
+      "uses": 13,
+      "patients": 12,
+      "amount_k": 624
+     },
+     "강원": {
+      "uses": 69,
+      "patients": 67,
+      "amount_k": 3183
+     },
+     "전남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 53
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 72,
+      "patients": 68,
+      "amount_k": 3768
+     },
+     "종합병원": {
+      "uses": 68,
+      "patients": 68,
+      "amount_k": 3159
+     },
+     "의원급": {
+      "uses": 7,
+      "patients": 5,
+      "amount_k": 303
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 66,
+      "patients": 63,
+      "amount_k": 3295
+     },
+     "여": {
+      "uses": 81,
+      "patients": 78,
+      "amount_k": 3936
+     }
+    }
+   },
+   "2015": {
+    "total": {
+     "uses": 113,
+     "patients": 105,
+     "amount_k": 6150
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 28,
+       "patients": 27,
+       "amount_k": 1572
+      },
+      "외래": {
+       "uses": 20,
+       "patients": 19,
+       "amount_k": 1044
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 38,
+       "patients": 33,
+       "amount_k": 2137
+      },
+      "외래": {
+       "uses": 27,
+       "patients": 27,
+       "amount_k": 1397
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 10,
+       "patients": 9,
+       "amount_k": 619
+      },
+      "10_19세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 107
+      },
+      "20_29세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 157
+      },
+      "30_39세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 210
+      },
+      "40_49세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 208
+      },
+      "50_59세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 212
+      },
+      "60_69세": {
+       "uses": 10,
+       "patients": 10,
+       "amount_k": 521
+      },
+      "70_79세": {
+       "uses": 9,
+       "patients": 8,
+       "amount_k": 474
+      },
+      "80세이상": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 107
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 11,
+       "patients": 11,
+       "amount_k": 706
+      },
+      "10_19세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 54
+      },
+      "20_29세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 210
+      },
+      "30_39세": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 311
+      },
+      "40_49세": {
+       "uses": 10,
+       "patients": 10,
+       "amount_k": 516
+      },
+      "50_59세": {
+       "uses": 12,
+       "patients": 12,
+       "amount_k": 628
+      },
+      "60_69세": {
+       "uses": 16,
+       "patients": 11,
+       "amount_k": 843
+      },
+      "70_79세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 212
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 54
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 62,
+      "patients": 54,
+      "amount_k": 3521
+     },
+     "부산": {
+      "uses": 5,
+      "patients": 5,
+      "amount_k": 253
+     },
+     "대구": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 54
+     },
+     "경기": {
+      "uses": 8,
+      "patients": 8,
+      "amount_k": 420
+     },
+     "강원": {
+      "uses": 37,
+      "patients": 37,
+      "amount_k": 1903
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 67,
+      "patients": 59,
+      "amount_k": 3783
+     },
+     "종합병원": {
+      "uses": 46,
+      "patients": 46,
+      "amount_k": 2367
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 48,
+      "patients": 46,
+      "amount_k": 2616
+     },
+     "여": {
+      "uses": 65,
+      "patients": 59,
+      "amount_k": 3534
+     }
+    }
+   },
+   "2016": {
+    "total": {
+     "uses": 104,
+     "patients": 92,
+     "amount_k": 5785
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 42,
+       "patients": 37,
+       "amount_k": 2330
+      },
+      "외래": {
+       "uses": 16,
+       "patients": 16,
+       "amount_k": 855
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 38,
+       "patients": 31,
+       "amount_k": 2164
+      },
+      "외래": {
+       "uses": 8,
+       "patients": 8,
+       "amount_k": 435
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 22,
+       "patients": 21,
+       "amount_k": 1421
+      },
+      "10_19세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 54
+      },
+      "20_29세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 54
+      },
+      "30_39세": {
+       "uses": 5,
+       "patients": 5,
+       "amount_k": 271
+      },
+      "40_49세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 163
+      },
+      "50_59세": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 324
+      },
+      "60_69세": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 319
+      },
+      "70_79세": {
+       "uses": 9,
+       "patients": 6,
+       "amount_k": 316
+      },
+      "80세이상": {
+       "uses": 5,
+       "patients": 5,
+       "amount_k": 263
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 11,
+       "patients": 11,
+       "amount_k": 705
+      },
+      "20_29세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 162
+      },
+      "30_39세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 108
+      },
+      "40_49세": {
+       "uses": 6,
+       "patients": 3,
+       "amount_k": 325
+      },
+      "50_59세": {
+       "uses": 8,
+       "patients": 7,
+       "amount_k": 435
+      },
+      "60_69세": {
+       "uses": 7,
+       "patients": 6,
+       "amount_k": 376
+      },
+      "70_79세": {
+       "uses": 6,
+       "patients": 4,
+       "amount_k": 325
+      },
+      "80세이상": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 163
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 90,
+      "patients": 78,
+      "amount_k": 5005
+     },
+     "부산": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 104
+     },
+     "경기": {
+      "uses": 7,
+      "patients": 7,
+      "amount_k": 377
+     },
+     "강원": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 105
+     },
+     "전북": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 64
+     },
+     "전남": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 130
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 88,
+      "patients": 79,
+      "amount_k": 5107
+     },
+     "종합병원": {
+      "uses": 16,
+      "patients": 13,
+      "amount_k": 678
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 58,
+      "patients": 53,
+      "amount_k": 3186
+     },
+     "여": {
+      "uses": 46,
+      "patients": 39,
+      "amount_k": 2599
+     }
+    }
+   },
+   "2017": {
+    "total": {
+     "uses": 79,
+     "patients": 68,
+     "amount_k": 4713
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 39,
+       "patients": 32,
+       "amount_k": 2292
+      },
+      "외래": {
+       "uses": 9,
+       "patients": 9,
+       "amount_k": 524
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 27,
+       "patients": 23,
+       "amount_k": 1678
+      },
+      "외래": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 219
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 12,
+       "patients": 11,
+       "amount_k": 808
+      },
+      "10_19세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 230
+      },
+      "20_29세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 183
+      },
+      "30_39세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 310
+      },
+      "40_49세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 238
+      },
+      "50_59세": {
+       "uses": 6,
+       "patients": 6,
+       "amount_k": 354
+      },
+      "60_69세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 182
+      },
+      "70_79세": {
+       "uses": 8,
+       "patients": 5,
+       "amount_k": 349
+      },
+      "80세이상": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 162
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 10,
+       "patients": 10,
+       "amount_k": 681
+      },
+      "10_19세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 64
+      },
+      "20_29세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 165
+      },
+      "30_39세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 55
+      },
+      "40_49세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 55
+      },
+      "50_59세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 238
+      },
+      "60_69세": {
+       "uses": 5,
+       "patients": 3,
+       "amount_k": 293
+      },
+      "70_79세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 293
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 53
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 69,
+      "patients": 58,
+      "amount_k": 4116
+     },
+     "경기": {
+      "uses": 5,
+      "patients": 5,
+      "amount_k": 292
+     },
+     "충남": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 128
+     },
+     "전남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 64
+     },
+     "제주": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 115
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 71,
+      "patients": 63,
+      "amount_k": 4379
+     },
+     "종합병원": {
+      "uses": 8,
+      "patients": 5,
+      "amount_k": 335
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 48,
+      "patients": 41,
+      "amount_k": 2816
+     },
+     "여": {
+      "uses": 31,
+      "patients": 27,
+      "amount_k": 1897
+     }
+    }
+   },
+   "2018": {
+    "total": {
+     "uses": 72,
+     "patients": 62,
+     "amount_k": 5653
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 34,
+       "patients": 28,
+       "amount_k": 2619
+      },
+      "외래": {
+       "uses": 7,
+       "patients": 7,
+       "amount_k": 532
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 28,
+       "patients": 24,
+       "amount_k": 2269
+      },
+      "외래": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 233
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 7,
+       "patients": 7,
+       "amount_k": 565
+      },
+      "10_19세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 236
+      },
+      "20_29세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 239
+      },
+      "30_39세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 318
+      },
+      "40_49세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 223
+      },
+      "50_59세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 366
+      },
+      "60_69세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 220
+      },
+      "70_79세": {
+       "uses": 10,
+       "patients": 8,
+       "amount_k": 748
+      },
+      "80세이상": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 236
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 7,
+       "patients": 7,
+       "amount_k": 680
+      },
+      "10_19세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 80
+      },
+      "20_29세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 80
+      },
+      "30_39세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 223
+      },
+      "40_49세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 207
+      },
+      "50_59세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 315
+      },
+      "60_69세": {
+       "uses": 6,
+       "patients": 5,
+       "amount_k": 462
+      },
+      "70_79세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 376
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 80
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 60,
+      "patients": 50,
+      "amount_k": 4739
+     },
+     "인천": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 80
+     },
+     "대전": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 77
+     },
+     "경기": {
+      "uses": 6,
+      "patients": 6,
+      "amount_k": 462
+     },
+     "강원": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 77
+     },
+     "충남": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 143
+     },
+     "제주": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 77
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 66,
+      "patients": 56,
+      "amount_k": 5194
+     },
+     "종합병원": {
+      "uses": 6,
+      "patients": 6,
+      "amount_k": 459
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 41,
+      "patients": 35,
+      "amount_k": 3151
+     },
+     "여": {
+      "uses": 31,
+      "patients": 27,
+      "amount_k": 2502
+     }
+    }
+   },
+   "2019": {
+    "total": {
+     "uses": 61,
+     "patients": 48,
+     "amount_k": 5776
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 38,
+       "patients": 31,
+       "amount_k": 3564
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 23,
+       "patients": 17,
+       "amount_k": 2212
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 16,
+       "patients": 15,
+       "amount_k": 1612
+      },
+      "10_19세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 179
+      },
+      "30_39세": {
+       "uses": 9,
+       "patients": 5,
+       "amount_k": 804
+      },
+      "40_49세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 179
+      },
+      "50_59세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 357
+      },
+      "60_69세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 89
+      },
+      "70_79세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 345
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 12,
+       "patients": 9,
+       "amount_k": 1233
+      },
+      "30_39세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 89
+      },
+      "40_49세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 265
+      },
+      "50_59세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 447
+      },
+      "60_69세": {
+       "uses": 2,
+       "patients": 1,
+       "amount_k": 179
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 55,
+      "patients": 42,
+      "amount_k": 5136
+     },
+     "경기": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 291
+     },
+     "전남": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 348
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 59,
+      "patients": 46,
+      "amount_k": 5614
+     },
+     "종합병원": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 162
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 38,
+      "patients": 31,
+      "amount_k": 3564
+     },
+     "여": {
+      "uses": 23,
+      "patients": 17,
+      "amount_k": 2212
+     }
+    }
+   },
+   "2020": {
+    "total": {
+     "uses": 69,
+     "patients": 60,
+     "amount_k": 7419
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 35,
+       "patients": 32,
+       "amount_k": 3743
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 34,
+       "patients": 28,
+       "amount_k": 3676
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 15,
+       "patients": 15,
+       "amount_k": 1782
+      },
+      "30_39세": {
+       "uses": 7,
+       "patients": 4,
+       "amount_k": 678
+      },
+      "40_49세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 297
+      },
+      "50_59세": {
+       "uses": 5,
+       "patients": 5,
+       "amount_k": 495
+      },
+      "60_69세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 293
+      },
+      "70_79세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 198
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 15,
+       "patients": 14,
+       "amount_k": 1832
+      },
+      "10_19세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 297
+      },
+      "20_29세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 99
+      },
+      "40_49세": {
+       "uses": 4,
+       "patients": 2,
+       "amount_k": 385
+      },
+      "50_59세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 297
+      },
+      "60_69세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 297
+      },
+      "70_79세": {
+       "uses": 5,
+       "patients": 2,
+       "amount_k": 470
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 53,
+      "patients": 52,
+      "amount_k": 5851
+     },
+     "대구": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 99
+     },
+     "대전": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 99
+     },
+     "경기": {
+      "uses": 14,
+      "patients": 6,
+      "amount_k": 1370
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 57,
+      "patients": 56,
+      "amount_k": 6277
+     },
+     "종합병원": {
+      "uses": 12,
+      "patients": 4,
+      "amount_k": 1142
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 35,
+      "patients": 32,
+      "amount_k": 3743
+     },
+     "여": {
+      "uses": 34,
+      "patients": 28,
+      "amount_k": 3676
+     }
+    }
+   },
+   "2021": {
+    "total": {
+     "uses": 204,
+     "patients": 131,
+     "amount_k": 20957
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 100,
+       "patients": 64,
+       "amount_k": 10247
+      },
+      "외래": {
+       "uses": 5,
+       "patients": 5,
+       "amount_k": 502
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 93,
+       "patients": 61,
+       "amount_k": 9605
+      },
+      "외래": {
+       "uses": 6,
+       "patients": 4,
+       "amount_k": 603
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 11,
+       "patients": 11,
+       "amount_k": 1314
+      },
+      "10_19세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 201
+      },
+      "20_29세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 201
+      },
+      "30_39세": {
+       "uses": 5,
+       "patients": 3,
+       "amount_k": 502
+      },
+      "40_49세": {
+       "uses": 13,
+       "patients": 9,
+       "amount_k": 1306
+      },
+      "50_59세": {
+       "uses": 37,
+       "patients": 20,
+       "amount_k": 3711
+      },
+      "60_69세": {
+       "uses": 16,
+       "patients": 12,
+       "amount_k": 1607
+      },
+      "70_79세": {
+       "uses": 16,
+       "patients": 9,
+       "amount_k": 1607
+      },
+      "80세이상": {
+       "uses": 3,
+       "patients": 1,
+       "amount_k": 301
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 13,
+       "patients": 13,
+       "amount_k": 1575
+      },
+      "10_19세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 201
+      },
+      "30_39세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 400
+      },
+      "40_49세": {
+       "uses": 11,
+       "patients": 9,
+       "amount_k": 1105
+      },
+      "50_59세": {
+       "uses": 30,
+       "patients": 15,
+       "amount_k": 3013
+      },
+      "60_69세": {
+       "uses": 24,
+       "patients": 15,
+       "amount_k": 2410
+      },
+      "70_79세": {
+       "uses": 10,
+       "patients": 6,
+       "amount_k": 1004
+      },
+      "80세이상": {
+       "uses": 5,
+       "patients": 2,
+       "amount_k": 499
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 192,
+      "patients": 123,
+      "amount_k": 19751
+     },
+     "경기": {
+      "uses": 11,
+      "patients": 8,
+      "amount_k": 1105
+     },
+     "전남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 100
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 204,
+      "patients": 131,
+      "amount_k": 20957
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 105,
+      "patients": 68,
+      "amount_k": 10749
+     },
+     "여": {
+      "uses": 99,
+      "patients": 63,
+      "amount_k": 10207
+     }
+    }
+   },
+   "2022": {
+    "total": {
+     "uses": 303,
+     "patients": 156,
+     "amount_k": 31235
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 172,
+       "patients": 89,
+       "amount_k": 17703
+      },
+      "외래": {
+       "uses": 16,
+       "patients": 10,
+       "amount_k": 1621
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 103,
+       "patients": 59,
+       "amount_k": 10693
+      },
+      "외래": {
+       "uses": 12,
+       "patients": 8,
+       "amount_k": 1218
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 12,
+       "patients": 12,
+       "amount_k": 1463
+      },
+      "10_19세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 508
+      },
+      "30_39세": {
+       "uses": 20,
+       "patients": 7,
+       "amount_k": 2033
+      },
+      "40_49세": {
+       "uses": 12,
+       "patients": 8,
+       "amount_k": 1217
+      },
+      "50_59세": {
+       "uses": 47,
+       "patients": 22,
+       "amount_k": 4767
+      },
+      "60_69세": {
+       "uses": 55,
+       "patients": 24,
+       "amount_k": 5581
+      },
+      "70_79세": {
+       "uses": 31,
+       "patients": 15,
+       "amount_k": 3147
+      },
+      "80세이상": {
+       "uses": 6,
+       "patients": 3,
+       "amount_k": 608
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 11,
+       "patients": 9,
+       "amount_k": 1360
+      },
+      "20_29세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 204
+      },
+      "30_39세": {
+       "uses": 3,
+       "patients": 1,
+       "amount_k": 303
+      },
+      "40_49세": {
+       "uses": 30,
+       "patients": 14,
+       "amount_k": 3040
+      },
+      "50_59세": {
+       "uses": 29,
+       "patients": 16,
+       "amount_k": 2942
+      },
+      "60_69세": {
+       "uses": 29,
+       "patients": 14,
+       "amount_k": 2944
+      },
+      "70_79세": {
+       "uses": 10,
+       "patients": 6,
+       "amount_k": 1017
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 102
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 287,
+      "patients": 148,
+      "amount_k": 29558
+     },
+     "대구": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 132
+     },
+     "경기": {
+      "uses": 15,
+      "patients": 7,
+      "amount_k": 1545
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 303,
+      "patients": 156,
+      "amount_k": 31235
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 188,
+      "patients": 93,
+      "amount_k": 19324
+     },
+     "여": {
+      "uses": 115,
+      "patients": 63,
+      "amount_k": 11911
+     }
+    }
+   },
+   "2023": {
+    "total": {
+     "uses": 326,
+     "patients": 165,
+     "amount_k": 34044
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 147,
+       "patients": 78,
+       "amount_k": 15371
+      },
+      "외래": {
+       "uses": 6,
+       "patients": 3,
+       "amount_k": 621
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 160,
+       "patients": 83,
+       "amount_k": 16711
+      },
+      "외래": {
+       "uses": 13,
+       "patients": 6,
+       "amount_k": 1341
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 11,
+       "patients": 11,
+       "amount_k": 1323
+      },
+      "10_19세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 104
+      },
+      "20_29세": {
+       "uses": 7,
+       "patients": 3,
+       "amount_k": 725
+      },
+      "30_39세": {
+       "uses": 9,
+       "patients": 5,
+       "amount_k": 932
+      },
+      "40_49세": {
+       "uses": 17,
+       "patients": 9,
+       "amount_k": 1755
+      },
+      "50_59세": {
+       "uses": 22,
+       "patients": 10,
+       "amount_k": 2273
+      },
+      "60_69세": {
+       "uses": 55,
+       "patients": 26,
+       "amount_k": 5678
+      },
+      "70_79세": {
+       "uses": 23,
+       "patients": 11,
+       "amount_k": 2376
+      },
+      "80세이상": {
+       "uses": 8,
+       "patients": 3,
+       "amount_k": 827
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 9,
+       "patients": 8,
+       "amount_k": 1149
+      },
+      "20_29세": {
+       "uses": 8,
+       "patients": 3,
+       "amount_k": 828
+      },
+      "30_39세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 311
+      },
+      "40_49세": {
+       "uses": 17,
+       "patients": 12,
+       "amount_k": 1748
+      },
+      "50_59세": {
+       "uses": 53,
+       "patients": 23,
+       "amount_k": 5468
+      },
+      "60_69세": {
+       "uses": 42,
+       "patients": 22,
+       "amount_k": 4330
+      },
+      "70_79세": {
+       "uses": 39,
+       "patients": 15,
+       "amount_k": 4012
+      },
+      "80세이상": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 205
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 306,
+      "patients": 156,
+      "amount_k": 31983
+     },
+     "경기": {
+      "uses": 16,
+      "patients": 7,
+      "amount_k": 1647
+     },
+     "전남": {
+      "uses": 4,
+      "patients": 2,
+      "amount_k": 414
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 324,
+      "patients": 163,
+      "amount_k": 33845
+     },
+     "종합병원": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 199
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 153,
+      "patients": 79,
+      "amount_k": 15993
+     },
+     "여": {
+      "uses": 173,
+      "patients": 86,
+      "amount_k": 18052
+     }
+    }
+   },
+   "2024": {
+    "total": {
+     "uses": 361,
+     "patients": 194,
+     "amount_k": 54614
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 195,
+       "patients": 110,
+       "amount_k": 29383
+      },
+      "외래": {
+       "uses": 20,
+       "patients": 10,
+       "amount_k": 3105
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 142,
+       "patients": 75,
+       "amount_k": 21540
+      },
+      "외래": {
+       "uses": 4,
+       "patients": 2,
+       "amount_k": 586
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 12,
+       "patients": 12,
+       "amount_k": 2283
+      },
+      "10_19세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 690
+      },
+      "20_29세": {
+       "uses": 7,
+       "patients": 5,
+       "amount_k": 1127
+      },
+      "30_39세": {
+       "uses": 9,
+       "patients": 7,
+       "amount_k": 1219
+      },
+      "40_49세": {
+       "uses": 20,
+       "patients": 8,
+       "amount_k": 2990
+      },
+      "50_59세": {
+       "uses": 48,
+       "patients": 27,
+       "amount_k": 6986
+      },
+      "60_69세": {
+       "uses": 67,
+       "patients": 32,
+       "amount_k": 10140
+      },
+      "70_79세": {
+       "uses": 38,
+       "patients": 20,
+       "amount_k": 5605
+      },
+      "80세이상": {
+       "uses": 9,
+       "patients": 5,
+       "amount_k": 1449
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 626
+      },
+      "20_29세": {
+       "uses": 2,
+       "patients": 1,
+       "amount_k": 322
+      },
+      "30_39세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 586
+      },
+      "40_49세": {
+       "uses": 28,
+       "patients": 15,
+       "amount_k": 4385
+      },
+      "50_59세": {
+       "uses": 48,
+       "patients": 24,
+       "amount_k": 7354
+      },
+      "60_69세": {
+       "uses": 55,
+       "patients": 27,
+       "amount_k": 8222
+      },
+      "70_79세": {
+       "uses": 3,
+       "patients": 2,
+       "amount_k": 366
+      },
+      "80세이상": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 265
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 325,
+      "patients": 175,
+      "amount_k": 49220
+     },
+     "경기": {
+      "uses": 32,
+      "patients": 16,
+      "amount_k": 4808
+     },
+     "전남": {
+      "uses": 4,
+      "patients": 3,
+      "amount_k": 586
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 345,
+      "patients": 188,
+      "amount_k": 52767
+     },
+     "종합병원": {
+      "uses": 16,
+      "patients": 6,
+      "amount_k": 1848
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 215,
+      "patients": 118,
+      "amount_k": 32488
+     },
+     "여": {
+      "uses": 146,
+      "patients": 76,
+      "amount_k": 22127
+     }
+    }
+   },
+   "2025": {
+    "total": {
+     "uses": 485,
+     "patients": 213,
+     "amount_k": 74451
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 286,
+       "patients": 125,
+       "amount_k": 42866
+      },
+      "외래": {
+       "uses": 21,
+       "patients": 9,
+       "amount_k": 3410
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 174,
+       "patients": 80,
+       "amount_k": 27523
+      },
+      "외래": {
+       "uses": 4,
+       "patients": 2,
+       "amount_k": 652
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "0_9세": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 701
+      },
+      "10_19세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 326
+      },
+      "20_29세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 487
+      },
+      "30_39세": {
+       "uses": 21,
+       "patients": 8,
+       "amount_k": 3078
+      },
+      "40_49세": {
+       "uses": 29,
+       "patients": 13,
+       "amount_k": 4038
+      },
+      "50_59세": {
+       "uses": 68,
+       "patients": 32,
+       "amount_k": 10359
+      },
+      "60_69세": {
+       "uses": 114,
+       "patients": 46,
+       "amount_k": 16802
+      },
+      "70_79세": {
+       "uses": 51,
+       "patients": 22,
+       "amount_k": 8067
+      },
+      "80세이상": {
+       "uses": 15,
+       "patients": 6,
+       "amount_k": 2418
+      }
+     },
+     "여": {
+      "0_9세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 421
+      },
+      "10_19세": {
+       "uses": 5,
+       "patients": 2,
+       "amount_k": 815
+      },
+      "20_29세": {
+       "uses": 2,
+       "patients": 1,
+       "amount_k": 324
+      },
+      "30_39세": {
+       "uses": 9,
+       "patients": 5,
+       "amount_k": 1465
+      },
+      "40_49세": {
+       "uses": 15,
+       "patients": 10,
+       "amount_k": 2439
+      },
+      "50_59세": {
+       "uses": 50,
+       "patients": 24,
+       "amount_k": 7954
+      },
+      "60_69세": {
+       "uses": 73,
+       "patients": 27,
+       "amount_k": 11205
+      },
+      "70_79세": {
+       "uses": 18,
+       "patients": 9,
+       "amount_k": 2929
+      },
+      "80세이상": {
+       "uses": 4,
+       "patients": 1,
+       "amount_k": 624
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 433,
+      "patients": 191,
+      "amount_k": 66184
+     },
+     "경기": {
+      "uses": 49,
+      "patients": 22,
+      "amount_k": 7780
+     },
+     "전남": {
+      "uses": 3,
+      "patients": 1,
+      "amount_k": 487
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 405,
+      "patients": 192,
+      "amount_k": 66036
+     },
+     "종합병원": {
+      "uses": 80,
+      "patients": 23,
+      "amount_k": 8415
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 307,
+      "patients": 132,
+      "amount_k": 46277
+     },
+     "여": {
+      "uses": 178,
+      "patients": 81,
+      "amount_k": 28175
+     }
+    }
+   }
+  },
+  "HD073": {
+   "2010": {
+    "total": {
+     "uses": 10,
+     "patients": 8,
+     "amount_k": 447
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 45
+      },
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 45
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 46
+      },
+      "외래": {
+       "uses": 7,
+       "patients": 5,
+       "amount_k": 311
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "40_49세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 45
+      },
+      "70_79세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 45
+      }
+     },
+     "여": {
+      "30_39세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 46
+      },
+      "60_69세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 91
+      },
+      "70_79세": {
+       "uses": 5,
+       "patients": 3,
+       "amount_k": 220
+      }
+     }
+    },
+    "area": {
+     "인천": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 46
+     },
+     "광주": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 45
+     },
+     "경기": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 45
+     },
+     "강원": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 91
+     },
+     "전남": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 91
+     },
+     "경남": {
+      "uses": 3,
+      "patients": 1,
+      "amount_k": 129
+     }
+    },
+    "inst": {
+     "병원급": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 138
+     },
+     "의원급": {
+      "uses": 7,
+      "patients": 5,
+      "amount_k": 309
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 90
+     },
+     "여": {
+      "uses": 8,
+      "patients": 6,
+      "amount_k": 357
+     }
+    }
+   },
+   "2011": {
+    "total": {
+     "uses": 14,
+     "patients": 13,
+     "amount_k": 628
+    },
+    "io": {
+     "남": {
+      "외래": {
+       "uses": 9,
+       "patients": 8,
+       "amount_k": 399
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 50
+      },
+      "외래": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 179
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "10_19세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 44
+      },
+      "20_29세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 44
+      },
+      "30_39세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 44
+      },
+      "40_49세": {
+       "uses": 2,
+       "patients": 1,
+       "amount_k": 89
+      },
+      "50_59세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 133
+      },
+      "60_69세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 44
+      }
+     },
+     "여": {
+      "20_29세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 45
+      },
+      "40_49세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 46
+      },
+      "50_59세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 44
+      },
+      "60_69세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 50
+      },
+      "70_79세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 44
+      }
+     }
+    },
+    "area": {
+     "인천": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 88
+     },
+     "광주": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 44
+     },
+     "대전": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 50
+     },
+     "강원": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 46
+     },
+     "충북": {
+      "uses": 4,
+      "patients": 3,
+      "amount_k": 177
+     },
+     "전북": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 133
+     },
+     "전남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 44
+     },
+     "경남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 45
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 50
+     },
+     "병원급": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 91
+     },
+     "의원급": {
+      "uses": 11,
+      "patients": 10,
+      "amount_k": 487
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 9,
+      "patients": 8,
+      "amount_k": 399
+     },
+     "여": {
+      "uses": 5,
+      "patients": 5,
+      "amount_k": 229
+     }
+    }
+   },
+   "2012": {
+    "total": {
+     "uses": 7,
+     "patients": 4,
+     "amount_k": 357
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 4,
+       "patients": 1,
+       "amount_k": 211
+      },
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 49
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 49
+      },
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 49
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "60_69세": {
+       "uses": 4,
+       "patients": 1,
+       "amount_k": 211
+      },
+      "70_79세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 49
+      }
+     },
+     "여": {
+      "50_59세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 49
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 49
+      }
+     }
+    },
+    "area": {
+     "부산": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 49
+     },
+     "광주": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 49
+     },
+     "대전": {
+      "uses": 4,
+      "patients": 1,
+      "amount_k": 211
+     },
+     "경남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 49
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 4,
+      "patients": 1,
+      "amount_k": 211
+     },
+     "병원급": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 49
+     },
+     "의원급": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 97
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 5,
+      "patients": 2,
+      "amount_k": 260
+     },
+     "여": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 97
+     }
+    }
+   },
+   "2013": {
+    "total": {
+     "uses": 19,
+     "patients": 4,
+     "amount_k": 944
+    },
+    "io": {
+     "남": {
+      "외래": {
+       "uses": 18,
+       "patients": 3,
+       "amount_k": 894
+      }
+     },
+     "여": {
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 50
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "20_29세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 50
+      },
+      "40_49세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 50
+      },
+      "70_79세": {
+       "uses": 16,
+       "patients": 1,
+       "amount_k": 795
+      }
+     },
+     "여": {
+      "10_19세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 50
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 50
+     },
+     "경기": {
+      "uses": 18,
+      "patients": 3,
+      "amount_k": 894
+     }
+    },
+    "inst": {
+     "의원급": {
+      "uses": 19,
+      "patients": 4,
+      "amount_k": 944
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 18,
+      "patients": 3,
+      "amount_k": 894
+     },
+     "여": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 50
+     }
+    }
+   },
+   "2014": {
+    "total": {
+     "uses": 5,
+     "patients": 4,
+     "amount_k": 255
+    },
+    "io": {
+     "남": {
+      "외래": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 205
+      }
+     },
+     "여": {
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 51
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "60_69세": {
+       "uses": 4,
+       "patients": 3,
+       "amount_k": 205
+      }
+     },
+     "여": {
+      "50_59세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 51
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 51
+     },
+     "경기": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 51
+     },
+     "전북": {
+      "uses": 3,
+      "patients": 2,
+      "amount_k": 153
+     }
+    },
+    "inst": {
+     "병원급": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 51
+     },
+     "의원급": {
+      "uses": 4,
+      "patients": 3,
+      "amount_k": 205
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 4,
+      "patients": 3,
+      "amount_k": 205
+     },
+     "여": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 51
+     }
+    }
+   },
+   "2016": {
+    "total": {
+     "uses": 8,
+     "patients": 5,
+     "amount_k": 427
+    },
+    "io": {
+     "남": {
+      "외래": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 217
+      }
+     },
+     "여": {
+      "외래": {
+       "uses": 4,
+       "patients": 1,
+       "amount_k": 210
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "30_39세": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 163
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 54
+      }
+     },
+     "여": {
+      "40_49세": {
+       "uses": 4,
+       "patients": 1,
+       "amount_k": 210
+      }
+     }
+    },
+    "area": {
+     "경기": {
+      "uses": 4,
+      "patients": 4,
+      "amount_k": 217
+     },
+     "강원": {
+      "uses": 4,
+      "patients": 1,
+      "amount_k": 210
+     }
+    },
+    "inst": {
+     "병원급": {
+      "uses": 4,
+      "patients": 1,
+      "amount_k": 210
+     },
+     "의원급": {
+      "uses": 4,
+      "patients": 4,
+      "amount_k": 217
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 4,
+      "patients": 4,
+      "amount_k": 217
+     },
+     "여": {
+      "uses": 4,
+      "patients": 1,
+      "amount_k": 210
+     }
+    }
+   },
+   "2017": {
+    "total": {
+     "uses": 5,
+     "patients": 5,
+     "amount_k": 356
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 74
+      },
+      "외래": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 155
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 74
+      },
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 53
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "30_39세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 77
+      },
+      "50_59세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 77
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 74
+      }
+     },
+     "여": {
+      "40_49세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 53
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 74
+      }
+     }
+    },
+    "area": {
+     "대구": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 77
+     },
+     "경기": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 148
+     },
+     "강원": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 53
+     },
+     "충남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 77
+     }
+    },
+    "inst": {
+     "병원급": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 201
+     },
+     "의원급": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 155
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 229
+     },
+     "여": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 127
+     }
+    }
+   },
+   "2018": {
+    "total": {
+     "uses": 2,
+     "patients": 2,
+     "amount_k": 168
+    },
+    "io": {
+     "남": {
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 51
+      }
+     },
+     "여": {
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 117
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "40_49세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 51
+      }
+     },
+     "여": {
+      "20_29세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 117
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 51
+     },
+     "대구": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 117
+     }
+    },
+    "inst": {
+     "의원급": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 168
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 51
+     },
+     "여": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 117
+     }
+    }
+   },
+   "2019": {
+    "total": {
+     "uses": 1,
+     "patients": 1,
+     "amount_k": 141
+    },
+    "io": {
+     "남": {
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 141
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "70_79세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 141
+      }
+     }
+    },
+    "area": {
+     "경기": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 141
+     }
+    },
+    "inst": {
+     "의원급": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 141
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 141
+     }
+    }
+   },
+   "2020": {
+    "total": {
+     "uses": 2,
+     "patients": 2,
+     "amount_k": 322
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 155
+      },
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 167
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "60_69세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 322
+      }
+     }
+    },
+    "area": {
+     "대구": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 167
+     },
+     "경기": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 155
+     }
+    },
+    "inst": {
+     "병원급": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 155
+     },
+     "의원급": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 167
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 322
+     }
+    }
+   },
+   "2021": {
+    "total": {
+     "uses": 1,
+     "patients": 1,
+     "amount_k": 157
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 157
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 157
+      }
+     }
+    },
+    "area": {
+     "경기": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 157
+     }
+    },
+    "inst": {
+     "병원급": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 157
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 157
+     }
+    }
+   },
+   "2023": {
+    "total": {
+     "uses": 21,
+     "patients": 5,
+     "amount_k": 3450
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 17,
+       "patients": 1,
+       "amount_k": 2751
+      },
+      "외래": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 358
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 162
+      },
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 179
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "40_49세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 179
+      },
+      "60_69세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 179
+      },
+      "80세이상": {
+       "uses": 17,
+       "patients": 1,
+       "amount_k": 2751
+      }
+     },
+     "여": {
+      "80세이상": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 341
+      }
+     }
+    },
+    "area": {
+     "대구": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 358
+     },
+     "전북": {
+      "uses": 18,
+      "patients": 2,
+      "amount_k": 2912
+     },
+     "전남": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 179
+     }
+    },
+    "inst": {
+     "병원급": {
+      "uses": 18,
+      "patients": 2,
+      "amount_k": 2912
+     },
+     "의원급": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 538
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 19,
+      "patients": 3,
+      "amount_k": 3109
+     },
+     "여": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 341
+     }
+    }
+   },
+   "2024": {
+    "total": {
+     "uses": 11,
+     "patients": 11,
+     "amount_k": 1976
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 7,
+       "patients": 7,
+       "amount_k": 1248
+      },
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 182
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 363
+      },
+      "외래": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 182
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "70_79세": {
+       "uses": 7,
+       "patients": 7,
+       "amount_k": 1248
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 182
+      }
+     },
+     "여": {
+      "50_59세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 182
+      },
+      "70_79세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 182
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 182
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 4,
+      "patients": 4,
+      "amount_k": 727
+     },
+     "대구": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 364
+     },
+     "경기": {
+      "uses": 5,
+      "patients": 5,
+      "amount_k": 885
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 6,
+      "patients": 6,
+      "amount_k": 1090
+     },
+     "종합병원": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 521
+     },
+     "의원급": {
+      "uses": 2,
+      "patients": 2,
+      "amount_k": 364
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 8,
+      "patients": 8,
+      "amount_k": 1430
+     },
+     "여": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 545
+     }
+    }
+   },
+   "2025": {
+    "total": {
+     "uses": 19,
+     "patients": 17,
+     "amount_k": 3032
+    },
+    "io": {
+     "남": {
+      "입원": {
+       "uses": 16,
+       "patients": 14,
+       "amount_k": 2499
+      }
+     },
+     "여": {
+      "입원": {
+       "uses": 3,
+       "patients": 3,
+       "amount_k": 534
+      }
+     }
+    },
+    "age": {
+     "남": {
+      "50_59세": {
+       "uses": 2,
+       "patients": 2,
+       "amount_k": 360
+      },
+      "60_69세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 725
+      },
+      "70_79세": {
+       "uses": 5,
+       "patients": 4,
+       "amount_k": 709
+      },
+      "80세이상": {
+       "uses": 4,
+       "patients": 4,
+       "amount_k": 704
+      }
+     },
+     "여": {
+      "40_49세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 176
+      },
+      "60_69세": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 182
+      },
+      "80세이상": {
+       "uses": 1,
+       "patients": 1,
+       "amount_k": 176
+      }
+     }
+    },
+    "area": {
+     "서울": {
+      "uses": 7,
+      "patients": 5,
+      "amount_k": 899
+     },
+     "경기": {
+      "uses": 5,
+      "patients": 5,
+      "amount_k": 902
+     },
+     "충남": {
+      "uses": 7,
+      "patients": 7,
+      "amount_k": 1231
+     }
+    },
+    "inst": {
+     "상급종합병원": {
+      "uses": 7,
+      "patients": 7,
+      "amount_k": 1281
+     },
+     "종합병원": {
+      "uses": 11,
+      "patients": 9,
+      "amount_k": 1583
+     },
+     "병원급": {
+      "uses": 1,
+      "patients": 1,
+      "amount_k": 169
+     }
+    },
+    "sex": {
+     "남": {
+      "uses": 16,
+      "patients": 14,
+      "amount_k": 2499
+     },
+     "여": {
+      "uses": 3,
+      "patients": 3,
+      "amount_k": 534
+     }
+    }
+   }
+  }
+ }
+}

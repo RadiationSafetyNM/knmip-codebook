@@ -20,7 +20,7 @@ def main() -> None:
     shutil.copy(ROOT / "docs/RELEASES.md", OUT / "RELEASES.md")
     shutil.copy(ROOT / "stats/rp_link.json", OUT / "data/rp_link.json")           # 약별 공급 ↔ 검사 잇기(건수는 없음)
     shutil.copy(ROOT / "stats/rp_products.json", OUT / "data/rp_products.json")   # 방사성의약품 허가·취소 연표(공개 자료)
-    shutil.copy(ROOT / "stats/hira_tx_io.json", OUT / "data/hira_tx_io.json")     # 치료 코드의 입원·외래별 건수(심평원 공개 통계)
+    shutil.copy(ROOT / "stats/hira_tx.json", OUT / "data/hira_tx.json")     # 치료 코드의 구분별(입원·외래, 성별·연령대, 시도, 종별) 통계(심평원 공개 통계)
     index = []
     for v in knmip.VERSIONS:
         book = knmip.load(v)
