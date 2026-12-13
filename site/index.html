@@ -38,6 +38,7 @@
   .mini { border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; background:var(--card); }
   .mini:hover, .mini[aria-pressed=true] { border-color:var(--s1); }
   .mini .t { font-size:13px; font-weight:700; } .mini .v { font-size:12px; color:var(--mute); }
+  .cmp { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .cmp .full { grid-column:1 / -1; } @media (max-width:700px) { .cmp { grid-template-columns:1fr; } }
   .chart { position:relative; } .chart svg { display:block; width:100%; height:auto; overflow:visible; }
   .chart text { fill:var(--mute); font-size:10px; }
   .tip { position:absolute; pointer-events:none; background:var(--ink); color:var(--card); font-size:12px; padding:3px 7px; border-radius:6px; white-space:nowrap; transform:translate(-50%,-110%); display:none; }
@@ -344,7 +345,7 @@ const BMD = "골밀도", TX = "치료", TXI = "치료 후 영상";
 const SEP = new Set([TX, TXI, BMD]);          // 핵의학 영상 합계에서 빼고 따로 보여 주는 군
 const GLABEL = { [BMD]: "골밀도 (전 진료과)", [TX]: "치료 (개봉선원)", [TXI]: "치료 후 영상 (체내섭취평가)" };
 const glabel = g => GLABEL[g] || g;
-let rpLink = null;
+let rpLink = null, txIo = null;
 let nm = null, nmView = { metric: "uses", year: null, grp: null, open: null };
 function prepStats(d) {
   const codes = new Map(d.codes.map(c => [c.st5_cd, c]));
@@ -417,8 +418,8 @@ function lineChart(pts, m, h, w, o) {   // o = { xs, name, unit } 를 주면 통
   return box;
 }
 // 여러 줄 그림(같은 세로축): 출처가 다른 집계를 한 좌표에 겹쳐 비교한다. series = [{ name, color, dash, join, pts }] — join 이면 해가 떨어져 있어도 잇는다(3년 간격 자료)
-function compareChart(series, unit) {
-  const NS = "http://www.w3.org/2000/svg", W = 640, H = 240, L = 44, R = 10, T = 10, B = 20;
+function compareChart(series, unit, W = 640) {
+  const NS = "http://www.w3.org/2000/svg", H = 240, L = 44, R = 10, T = 10, B = 20;
   const box = el("div", null, "chart"), tip = el("div", "", "tip"), svg = document.createElementNS(NS, "svg");
   const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img");
@@ -547,18 +548,22 @@ async function renderStats(view, q) {
   // 치료 대조: 심평원 수가 코드 건수와 대한핵의학회 집계를 한 그림에 겹친다(검증용 — 시행 횟수 기준). 계열마다 그림 하나.
   // 학회 값은 회원용이라 공개 파일로 두지 않고, 통계와 함께 nmstat_data 의 ref 로 받는다.
   const ksnmTx = nm.ref.ksnm_therapy;
+  // 심평원 입원·외래별 건수(정부 공개 통계 — 공개 파일). 없으면 입원·외래 그림만 빠진다.
+  if (!txIo) { try { txIo = await (await fetch("data/hira_tx_io.json")).json(); } catch (e) { txIo = { codes: {} }; } if (g !== gen) return; }
   if (ksnmTx?.series?.length && byGrp(TX).length) {
-    const uses = cds => nm.years.map(yr => { let s = null; for (const cd of cds) { const v = nm.tot[cd]?.[yr]?.uses; if (v != null) s = (s || 0) + v; } return { x: yr, y: s }; });
+    const uses = (cds, io) => nm.years.map(yr => { let s = null; for (const cd of cds) { const v = io ? txIo.codes[cd]?.[yr]?.[io]?.uses : nm.tot[cd]?.[yr]?.uses; if (v != null) s = (s || 0) + v; } return { x: yr, y: s }; });
     const n = v => v == null ? "—" : Math.round(v).toLocaleString("ko-KR");
     view.appendChild(el("h2", "치료 건수 대조 — 심평원과 대한핵의학회"));
     view.appendChild(el("p", `심평원 = 급여 청구 시행 횟수(수가 코드). 대한핵의학회 = ${ksnmTx.note} 세는 범위가 달라 두 값이 같을 수는 없고, 해마다 비가 고른지를 봅니다. 심평원 통계가 있는 ${nm.years[0]}년부터 보여 줍니다.`, "detail"));
-    const pair = el("div"); pair.style.cssText = "display:grid;gap:14px";
-    const [vt, vb] = table(["연도", ...ksnmTx.series.flatMap(s => ["학회 " + s.name, "심평원 " + s.hira_name, "심평원 ÷ 학회"])]);
+    const pair = el("div", null, "cmp");
+    const shown = ksnmTx.series.filter(s => !s.io || Object.keys(txIo.codes).length);
+    const [vt, vb] = table(["연도", ...shown.flatMap(s => ["학회 " + s.name, "심평원 " + s.hira_name, "심평원 ÷ 학회"])]);
     vt.querySelectorAll("th").forEach((th, i) => i && th.classList.add("num"));
-    const cols = ksnmTx.series.map(s => {
-      const soc = Object.entries(s.years).map(([x, v]) => ({ x: +x, y: v })).filter(p => p.x >= nm.years[0]), hira = uses(s.hira);   // 심평원 통계가 있는 해부터만 겹친다
-      const card = el("div"); card.appendChild(el("div", `${s.name} — 학회 대 심평원 ${s.hira_name}`, "t")); card.firstChild.style.cssText = "font-size:13px;font-weight:700;margin-bottom:4px";
-      card.appendChild(compareChart([{ name: "대한핵의학회 " + s.name, color: "var(--s2)", join: true, pts: soc }, { name: "심평원 " + s.hira_name, color: "var(--s1)", pts: hira }], " 건"));
+    const cols = shown.map(s => {
+      const soc = Object.entries(s.years).map(([x, v]) => ({ x: +x, y: v })).filter(p => p.x >= nm.years[0]), hira = uses(s.hira, s.io);   // 심평원 통계가 있는 해부터만 겹친다
+      const card = el("div", null, s.half ? "" : "full");      // 입원·외래는 나란히, 나머지는 한 줄 전체
+      card.appendChild(el("div", `${s.name} — 학회 대 심평원 ${s.hira_name}`, "t")); card.firstChild.style.cssText = "font-size:13px;font-weight:700;margin-bottom:4px";
+      card.appendChild(compareChart([{ name: "대한핵의학회 " + s.name, color: "var(--s2)", join: true, pts: soc }, { name: "심평원 " + s.hira_name, color: "var(--s1)", pts: hira }], " 건", s.half ? 400 : 640));
       pair.appendChild(card);
       return { soc, hira };
     });

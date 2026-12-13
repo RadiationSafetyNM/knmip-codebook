@@ -6,7 +6,8 @@
 - 입력: 학회 홈페이지 통계 자료실(정회원 내려받기)의 「연도별 항목별 핵의학검사」 파일. 저장소에 두지 않는다.
 - 「1. 치료」 표만 읽는다(전국 합계). 병원별 자료는 읽지 않는다.
 - --old: 2011년판 「전국병원 검사통계」(1962~2011년, 2000년까지는 3년 간격) 의 「A치료」 표를 앞에 잇는다.
-- --beds: 2012년판 「옥소 치료병실 및 입원 환자수」 의 총계 줄(입원 + 외래)로 2012년 I-131 을 채운다(병원별 줄은 읽지 않는다).
+- --beds: 「옥소 치료병실 및 입원 환자수」(치료 병실 파일, 최신판)의 총계 줄에서 I-131 입원·외래 건수를 읽는다(병원별 줄은 읽지 않는다).
+  입원·외래 계열을 만들고, 항목별 표가 없는 2012년 I-131 합계(입원 + 외래)를 채운다. 그 앞 해의 입원·외래는 --old 의 외래·입원 줄.
 - 2012년 치료 합계는 어느 파일에도 없어 원자력연감 표에서 옮긴 값을 쓴다(YEARBOOK). --old 가 없으면 2011년도.
 - 출력: data/nmstat/ksnm_therapy.json (git 제외 — 학회 회원용 값이라 공개 저장소·공개 사이트에 두지 않는다)
 - --upload: 회원 전용 DB(nmstat_ref, 열쇠 ksnm_therapy)에 올린다. 통계(회원) 탭이 nmstat_data 의 ref 로 받는다.
@@ -78,7 +79,7 @@ def read_beds(path: Path) -> dict:
     for c in range(2, len(head)):
         k = str(kinds[c]).replace(" ", "")
         kind = "입원" if k.startswith("입") else "외래" if k.startswith("외") else "병실" if k.startswith(("치료", "병실")) else kind
-        y = str(head[c]).replace("년", "").strip()
+        y = str(int(head[c])) if isinstance(head[c], float) else str(head[c]).replace("년", "").strip()
         if kind in ("입원", "외래") and isinstance(tot[c], float):
             out.setdefault(y, {})[kind] = int(tot[c])
     return out
@@ -130,14 +131,24 @@ def main() -> None:
         notes.append(f"{oy[-1]}년까지는 I-131 을 외래·입원으로, {ys[0]}년부터는 용량 구간으로 나눕니다.")
     if (beds := opt("--beds")):
         files["beds"] = hashlib.sha256(beds.read_bytes()).hexdigest()
-        for y, v in read_beds(beds).items():
+        bd = read_beds(beds)
+        io = {k: {y: v[k] for y, v in bd.items() if k in v} for k in ("입원", "외래")}
+        for it in old_items:                      # 병실 파일보다 앞선 해는 옛 표의 외래·입원 줄
+            for k in io:
+                if it["name"].startswith("방사성옥소치료") and f"({k})" in it["name_en"]:
+                    io[k] = {**{y: n for y, n in it["years"].items() if y not in io[k]}, **io[k]}
+        both = set(io["입원"]) & set(io["외래"])      # 입원을 따로 세기 전(2004년까지)의 「외래」 줄은 I-131 전체라 뺀다
+        io = {k: {y: n for y, n in v.items() if y in both} for k, v in io.items()}
+        for y, v in bd.items():
             if y not in i131_years and {"입원", "외래"} <= set(v):
                 i131_years[y] = v["입원"] + v["외래"]
-                cited.append(f"{y}년 I-131 은 「옥소 치료병실 및 입원 환자수」({y}년판) 총계의 입원 + 외래")
+                cited.append(f"{y}년 I-131 합계는 치료 병실 통계 총계의 입원 + 외래")
+        cited.append(f"I-131 입원·외래는 「옥소 치료병실 및 입원 환자수」({max(bd)}년판) 총계, 그 앞 해는 「전국병원 검사통계」의 외래·입원 줄")
     total_years = {**{y: v for y, v in yb.items() if y not in total_years}, **total_years}
     if any(y in total_years for y in yb):
         cited.append("·".join(y for y in sorted(yb) if total_years.get(y) == yb[y]) + "년 치료 합계는 원자력연감 「의학분야 이용 현황」 표 「핵의학 검사건수」")
     srt = lambda d: dict(sorted(d.items()))
+    io = locals().get("io", {})
     out = {
         "source": "대한핵의학회 전국 핵의학 통계(해마다 회원 기관이 입력한 값을 모은 집계)",
         "cited_from": " · ".join(cited) + " — 학회 홈페이지 통계 자료실",
@@ -146,6 +157,8 @@ def main() -> None:
         "file_sha256": files,
         "series": [
             {"key": "i131", "name": "I-131 치료", "hira": ["HD071"], "hira_name": "경구 치료 (HD071)", "years": srt(i131_years)},
+            *[{"key": "i131_" + ("in" if k == "입원" else "out"), "name": f"I-131 {k} 치료", "hira": ["HD071"], "io": k,
+               "hira_name": f"경구 치료 {k} (HD071)", "half": True, "years": srt(io[k])} for k in ("입원", "외래") if io.get(k)],
             {"key": "total", "name": "치료 합계", "hira": ["HD071", "HD072", "HD073"], "hira_name": "치료 합계 (HD071~073)",
              "years": srt(total_years)},
         ],
