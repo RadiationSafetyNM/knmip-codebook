@@ -459,6 +459,48 @@ function compareChart(series, unit, W = 640) {
   hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
   return box;
 }
+// 쌓은 막대 비교: 해마다 막대 둘(왼쪽·오른쪽 = 출처), 막대 안은 아래 입원 · 위 외래. groups = [{ name, color, a: {연도: 값}, b: {연도: 값} }], parts = [아래 이름, 위 이름]
+function stackChart(years, groups, parts, unit) {
+  const NS = "http://www.w3.org/2000/svg", W = 640, H = 280, L = 44, R = 6, T = 10, B = 20;
+  const box = el("div", null, "chart"), tip = el("div", "", "tip"), svg = document.createElementNS(NS, "svg");
+  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `${years[0]}~${years[years.length - 1]}년 ${groups.map(g => g.name).join(" 대 ")} — ${parts.join("·")} 쌓은 막대`);
+  const lg = el("div", null, "lg"); lg.style.flexWrap = "wrap";
+  for (const g of groups) for (const [i, pn] of parts.entries()) { const it = el("span"), sw = el("i"); sw.style.cssText = `background:${g.color};opacity:${i ? 0.45 : 1};width:12px;border-radius:2px`; it.append(sw, `${g.name} ${pn}`); lg.appendChild(it); }
+  box.append(lg, svg, tip);
+  const top = Math.max(1, ...years.flatMap(y => groups.map(g => (g.a[y] || 0) + (g.b[y] || 0))));
+  const step = 10 ** Math.floor(Math.log10(top)), max = Math.ceil(top / step) * step;
+  const slot = (W - L - R) / years.length, bw = Math.min(16, slot * 0.4), Y = v => T + (1 - v / max) * (H - T - B);
+  for (let v = 0; v <= max; v += step) {
+    mk("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: v ? "var(--grid)" : "var(--line)", "stroke-width": 1 });
+    mk("text", { x: L - 5, y: Y(v) + 3, "text-anchor": "end" }).textContent = v.toLocaleString("ko-KR");
+  }
+  const every = years.length > 10 ? 2 : 1;
+  years.forEach((y, i) => {
+    const cx = L + slot * (i + 0.5);
+    if (i % every === 0) mk("text", { x: cx, y: H - 5, "text-anchor": "middle" }).textContent = y;
+    groups.forEach((g, k) => {
+      const x = cx + (k - groups.length / 2) * (bw + 1) + 0.5, a = g.a[y], b = g.b[y];
+      if (a != null) mk("rect", { x, y: Y(a), width: bw, height: Y(0) - Y(a), fill: g.color });
+      if (b != null) mk("rect", { x, y: Y((a || 0) + b), width: bw, height: Math.max(0, Y(a || 0) - Y((a || 0) + b) - 1), fill: g.color, opacity: 0.45 });   // 1px 틈으로 두 층을 가른다
+    });
+  });
+  const band = mk("rect", { y: T, width: slot, height: H - T - B, fill: "var(--mute)", opacity: 0.08, visibility: "hidden" });
+  const hit = mk("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" });
+  const n = v => v == null ? "—" : Math.round(v).toLocaleString("ko-KR") + unit;
+  const show = ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(years.length - 1, Math.floor((sx - L) / slot))), y = years[i];
+    band.setAttribute("x", L + slot * i); band.setAttribute("visibility", "visible");
+    tip.style.whiteSpace = "pre"; tip.style.transform = "translate(-50%,0)";
+    tip.textContent = `${y}년\n` + groups.map(g => `${g.name}: ${parts[0]} ${n(g.a[y])} · ${parts[1]} ${n(g.b[y])} · 계 ${g.a[y] == null && g.b[y] == null ? "—" : n((g.a[y] || 0) + (g.b[y] || 0))}`).join("\n");
+    tip.style.display = "block"; tip.style.left = Math.min(Math.max((L + slot * (i + 0.5)) / W * r.width, 170), r.width - 170) + "px"; tip.style.top = (lg.offsetHeight + 4) + "px";
+  };
+  hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show);
+  hit.addEventListener("pointerleave", () => { band.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+  return box;
+}
 function grpSeries(g, m) {
   return nm.years.map(y => {
     let s = null;
@@ -559,9 +601,19 @@ async function renderStats(view, q) {
     const shown = ksnmTx.series.filter(s => !s.io || Object.keys(txIo.codes).length);
     const [vt, vb] = table(["연도", ...shown.flatMap(s => ["학회 " + s.name, "심평원 " + s.hira_name, "심평원 ÷ 학회"])]);
     vt.querySelectorAll("th").forEach((th, i) => i && th.classList.add("num"));
+    // I-131 은 입원·외래를 쌓은 막대로: 해마다 왼쪽 = 심평원, 오른쪽 = 학회. 막대 높이가 곧 I-131 전체다.
+    const sIn = shown.find(s => s.key === "i131_in"), sOut = shown.find(s => s.key === "i131_out"), bars = !!(sIn && sOut);
+    if (bars) {
+      const hy = io => Object.fromEntries(uses(sIn.hira, io).filter(p => p.y != null).map(p => [p.x, p.y]));
+      const sy = s => Object.fromEntries(Object.entries(s.years).filter(([x]) => +x >= nm.years[0]).map(([x, v]) => [+x, v]));
+      const card = el("div", null, "full"); card.appendChild(el("div", "I-131 치료 — 입원·외래를 쌓은 막대 (해마다 왼쪽 심평원 HD071, 오른쪽 대한핵의학회)", "t")); card.firstChild.style.cssText = "font-size:13px;font-weight:700;margin-bottom:4px";
+      card.appendChild(stackChart(nm.years, [{ name: "심평원", color: "var(--s1)", a: hy("입원"), b: hy("외래") }, { name: "대한핵의학회", color: "var(--s2)", a: sy(sIn), b: sy(sOut) }], ["입원", "외래"], " 건"));
+      pair.appendChild(card);
+    }
     const cols = shown.map(s => {
       const soc = Object.entries(s.years).map(([x, v]) => ({ x: +x, y: v })).filter(p => p.x >= nm.years[0]), hira = uses(s.hira, s.io);   // 심평원 통계가 있는 해부터만 겹친다
-      const card = el("div", null, s.half ? "" : "full");      // 입원·외래는 나란히, 나머지는 한 줄 전체
+      if (bars && s.key.startsWith("i131")) return { soc, hira };      // 막대로 이미 보여 준 계열 — 표에만 넣는다
+      const card = el("div", null, s.half ? "" : "full");
       card.appendChild(el("div", `${s.name} — 학회 대 심평원 ${s.hira_name}`, "t")); card.firstChild.style.cssText = "font-size:13px;font-weight:700;margin-bottom:4px";
       card.appendChild(compareChart([{ name: "대한핵의학회 " + s.name, color: "var(--s2)", join: true, pts: soc }, { name: "심평원 " + s.hira_name, color: "var(--s1)", pts: hira }], " 건", s.half ? 400 : 640));
       pair.appendChild(card);
