@@ -1,0 +1,3610 @@
+{
+ "note": "진료행위정보서비스에 넣을 핵의학 행위 코드 목록. 책자(2012~2026년 16개 판)와 번호 전수 조회의 합집합. 2010년 1월판(스캔본)은 눈으로 읽어 2012년 1월판과 코드 120개가 같음을 확인했다. first·last 는 책자 판 기준이며 시행일이 아니다.",
+ "count": 359,
+ "by_section": {
+  "체외검사": 178,
+  "기능검사": 18,
+  "핵의학 영상": 157,
+  "핵의학 치료": 6
+ },
+ "by_kind": {
+  "핵의학 방법 코드": 178,
+  "본 항목": 145,
+  "제목(윗단계)": 10,
+  "주 가산": 17,
+  "책자 밖 급여": 2,
+  "비급여": 7
+ },
+ "codes": [
+  {
+   "code": "B7185",
+   "name": "베타 트롬보글로불린 β-thromboglobulin",
+   "div": "나185",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "BX080",
+   "name": "피브카 Ⅱ 정량검사 Quantitative PIVKA Ⅱ Test",
+   "div": "너78",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7204",
+   "name": "뇌성나트륨이뇨펩타이드 Brain Natriuretic Peptide",
+   "div": "나368",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7223",
+   "name": "베타투마이크로글로불린 β2-Microglobulin",
+   "div": "나223",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7229",
+   "name": "총면역글로불린E [정량] Total IgE Quantification",
+   "div": "나229",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7230",
+   "name": "미량알부민검사 Microalbumin 나. 정량 Quantitative",
+   "div": "나230",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7231",
+   "name": "항원특이적 면역글로불린E Allergen Specific IgE",
+   "div": "나231",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7246",
+   "name": "아포지단백 가. 아포지단백 A Apolipoprotein A",
+   "div": "나246",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7252",
+   "name": "훼리틴 Ferritin",
+   "div": "나252",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7253",
+   "name": "비타민 나. 비타민 B12 Vitamin B12",
+   "div": "나253",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7254",
+   "name": "엽산 Folate",
+   "div": "나254",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7321",
+   "name": "스테로이드 화합물정량 Steroid Metabolite Quantification (1) 11-OHCS",
+   "div": "나324",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7322",
+   "name": "스테로이드 화합물정량 Steroid Metabolite Quantification (4) 코티졸 Cortisol",
+   "div": "나324",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7323",
+   "name": "스테로이드 화합물정량 Steroid Metabolite Quantification (5) 유리코티졸 Free Cortisol",
+   "div": "나324",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7324",
+   "name": "스테로이드 화합물정량 Steroid Metabolite Quantification (6) 기타 Others",
+   "div": "나324",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2016-02"
+  },
+  {
+   "code": "C7325",
+   "name": "에스트로겐 Estrogen",
+   "div": "나325",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7326",
+   "name": "에스트라디올 Estradiol E2",
+   "div": "나326",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7327",
+   "name": "에스트리올 Estriol E3",
+   "div": "나327",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7329",
+   "name": "트리요도타이로닌 Triiodothyronine",
+   "div": "나329",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7330",
+   "name": "Free T3",
+   "div": "나330",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7331",
+   "name": "T3 Uptake",
+   "div": "나331",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7332",
+   "name": "교환 T3 Reverse T3",
+   "div": "나332",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7333",
+   "name": "싸이록신 Thyroxin",
+   "div": "나333",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7334",
+   "name": "유리싸이록신 Free T4",
+   "div": "나334",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7335",
+   "name": "싸이로글로불린 Thyroglobulin",
+   "div": "나335",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7336",
+   "name": "갑상선자극호르몬 Thyroid Stimulating Hormone",
+   "div": "나336",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7338",
+   "name": "갑상선호르몬결합글로불린 Thyroxine Binding Globulin",
+   "div": "나338",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7339",
+   "name": "갑상선자극면역글로불린",
+   "div": "나339",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7340",
+   "name": "부갑상선호르몬 Parathyroid Hormone",
+   "div": "나340",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7341",
+   "name": "인슐린 Insulin",
+   "div": "나341",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7342",
+   "name": "성장호르몬 Growth Hormone",
+   "div": "나342",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7343",
+   "name": "C-peptide",
+   "div": "나343",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7344",
+   "name": "글루카곤 Glucagon",
+   "div": "나344",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7345",
+   "name": "가스트린 Gastrin",
+   "div": "나345",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7346",
+   "name": "프로게스테론 Progesterone",
+   "div": "나346",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7347",
+   "name": "17-OH 프로게스테론 17-OH Progesterone",
+   "div": "나347",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7348",
+   "name": "황체형성호르몬 Luteinizing Hormone",
+   "div": "나348",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7350",
+   "name": "난포자극호르몬 Follicle Stimulating Hormone",
+   "div": "나350",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7351",
+   "name": "프로락틴 Prolactin",
+   "div": "나351",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7352",
+   "name": "베타 에이취씨지 β-hCG",
+   "div": "나352",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7353",
+   "name": "테스토스테론 Testosterone",
+   "div": "나353",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7354",
+   "name": "콜리글리신 Cholyglycine",
+   "div": "나354",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7355",
+   "name": "세크레틴 Secretin",
+   "div": "나355",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7356",
+   "name": "칼시토닌 Calcitonin",
+   "div": "나356",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7357",
+   "name": "에리스로포이에틴 Erythropoietin",
+   "div": "나357",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7358",
+   "name": "알도스테론 Aldosterone",
+   "div": "나358",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7359",
+   "name": "ACTH",
+   "div": "나359",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7360",
+   "name": "레닌 활성도 Renin Activity",
+   "div": "나360",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7361",
+   "name": "프로스타그란딘 Prostaglandin",
+   "div": "나361",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7362",
+   "name": "펩시노겐 Pepsinogen",
+   "div": "나362",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7363",
+   "name": "오스테오칼신 Osteocalcin",
+   "div": "나363",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7364",
+   "name": "DHEA-S Dehydro-Epiandrosterine Sulfate",
+   "div": "나364",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7365",
+   "name": "항이뇨호르몬 Anti-Diuretic Hormone",
+   "div": "나365",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7366",
+   "name": "히스타민 Histamine",
+   "div": "나366",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7384",
+   "name": "마이오글로빈 Myoglobin 나. 정량 Quantitative",
+   "div": "나384",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7388",
+   "name": "Collagen IV",
+   "div": "나388",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7420",
+   "name": "알파피토글로브린 Alphafetoglobulin 나. 정밀 High Quality",
+   "div": "나420",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7421",
+   "name": "알파피토프로테인 Alphafetoprotein 나. 정밀 High Quality",
+   "div": "나421",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7422",
+   "name": "태아성암항원 Carcinoembryonic Antigen",
+   "div": "나422",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7423",
+   "name": "CA-19-9",
+   "div": "나423",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2016-02"
+  },
+  {
+   "code": "C7424",
+   "name": "CA-125",
+   "div": "나424",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2016-02"
+  },
+  {
+   "code": "C7425",
+   "name": "CA-130",
+   "div": "나425",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2016-02"
+  },
+  {
+   "code": "C7426",
+   "name": "CA 72-4",
+   "div": "나426",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2016-02"
+  },
+  {
+   "code": "C7427",
+   "name": "2-5A",
+   "div": "나427",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2016-02"
+  },
+  {
+   "code": "C7428",
+   "name": "전립선특이항원 Prostate Specific Antigen",
+   "div": "나428",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7429",
+   "name": "전립선산포스포타제 Prostatic Acid Phosphatase(PAP)",
+   "div": "나429",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7430",
+   "name": "편평상피세포암항원 Squamous Cell Cancer Antigen",
+   "div": "나430",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7431",
+   "name": "신경특이에놀라제 Neuron Specific Enolase",
+   "div": "나431",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7432",
+   "name": "조직 폴리펩타이드 항원 Tissue Polypeptide Antigen",
+   "div": "나432",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7433",
+   "name": "CA-15-3",
+   "div": "나433",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2016-02"
+  },
+  {
+   "code": "C7451",
+   "name": "약물 및 독물 검사 (2) 정밀 High Quality",
+   "div": "나450",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7452",
+   "name": "약물 및 독물 검사 (2) 정밀 High Quality — 고형조직",
+   "div": "나450",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2014-01"
+  },
+  {
+   "code": "C7480",
+   "name": "B형간염표면항원 Hepatitis B surface Antigen 나. 정밀 High Quality",
+   "div": "나480",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7481",
+   "name": "B형간염표면항체 Hepatitis B surface Antibody 나. 정밀 High Quality",
+   "div": "나481",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7482",
+   "name": "B형간염e항원 Hepatitis B e Antigen 나. 정밀 High Quality",
+   "div": "나482",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7483",
+   "name": "B형간염e항체 Hepatitis B e Antibody 나. 정밀 High Quality",
+   "div": "나483",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7485",
+   "name": "B형간염 DNA 정량검사 HBV-DNA Quantification 가. DNA Probe법",
+   "div": "나485",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "C7487",
+   "name": "C형간염항체 HCV Antibody 나. 정밀 High Quality",
+   "div": "나487",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7492",
+   "name": "항DNA항체 Anti-DNA Antibody 나. 정밀 High Quality",
+   "div": "나492",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7494",
+   "name": "항갑상선글로불린항체 Anti-Thyroglobulin Antibody",
+   "div": "나494",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7495",
+   "name": "항마이크로좀항체 Anti-Microsome Antibody 나. 정밀 High Quality",
+   "div": "나495",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7581",
+   "name": "B형간염 핵심항체 Hepatitis B core Antibody 가. IgG",
+   "div": "나484",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7582",
+   "name": "B형간염 핵심항체 Hepatitis B core Antibody 나. IgM",
+   "div": "나484",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7583",
+   "name": "A형간염항체 HAV Antibody 가. IgG",
+   "div": "나486",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "C7584",
+   "name": "A형간염항체 HAV Antibody 나. IgM",
+   "div": "나486",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CX723",
+   "name": "인슐린양 성장인자 1 Insulin-Like Growth Factor 1",
+   "div": "너230",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CX731",
+   "name": "인슐린양 성장인자결합단백질 3",
+   "div": "너231",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CX732",
+   "name": "유리전립선특이항원 Free PSA",
+   "div": "너321",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CX742",
+   "name": "D형간염항체 [Delta 간염 바이러스]",
+   "div": "너421",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CX743",
+   "name": "HBV-DNA Polymerase 정량검사",
+   "div": "너423",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CX744",
+   "name": "GAD항체 Glutamic Acid Decarboxylase Antibody",
+   "div": "너441",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CX745",
+   "name": "항인슐린항체 Anti-Insulin Antibody",
+   "div": "너444",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CX746",
+   "name": "항ICA 512항체：IA-2항체",
+   "div": "너445",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "CX747",
+   "name": "항아세틸콜린수용체 항체",
+   "div": "너450",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-01"
+  },
+  {
+   "code": "CY700",
+   "name": "기타 비타민 (⊙ 가 , 나 , 다 , 라 , 마 , 바 , 사 , 아 , 차 )",
+   "div": "너153",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2017-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY701",
+   "name": "기타 비타민 (⊙ 가0), 나1), 다2), 라4), 마5), 바6), 사7), 아8), 자9))",
+   "div": "너153",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY702",
+   "name": "기타 비타민 (⊙ 가0), 나1), 다2), 라4), 마5), 바6), 사7), 아8), 자9))",
+   "div": "너153",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY703",
+   "name": "기타 비타민 (⊙ 가0), 나1), 다2), 라4), 마5), 바6), 사7), 아8), 자9))",
+   "div": "너153",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY704",
+   "name": "기타 비타민 (⊙ 가0), 나1), 다2), 라4), 마5), 바6), 사7), 아8), 자9))",
+   "div": "너153",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY705",
+   "name": "기타 비타민 (⊙ 가0), 나1), 다2), 라4), 마5), 바6), 사7), 아8), 자9))",
+   "div": "너153",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY706",
+   "name": "기타 비타민 (⊙ 가0), 나1), 다2), 라4), 마5), 바6), 사7), 아8), 자9))",
+   "div": "너153",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY707",
+   "name": "기타 비타민 (⊙ 가0), 나1), 다2), 라4), 마5), 바6), 사7), 아8), 자9))",
+   "div": "너153",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY708",
+   "name": "기타 비타민 (⊙ 가0), 나1), 다2), 라4), 마5), 바6), 사7), 아8), 자9))",
+   "div": "너153",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY709",
+   "name": "기타 비타민 (⊙ 가0), 나1), 다2), 라4), 마5), 바6), 사7), 아8), 자9))",
+   "div": "너153",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY722",
+   "name": "갑상선자극호르몬결합억제면역글로불린",
+   "div": "너221",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY726",
+   "name": "안지오텐신 Ⅱ Angiotensin Ⅱ",
+   "div": "너226",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2017-07"
+  },
+  {
+   "code": "CY727",
+   "name": "프로스타그란딘 Prostaglandin 가. E1",
+   "div": "너227",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2016-02"
+  },
+  {
+   "code": "CY728",
+   "name": "프로스타그란딘 Prostaglandin 나. E2",
+   "div": "너227",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2016-02"
+  },
+  {
+   "code": "CY729",
+   "name": "프로스타그란딘 Prostaglandin 다. F2α",
+   "div": "너227",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2016-02"
+  },
+  {
+   "code": "D0523",
+   "name": "철대사검사 Iron Metabolism Test 나. 정밀면역검사 †",
+   "div": "누052",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D0571",
+   "name": "조혈인자검사[정밀면역검사] Hematopoietc Factor Test †",
+   "div": "누057",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D1091",
+   "name": "베타트롬보글로불린[정밀면역검사] β-thromboglobulin",
+   "div": "누109",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D1340",
+   "name": "항이뇨호르몬[정밀면역검사] Anti-Diuretic Hormone",
+   "div": "누340",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D1703",
+   "name": "B형간염바이러스 DNA 정량검사(DNA Probe법) HBV-DNA",
+   "div": "누702",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D1971",
+   "name": "콜리글리신[정밀면역검사] Cholyglycine",
+   "div": "누197",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D2421",
+   "name": "알파피토프로틴 Alphafetoprotein 나. 정밀면역검사 †",
+   "div": "누421",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D2631",
+   "name": "아포지단백[정밀면역검사] Apolipoprotein †",
+   "div": "누263",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3003",
+   "name": "미량알부민 Microalbumin 나. 정밀면역검사(정량)",
+   "div": "누300",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3051",
+   "name": "인슐린 관련 단백[정밀면역검사] Insulin Related Protein †",
+   "div": "누305",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3213",
+   "name": "갑상선관련항체 Thyroid Related Antibody 나. 정밀면역검사 †",
+   "div": "누321",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3231",
+   "name": "갑상선호르몬 등[정밀면역검사] Thyroid Hormone etc. †",
+   "div": "누323",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3241",
+   "name": "항갑상선글로불린항체[정밀면역검사] Anti-Thyroglobulin",
+   "div": "누324",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3251",
+   "name": "갑상선자극호르몬[정밀면역검사] Thyroid Stimulating",
+   "div": "누325",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3411",
+   "name": "프로락틴[정밀면역검사] Prolactin",
+   "div": "누341",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3421",
+   "name": "성장호르몬[정밀면역검사] Growth Hormone",
+   "div": "누342",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3431",
+   "name": "ACTH [정밀면역검사]",
+   "div": "누343",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3441",
+   "name": "성장호르몬 관련 단백[정밀면역검사] Growth Hormone",
+   "div": "누344",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3450",
+   "name": "유리알파소체 뇌하수체 당단백호르몬[정밀면역검사]",
+   "div": "누345",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2020-03",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3503",
+   "name": "스테로이드화합물 Steroid Metabolite 나. 정밀면역검사(정량) †",
+   "div": "누350",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3531",
+   "name": "안지오텐신 Ⅱ [정밀면역검사] Angiotensin Ⅱ",
+   "div": "누353",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3541",
+   "name": "레닌활성도 Renin Activity 가. 정밀면역검사",
+   "div": "누354",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3703",
+   "name": "성선자극 호르몬 Gonadotropin 나. 정밀면역검사 †",
+   "div": "누370",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3711",
+   "name": "성선호르몬[정밀면역검사] Gonadal Hormone †",
+   "div": "누371",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3721",
+   "name": "베타에이취씨지[정밀면역검사] β-hCG",
+   "div": "누372",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D3811",
+   "name": "소화기관 호르몬[정밀면역검사] Digestive Tract Hormone †",
+   "div": "누381",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4013",
+   "name": "마이오글로빈 Myoglobin 나. 정밀면역검사(정량)",
+   "div": "누401",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4031",
+   "name": "프로스타그란딘[정밀면역검사] Prostaglandin †",
+   "div": "누403",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4063",
+   "name": "심장표지자 Cardiac Marker 나. 정밀면역검사 †",
+   "div": "누406",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4231",
+   "name": "베타투마이크로글로불린[정밀면역검사] β2-Microglobulin",
+   "div": "누423",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4241",
+   "name": "칼시토닌[정밀면역검사] Calcitonin",
+   "div": "누424",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4251",
+   "name": "싸이로글로불린[정밀면역검사] Thyroglobulin",
+   "div": "누425",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4261",
+   "name": "피브카Ⅱ [정밀면역검사](정량) PIVKA Ⅱ",
+   "div": "누426",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4271",
+   "name": "펩시노겐[정밀면역검사] Pepsinogen",
+   "div": "누427",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4281",
+   "name": "2-5A [정밀면역검사]",
+   "div": "누428",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4291",
+   "name": "태아성암항원 [정밀면역검사] Carcinoembryonic Antigen",
+   "div": "누429",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4307",
+   "name": "전립선암[정밀면역검사] Prostate cancer †",
+   "div": "누430",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4312",
+   "name": "CA-125 [정밀면역검사]",
+   "div": "누431",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4321",
+   "name": "CA-130 [정밀면역검사]",
+   "div": "누432",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4341",
+   "name": "CA-15-3 [정밀면역검사]",
+   "div": "누434",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4351",
+   "name": "CA-19-9 [정밀면역검사]",
+   "div": "누435",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4361",
+   "name": "CA-72-4 [정밀면역검사]",
+   "div": "누436",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4382",
+   "name": "신경특이에놀라제[정밀면역검사] Neuron Specific Enolase",
+   "div": "누438",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4391",
+   "name": "편평상피세포암항원[정밀면역검사] Squamous Cell Cancer",
+   "div": "누439",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4401",
+   "name": "조직폴리펩타이드항원[정밀면역검사] Tissue Polypeptide",
+   "div": "누440",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4481",
+   "name": "Cyfra 21-1(Cytokeratin 19 fragment) [정밀면역검사]",
+   "div": "누448",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2024-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4721",
+   "name": "Collagen IV [정밀면역검사]",
+   "div": "누472",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D4903",
+   "name": "비타민 Vitamin 나. 정밀면역검사 †",
+   "div": "누490",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D5021",
+   "name": "부갑상선표지자[정밀면역검사] Parathyroid Marker †",
+   "div": "누502",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D5031",
+   "name": "골형성표지자[정밀면역검사] †",
+   "div": "누503",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2019-03",
+   "last": "2026-01"
+  },
+  {
+   "code": "D5335",
+   "name": "약물 및 독물 Drug, Toxic Agent (2) 정량 †",
+   "div": "누532",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D5336",
+   "name": "약물 및 독물 Drug, Toxic Agent (2) 정량 † — 고형조직",
+   "div": "누532",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2019-03",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7012",
+   "name": "정밀면역검사 가. A형간염항체 HAV Ab †",
+   "div": "누701",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7014",
+   "name": "정밀면역검사 나. B형간염항원-HBV-DNA Polymerase(정량)",
+   "div": "누701",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7016",
+   "name": "정밀면역검사 (1) 정성",
+   "div": "누701",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7019",
+   "name": "정밀면역검사 라. B형간염표면항체 HBsAb",
+   "div": "누701",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7021",
+   "name": "정밀면역검사 마. B형간염핵심항체 HBcAb †",
+   "div": "누701",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7023",
+   "name": "정밀면역검사 바. B형간염e항원 HBeAg",
+   "div": "누701",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7025",
+   "name": "정밀면역검사 사. B형간염e항체 HBeAb",
+   "div": "누701",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7027",
+   "name": "정밀면역검사 아. C형간염항체 HCV Ab",
+   "div": "누701",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7029",
+   "name": "정밀면역검사 자. D형간염항체 HDV Ab",
+   "div": "누701",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7431",
+   "name": "총면역글로불린E [정밀면역검사] (정량) Total IgE",
+   "div": "누743",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7441",
+   "name": "항원특이면역글로불린[정밀면역검사](정량) Allergen Specific",
+   "div": "누744",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7481",
+   "name": "히스타민 [정밀면역검사] Histamine",
+   "div": "누748",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D7863",
+   "name": "항DNA 항체 Anti-DNA Antibody 나. 정밀면역검사",
+   "div": "누786",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D8011",
+   "name": "항인슐린항체[정밀면역검사] Anti-Insulin Antibody",
+   "div": "누801",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D8031",
+   "name": "GAD 항체[정밀면역검사] Glutamic Acid Decarboxylase Antibody",
+   "div": "누803",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D8041",
+   "name": "항ICA 512 항체/IA-2 항체[정밀면역검사] Anti-ICA 512",
+   "div": "누804",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "D8081",
+   "name": "항아세틸콜린수용체 항체[정밀면역검사] Anti-Acetylcholine",
+   "div": "누808",
+   "section": "체외검사",
+   "kind": "핵의학 방법 코드",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7401",
+   "name": "가. 적혈구량 측정 Red Cell Volume",
+   "div": "나740",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7402",
+   "name": "나. 혈장량 측정 Plasma Volume",
+   "div": "나740",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7403",
+   "name": "다. 철대사 측정 Ferrokinetics",
+   "div": "나740",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7404",
+   "name": "라. 혈액량 측정 Blood Volume",
+   "div": "나740",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7405",
+   "name": "마. 적혈구 수명 측정 RBC Survival Time",
+   "div": "나740",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7406",
+   "name": "바. 실링검사 Shilling Test",
+   "div": "나740",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7411",
+   "name": "가. 지방산흡수기능 측정 Fatty Acid Absorption Test",
+   "div": "나741",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7412",
+   "name": "나. 장단백질소실율 측정",
+   "div": "나741",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7431",
+   "name": "(1) 옥소섭취율",
+   "div": "나742",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7432",
+   "name": "(2) Tc섭취율",
+   "div": "나742",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7433",
+   "name": "나. T3억제시험 T3 Supression Test",
+   "div": "나742",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7434",
+   "name": "다. TSH자극시험 TSH Stimulation Test",
+   "div": "나742",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7435",
+   "name": "라. 퍼크로레이트(TSCN)방출시험",
+   "div": "나742",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7441",
+   "name": "가. 사구체여과율검사 Glomerular Filtration Rate",
+   "div": "나744",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7442",
+   "name": "나. 유효혈장유량검사 Effective Renal Perfusion Test",
+   "div": "나744",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "E7450",
+   "name": "뇌기능검사 [뇌국소혈류검사] Cerebral Function Test",
+   "div": "나745",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "EX911",
+   "name": "혈소판수명 측정 Platelet Survival Time",
+   "div": "너911",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "EX912",
+   "name": "검체방사능 측정 Sample Radioactivity Count",
+   "div": "너912",
+   "section": "기능검사",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC010",
+   "name": "뇌스캔 Brain Scan",
+   "div": "다301",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC020",
+   "name": "방사성 동위원소 뇌조조영술 RI Cisternography",
+   "div": "다302",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC040",
+   "name": "누낭스캔 Dacryocystography",
+   "div": "다304",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC050",
+   "name": "침샘스캔 Salivary Gland Scan",
+   "div": "다305",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC061",
+   "name": "가. 갑상선스캔 Thyroid Scan",
+   "div": "다306",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC062",
+   "name": "나. TSH자극스캔 TSH Stimulation Test with Scan",
+   "div": "다306",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC063",
+   "name": "다. T3 억제스캔 T3 Suppression Test with Scan",
+   "div": "다306",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC071",
+   "name": "가. 폐관류스캔 Lung Perfusion Scan",
+   "div": "다307",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC072",
+   "name": "폐환기스캔",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "제목(윗단계)",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC073",
+   "name": "(1) Tc-99m-DTPA",
+   "div": "다307",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC074",
+   "name": "(2) Tc-99m-Technegas",
+   "div": "다307",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC075",
+   "name": "(3) Xe",
+   "div": "다307",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC080",
+   "name": "주에 적힌 코드",
+   "div": "다308",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC081",
+   "name": "(1) 안정상태 Resting",
+   "div": "다308",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC082",
+   "name": "(1) 안정상태 Resting",
+   "div": "다308",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC083",
+   "name": "(1) 안정상태 Resting",
+   "div": "다308",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC084",
+   "name": "(2) 운동부하 Exercise",
+   "div": "다308",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC085",
+   "name": "(2) 운동부하 Exercise",
+   "div": "다308",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC086",
+   "name": "(2) 운동부하 Exercise",
+   "div": "다308",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC087",
+   "name": "(3) 약물부하 Pharmacologic Stress",
+   "div": "다308",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC088",
+   "name": "(3) 약물부하 Pharmacologic Stress",
+   "div": "다308",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC089",
+   "name": "(3) 약물부하 Pharmacologic Stress",
+   "div": "다308",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC110",
+   "name": "간스캔",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "제목(윗단계)",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC111",
+   "name": "가. 적혈구 RBC",
+   "div": "다311",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC112",
+   "name": "나. 콜로이드 Colloid",
+   "div": "다311",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC120",
+   "name": "간담도스캔 Hepatobiliary Scan",
+   "div": "다312",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC121",
+   "name": "주에 적힌 코드",
+   "div": "다312",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC130",
+   "name": "췌장스캔 Pancreas Scan",
+   "div": "다313",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC140",
+   "name": "비장스캔",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "제목(윗단계)",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC141",
+   "name": "가. 손상적혈구 Damaged RBC",
+   "div": "다314",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC142",
+   "name": "나. 콜로이드 Colloid",
+   "div": "다314",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC150",
+   "name": "위 음식물 통과검사",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "제목(윗단계)",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC151",
+   "name": "가. 소장(대장)통과시간 Small Bowel Transit Study",
+   "div": "다315",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC152",
+   "name": "(1) 액체 Liquid",
+   "div": "다315",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC153",
+   "name": "(2) 고형음식 Solid",
+   "div": "다315",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC154",
+   "name": "(1) 액체 Liquid",
+   "div": "다315",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC155",
+   "name": "(2) 고형음식 Solid",
+   "div": "다315",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC160",
+   "name": "장내출혈검사",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "제목(윗단계)",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC161",
+   "name": "가. 적혈구 RBC",
+   "div": "다316",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC162",
+   "name": "나. 콜로이드 Colloid",
+   "div": "다316",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC163",
+   "name": "주에 적힌 코드",
+   "div": "다316",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC164",
+   "name": "주에 적힌 코드",
+   "div": "다316",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC170",
+   "name": "Meckel 장게실스캔 Meckel's Diverticulum Scan",
+   "div": "다317",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC181",
+   "name": "가. 신장스캔 Kidney Scan",
+   "div": "다318",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC182",
+   "name": "나. 사구체여과율검사 GFR Measurement",
+   "div": "다318",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC183",
+   "name": "다. 유효혈장유량검사 ERPF Measurement",
+   "div": "다318",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC184",
+   "name": "라. 피질영상 [DMSA] Cortex Imaging",
+   "div": "다318",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC185",
+   "name": "신장 스캔-약물(이뇨제,캅토프릴)부하",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "제목(윗단계)",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC186",
+   "name": "주에 적힌 코드",
+   "div": "다318",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC190",
+   "name": "나. 부분 Partial",
+   "div": "다319",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2017-07",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC191",
+   "name": "가. 전신 Whole Body",
+   "div": "다319",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC192",
+   "name": "라. 삼상 Three Phase",
+   "div": "다319",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC193",
+   "name": "다. 바늘구멍 Pin Hole",
+   "div": "다319",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC200",
+   "name": "골수 스캔",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "제목(윗단계)",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC201",
+   "name": "가. 콜로이드 Colloid",
+   "div": "다320",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC202",
+   "name": "(1) In111",
+   "div": "다320",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC203",
+   "name": "(2) Tc-99m-HMPAO",
+   "div": "다320",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC210",
+   "name": "고환스캔 Testicular Scan",
+   "div": "다321",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC220",
+   "name": "태반스캔 Placental Scan",
+   "div": "다322",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC230",
+   "name": "림프신티그라피 Lymphoscintigraphy",
+   "div": "다323",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC241",
+   "name": "가. 상지정맥",
+   "div": "다324",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC242",
+   "name": "나. 하지정맥",
+   "div": "다324",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC250",
+   "name": "방사성동위원소 동맥촬영술 Radionuclide Angiography",
+   "div": "다325",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC260",
+   "name": "염증 스캔",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "제목(윗단계)",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC261",
+   "name": "가. Gallium67",
+   "div": "다326",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC262",
+   "name": "(1) In111",
+   "div": "다326",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC263",
+   "name": "(2) Tc-99m-HMPAO",
+   "div": "다326",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC270",
+   "name": "종양 스캔",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "제목(윗단계)",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC271",
+   "name": "가. Gallium67",
+   "div": "다327",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC272",
+   "name": "나. Thallium",
+   "div": "다327",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC273",
+   "name": "다. I -MIBG",
+   "div": "다327",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC274",
+   "name": "라. I131-MIBG",
+   "div": "다327",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC275",
+   "name": "마. Tc-99m-MIBI",
+   "div": "다327",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC276",
+   "name": "바. In -Octreotide",
+   "div": "다327",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC280",
+   "name": "I-131 전신 스캔",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "제목(윗단계)",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC281",
+   "name": "가. 전신스캔 Whole Body Scan",
+   "div": "다328",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC282",
+   "name": "나. TSH 자극후 전신스캔 Whole Body Scan with",
+   "div": "다328",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC291",
+   "name": "(1) 안정상태 Resting",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC292",
+   "name": "(1) 안정상태 Resting",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC293",
+   "name": "다. 간 단일광자전산화단층촬영 Abdominal SPECT",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC294",
+   "name": "라. 신장 단일광자전산화단층촬영 Kidney SPECT",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC295",
+   "name": "마. 뼈 단일광자전산화단층촬영 Bone SPECT",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC296",
+   "name": "(2) 약물부하 Pharmacological Stress",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC297",
+   "name": "(2) 운동부하 Exercise",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC298",
+   "name": "(3) 약물부하 Pharmacologic Stress",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC299",
+   "name": "바. 폐 단일광자전산화단층촬영 Lung SPECT",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC301",
+   "name": "주에 적힌 코드",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC302",
+   "name": "주에 적힌 코드",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC303",
+   "name": "주에 적힌 코드",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC304",
+   "name": "주에 적힌 코드",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC305",
+   "name": "주에 적힌 코드",
+   "div": "다329",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC311",
+   "name": "가. 이뇨제 투여 후 Post Diuretics",
+   "div": "다331",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC312",
+   "name": "나. 이뇨제 투여 전･후 Pre and Post Diuretics",
+   "div": "다331",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC313",
+   "name": "주에 적힌 코드",
+   "div": "다331",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC314",
+   "name": "주에 적힌 코드",
+   "div": "다331",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC321",
+   "name": "가. 캅토프릴 투여 후 Post Captopril",
+   "div": "다332",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC322",
+   "name": "나. 캅토프릴 투여 전･후 Pre and Post Captopril",
+   "div": "다332",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC323",
+   "name": "주에 적힌 코드",
+   "div": "다332",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC324",
+   "name": "주에 적힌 코드",
+   "div": "다332",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC330",
+   "name": "방사성동위원소 배뇨방광촬영술 Radionuclide Voiding",
+   "div": "다333",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC341",
+   "name": "(1) 1부위",
+   "div": "다334",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC342",
+   "name": "(2) 2부위 이상",
+   "div": "다334",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC343",
+   "name": "(1) QCT",
+   "div": "다334",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC344",
+   "name": "라. 기타 방법에 의한 것 [단광자 골밀도측정(SPA), 양방사선",
+   "div": "다334",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC345",
+   "name": "다. 방사선흡수측정기 방식",
+   "div": "다334",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC346",
+   "name": "(2) PQCT",
+   "div": "다334",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2016-02",
+   "last": "2026-01"
+  },
+  {
+   "code": "HC351",
+   "name": "가. 토르소",
+   "div": "다335-1",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2015-03",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC352",
+   "name": "나. 전신",
+   "div": "다335-1",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2015-03",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC353",
+   "name": "다. 부분",
+   "div": "다335-1",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2015-03",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC361",
+   "name": "가. 뇌",
+   "div": "다336",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2016-02",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC362",
+   "name": "나. 부분",
+   "div": "다336",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2016-02",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC371",
+   "name": "가. 토르소",
+   "div": "다337",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2017-01",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC380",
+   "name": "주에 적힌 코드",
+   "div": "다335-3",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC381",
+   "name": "르 가. 토 소",
+   "div": "다335-3",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC382",
+   "name": "나. 뇌",
+   "div": "다335-3",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC383",
+   "name": "다. 전신",
+   "div": "다335-3",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC384",
+   "name": "라. 부분",
+   "div": "다335-3",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2018-02",
+   "last": "2018-02"
+  },
+  {
+   "code": "HC391",
+   "name": "F-18 플루오로미소니다졸 양전자단층촬영-토르소",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "책자 밖 급여",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HC392",
+   "name": "F-18 플루오로미소니다졸 양전자단층촬영-부분",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "책자 밖 급여",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HD071",
+   "name": "가. 경구투여방법 Oral",
+   "div": "다407",
+   "section": "핵의학 치료",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HD072",
+   "name": "나. 정맥주사방법 Intravenous",
+   "div": "다407",
+   "section": "핵의학 치료",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HD073",
+   "name": "다. 기타방법 [복막천자, 흉강천자, 관절천자 등] Others",
+   "div": "다407",
+   "section": "핵의학 치료",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HD074",
+   "name": "가. 전신 스캔 방법 Whole Body Scan",
+   "div": "다407-1",
+   "section": "핵의학 치료",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2024-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HD075",
+   "name": "나. 단일광자전산화단층촬영 방법 Single Photon Emission",
+   "div": "다407-1",
+   "section": "핵의학 치료",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2024-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HD076",
+   "name": "다. 양전자방출단층촬영 방법 Positron Emission",
+   "div": "다407-1",
+   "section": "핵의학 치료",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2024-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HK010",
+   "name": "가. 토르소",
+   "div": "다339",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2019-03",
+   "last": "2026-01"
+  },
+  {
+   "code": "HK020",
+   "name": "나. 심근",
+   "div": "다339",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2019-03",
+   "last": "2026-01"
+  },
+  {
+   "code": "HK030",
+   "name": "다. 뇌",
+   "div": "다339",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2019-03",
+   "last": "2026-01"
+  },
+  {
+   "code": "HK040",
+   "name": "라. 전신",
+   "div": "다339",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2019-03",
+   "last": "2026-01"
+  },
+  {
+   "code": "HK050",
+   "name": "마. 부분",
+   "div": "다339",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2019-03",
+   "last": "2026-01"
+  },
+  {
+   "code": "HK060",
+   "name": "바. 토르소 또는 전신촬영 후 재주사 없이 특정부위를 추가",
+   "div": "다339",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2019-03",
+   "last": "2026-01"
+  },
+  {
+   "code": "HX301",
+   "name": "뇌실단락검사 Shunt Evaluation",
+   "div": "더301",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HX303",
+   "name": "장위식도역류검사 Enterogastroesophageal Reflux Study",
+   "div": "더303",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HX305",
+   "name": "레이노드스캔 Raynaud Scan",
+   "div": "더305",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HX306",
+   "name": "동정맥단락폐관류스캔",
+   "div": "더306",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HX307",
+   "name": "부신피질스캔 Adrenal Cortical Scan",
+   "div": "더307",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HX308",
+   "name": "전신혈액풀스캔 Whole Body Blood Pool Scan",
+   "div": "더308",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HX309",
+   "name": "전신혈액풀 단일광자전산화단층촬영 Whole Body Blood",
+   "div": "더309",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HX311",
+   "name": "염증 단일광자전산화단층촬영 Inflammation SPECT",
+   "div": "더311",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HY302",
+   "name": "가. Tc-99m/Tl-201 감산스캔 Tc-99m/Tl-201",
+   "div": "더302",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HY303",
+   "name": "나. Tc-99m MIBI 스캔",
+   "div": "더302",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HY304",
+   "name": "위장관단백소실검사 Gastrointestinal Protein Losing",
+   "div": "더304",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HY305",
+   "name": "주에 적힌 코드",
+   "div": "더304",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HY310",
+   "name": "가. Gallium67",
+   "div": "더310",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HY311",
+   "name": "나. Thallium",
+   "div": "더310",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HY312",
+   "name": "다. Tc-99m-MIBI",
+   "div": "더310",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HY313",
+   "name": "라. In -Octreotide",
+   "div": "더310",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HY314",
+   "name": "마. I -MIBG",
+   "div": "더310",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2026-01"
+  },
+  {
+   "code": "HZ201",
+   "name": "I-123 FP-CIT 뇌 단일광자단층촬영 I-123 FP-CIT",
+   "div": "다329-1",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2015-03",
+   "last": "2026-01"
+  },
+  {
+   "code": "HZ221",
+   "name": "양전자단층촬영(PET)",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "비급여",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HZ222",
+   "name": "F-18 플루오리드 뼈 양전자단층촬영(PET)",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "비급여",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HZ223",
+   "name": "F-18 FP-CIT 뇌 양전자단층촬영 F-18 FP-CIT Brain PET",
+   "div": "다335-2",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2015-03",
+   "last": "2017-07"
+  },
+  {
+   "code": "HZ224",
+   "name": "C-11 아세트산 양전자단층촬영",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "비급여",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HZ225",
+   "name": "F-18 FLT 양전자단층촬영",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "비급여",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HZ226",
+   "name": "N-13 암모니아 양전자단층촬영",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "비급여",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HZ227",
+   "name": "F-18 플로르베타벤 뇌 양전자단층촬영",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "비급여",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HZ228",
+   "name": "F-18 플루트메타몰 뇌 양전자방출단층촬영",
+   "div": null,
+   "section": "핵의학 영상",
+   "kind": "비급여",
+   "source": "전수 조회",
+   "first": null,
+   "last": null
+  },
+  {
+   "code": "HZ331",
+   "name": "가. 토르소",
+   "div": "다335",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2018-02"
+  },
+  {
+   "code": "HZ332",
+   "name": "나. 심근",
+   "div": "다335",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2018-02"
+  },
+  {
+   "code": "HZ333",
+   "name": "다. 뇌",
+   "div": "다335",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2018-02"
+  },
+  {
+   "code": "HZ334",
+   "name": "라. 전신",
+   "div": "다335",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2018-02"
+  },
+  {
+   "code": "HZ335",
+   "name": "마. 부분",
+   "div": "다335",
+   "section": "핵의학 영상",
+   "kind": "본 항목",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2018-02"
+  },
+  {
+   "code": "HZ336",
+   "name": "주에 적힌 코드",
+   "div": "다335",
+   "section": "핵의학 영상",
+   "kind": "주 가산",
+   "source": "책자",
+   "first": "2012-01",
+   "last": "2018-02"
+  }
+ ]
+}
