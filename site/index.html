@@ -554,6 +554,91 @@ function nmCsv() {
   const a = el("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv" }));
   a.download = `nmstat_${nm.years[0]}-${nm.years[nm.years.length - 1]}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+// 행위 코드별 통계: 코드를 고르면 그 코드의 연도별 막대가 선다(심평원 공개 통계 — 공개 파일 data/codes/).
+// 나누는 기준을 고르면 막대 안의 칸이 바뀐다. 학회 대조는 I-131 치료(HD071)에서만 — 학회 자료는 입원·외래 구분만 있다.
+let codeIdx = null, codeSel = { sec: "핵의학 치료", code: "HD071" };
+const codeData = {};
+const SEC_LABEL = { "핵의학 영상": "영상검사", "핵의학 치료": "치료", "체외검사": "검체검사", "기능검사": "체내검사" };
+async function loadCodeIdx() {
+  if (codeIdx) return;
+  try { const r = await fetch("data/codes/index.json"); if (!r.ok) throw 0; codeIdx = (await r.json()).codes; }
+  catch (e) {      // 코드별 파일이 없으면 치료 코드(hira_tx.json)만
+    codeIdx = Object.entries(txIo.codes || {}).map(([code, ys]) => ({ code, name: nm.codes.get(code)?.name || "", section: "핵의학 치료" }));
+    for (const [c, ys] of Object.entries(txIo.codes || {})) codeData[c] = ys;
+  }
+}
+async function loadCode(code) {
+  if (!codeData[code]) { try { const r = await fetch(`data/codes/${code}.json`); if (!r.ok) throw 0; codeData[code] = (await r.json()).years; } catch (e) { codeData[code] = txIo?.codes?.[code] || {}; } }
+  return codeData[code];
+}
+function codeSection(view, ref) {
+  const n = v => v == null ? "—" : Math.round(v).toLocaleString("ko-KR");
+  view.appendChild(el("h2", "행위 코드별 통계 — 심평원"));
+  view.appendChild(el("p", "행위 코드(앞 5자리)를 고르면 그 코드의 급여 청구 통계를 연도별 막대로 보여 줍니다. 한 검사가 여러 코드로 나뉜 경우(심근 SPECT, PET 등)와 2018~2019년의 코드 개편은 코드 하나만으로는 이어지지 않습니다.", "detail"));
+  const card = el("div");
+  const secs = Object.keys(SEC_LABEL).filter(s => codeIdx.some(c => c.section === s));
+  const sy = s => Object.fromEntries(Object.entries(s.years).filter(([x]) => +x >= nm.years[0]).map(([x, v]) => [+x, v]));
+  const draw = async () => {
+    if (!secs.includes(codeSel.sec)) codeSel.sec = secs[0];
+    const list = codeIdx.filter(c => c.section === codeSel.sec).sort((a, b) => a.code < b.code ? -1 : 1);
+    if (!list.some(c => c.code === codeSel.code)) codeSel.code = list[0]?.code;
+    const code = codeSel.code, cur = list.find(c => c.code === code);
+    if (!cur) return;
+    const hd = await loadCode(code);
+    if (codeSel.code !== code) return;
+    card.textContent = "";
+    const top = el("div", null, "ctl");
+    const box = (label, opts, v, on) => { const l = el("label", label + " "), se = el("select"); se.style.maxWidth = "100%"; for (const [k, t] of opts) { const o = el("option", t); o.value = k; o.selected = k === v; se.appendChild(o); } se.onchange = () => on(se.value); l.appendChild(se); top.appendChild(l); };
+    box("분류", secs.map(s => [s, `${SEC_LABEL[s]} (${codeIdx.filter(c => c.section === s).length})`]), codeSel.sec, v => { codeSel.sec = v; codeSel.code = null; draw(); });
+    box("행위 코드", list.map(c => [c.code, `${c.code} ${c.name}${c.tag ? " [" + c.tag + "]" : ""}`]), code, v => { codeSel.code = v; draw(); });
+    card.appendChild(top);
+    const hyrs = nm.years.filter(yr => hd[yr]);
+    if (!hyrs.length) { card.appendChild(el("p", "이 코드는 받은 자료가 없습니다.", "note")); return; }
+        if (!TX_SPLIT[txSplit.by]) txSplit.by = "io";
+    const seconds = TX_SECOND[txSplit.by] || [];
+    if (!seconds.includes(txSplit.by2)) txSplit.by2 = "";
+    const M = TX_M[txSplit.m] ? txSplit.m : "uses", [mName, mUnit, mConv] = TX_M[M], cv = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v == null ? null : mConv(v)]));
+    const hasRef = !!ref && code === "HD071", canCmp = hasRef && M === "uses" && !txSplit.by2 && ["none", "io"].includes(txSplit.by), cmp = canCmp && txSplit.cmp;      // 학회 대조는 I-131(HD071)의 전체와 입원·외래에서만
+    // 교차일 때: 성별이 막대(왼쪽 여, 오른쪽 남), 다른 기준이 막대 안의 칸
+    const cross = !!txSplit.by2, sp = TX_SPLIT[cross && txSplit.by === "sex" ? txSplit.by2 : txSplit.by];
+    const head = cross ? ` — ${sp.label} × 성별 (해마다 왼쪽 여, 오른쪽 남)` : cmp ? " 대 대한핵의학회 (해마다 왼쪽 심평원, 오른쪽 학회)" : "";
+    const ttl = el("div", `${code} ${cur.name} — 심평원 ${mName}` + head, "t"); ttl.style.cssText = "font-size:13px;font-weight:700;margin:6px 0 4px"; card.appendChild(ttl);
+    const ctl = el("div", null, "ctl");
+    const pickBox = (label, opts, cur, on, off) => { const l = el("label", label + " "), se = el("select"); for (const [k, t] of opts) { const o = el("option", t); o.value = k; o.selected = k === cur; se.appendChild(o); } se.disabled = !!off; se.onchange = () => on(se.value); l.appendChild(se); ctl.appendChild(l); };
+    pickBox("세로축", Object.entries(TX_M).map(([k, v]) => [k, v[0]]), M, v => { txSplit.m = v; draw(); });
+    pickBox("나누는 기준", Object.entries(TX_SPLIT).map(([k, v]) => [k, v.label]), txSplit.by, v => { txSplit.by = v; draw(); });
+    pickBox("둘째 기준", [["", seconds.length ? "없음" : "없음 (교차 자료 없음)"], ...seconds.map(k => [k, TX_SPLIT[k].label])], txSplit.by2, v => { txSplit.by2 = v; draw(); }, !seconds.length);
+    const l2 = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = cmp; cb.disabled = !canCmp; cb.onchange = () => { txSplit.cmp = cb.checked; draw(); }; l2.append(cb, " 대한핵의학회와 대조"); if (!canCmp) l2.style.opacity = 0.5;
+    if (hasRef) ctl.appendChild(l2); card.appendChild(ctl);
+    const SEX = ["여", "남"], cols = cross ? SEX : [""];      // 표·막대의 묶음(교차가 아니면 하나)
+    const raw = Object.fromEntries(hyrs.map(yr => [yr, cols.map(x => cv(x ? sp.bySex(hd[yr], x, M) : sp.raw(hd[yr], M)))]));
+    const parts = i => sp.bins.map(([name, ks]) => ({ name, v: Object.fromEntries(hyrs.map(yr => { let t = null; for (const k of ks) if (raw[yr][i][k] != null) t = (t || 0) + raw[yr][i][k]; return [yr, t]; })) }));
+    const groups = cross ? SEX.map((x, i) => ({ name: x, color: i ? "var(--s3)" : "var(--s1)", parts: parts(i) })) : [{ name: "심평원", color: "var(--s1)", parts: parts(0) }];
+    if (cmp) groups.push({ name: "대한핵의학회", color: "var(--s2)", parts: txSplit.by === "io" ? [{ name: "입원", v: sy(ref.sIn) }, { name: "외래", v: sy(ref.sOut) }] : [{ name: "전체", v: sy(ref.sAll) }] });
+    card.appendChild(stackChart(nm.years, groups, mUnit, cmp));
+    const memo = [];
+    if (cmp) memo.push("막대 위 숫자 = (심평원 − 학회) ÷ 학회.");
+    if (hasRef && !canCmp) memo.push(M === "uses" ? "학회 대조는 「나누지 않음」과 「입원·외래」에서만 됩니다(학회 집계에 다른 구분이 없습니다)." : "학회 대조는 시행 횟수에서만 됩니다(학회 집계는 건수뿐입니다).");
+    if (!seconds.length && txSplit.by !== "none") memo.push("이 기준은 다른 기준과 교차한 자료가 없습니다(심평원이 교차해 주는 것은 성별 × 입원·외래, 성별 × 연령대뿐).");
+    if (sp.bins.some(b => b[1].length > 1)) memo.push("막대는 묶어서 쌓았습니다(" + sp.bins.map(b => b[0]).join(", ") + "). 묶기 전 값은 아래 표에 있습니다.");
+    if (txSplit.by !== "none") memo.push(M === "patients" ? "환자 수는 한 사람이 여러 칸에 들 수 있어(같은 해에 입원과 외래, 두 병원 등) 막대 높이와 칸의 합이 전체 환자 수보다 큽니다. 전체는 아래 표에 있습니다." : M === "uses" ? "칸의 합이 전체와 1건 다른 해가 있습니다(심평원 통계 자체의 차이)." : "금액은 백만 원으로 반올림해 보여 줍니다.");
+    card.appendChild(el("p", memo.join(" "), "detail"));
+    // 받은 그대로의 구분별 표(묶기 전)
+    const ks = Object.keys(raw[hyrs[0]]?.[0] || {}), nmk = k => sp.name ? sp.name(k) : k, many = ks.length * cols.length > 1;
+    const [dt, db] = table(["연도", ...cols.flatMap(x => ks.map(k => (x ? x + " " : "") + nmk(k))), ...(many ? ["칸의 합", "전체"] : [])]);
+    dt.querySelectorAll("th").forEach((th, i) => i && th.classList.add("num"));
+    for (const yr of [...hyrs].reverse()) {
+      const tr = el("tr"); tr.appendChild(el("td", yr, "id")); let t = 0;
+      for (const o of raw[yr]) for (const k of ks) { tr.appendChild(el("td", n(o[k]), "num")); t += o[k] || 0; }
+      if (many) { tr.appendChild(el("td", n(t), "num")); tr.appendChild(el("td", n(hd[yr].total?.[M] == null ? null : mConv(hd[yr].total[M])), "num")); }
+      db.appendChild(tr);
+    }
+    const dd = el("details"); dd.appendChild(el("summary", `심평원 ${code} ${sp.label}${cross ? " × 성별" : ""} 표 (${mName},${mUnit})`)); const dw = el("div", null, "wrap"); dw.appendChild(dt); dd.appendChild(dw); card.appendChild(dd);
+    if (cur.tag === "골밀도") card.appendChild(el("p", "골밀도검사는 책자의 핵의학 절에 있지만 모든 진료과가 청구한 합계입니다.", "detail"));
+    if (cur.tag === "가산") card.appendChild(el("p", "이 코드는 본 검사에 덧붙는 가산 코드입니다(재주사·지연영상 등) — 검사 건수가 아닙니다.", "detail"));
+  };
+  draw(); view.appendChild(card);
+}
 async function renderStats(view, q) {
   const m0 = await member(view);
   if (!m0) return;
@@ -628,6 +713,11 @@ async function renderStats(view, q) {
   const ksnmTx = nm.ref.ksnm_therapy;
   // 심평원 입원·외래별 건수(정부 공개 통계 — 공개 파일). 없으면 입원·외래 그림만 빠진다.
   if (!txIo) { try { txIo = await (await fetch("data/hira_tx.json")).json(); } catch (e) { txIo = { codes: {} }; } if (g !== gen) return; }
+  await loadCodeIdx(); if (g !== gen) return;
+  if (codeIdx.length) {
+    const sr = k => (Object.keys(txIo.codes).length ? ksnmTx?.series : null)?.find(s => s.key === k), r3 = { sAll: sr("i131"), sIn: sr("i131_in"), sOut: sr("i131_out") };
+    codeSection(view, r3.sAll && r3.sIn && r3.sOut ? r3 : null);
+  }
   if (ksnmTx?.series?.length && byGrp(TX).length) {
     const uses = (cds, io) => nm.years.map(yr => { let s = null; for (const cd of cds) { const v = io ? sexSum(txIo.codes[cd]?.[yr]?.io, io) : nm.tot[cd]?.[yr]?.uses; if (v != null) s = (s || 0) + v; } return { x: yr, y: s }; });
     const n = v => v == null ? "—" : Math.round(v).toLocaleString("ko-KR");
@@ -637,58 +727,8 @@ async function renderStats(view, q) {
     const shown = ksnmTx.series.filter(s => !s.io || Object.keys(txIo.codes).length);
     const [vt, vb] = table(["연도", ...shown.flatMap(s => ["학회 " + s.name, "심평원 " + s.hira_name, "심평원 ÷ 학회"])]);
     vt.querySelectorAll("th").forEach((th, i) => i && th.classList.add("num"));
-    // I-131 은 쌓은 막대로: 해마다 왼쪽 = 심평원 HD071, 오른쪽 = 학회. 나누는 기준을 고르면 막대 안의 칸이 바뀐다.
-    // 학회 자료는 입원·외래 구분만 있어, 다른 기준에서는 나뉘지 않은 전체 한 칸으로 선다.
-    const sAll = shown.find(s => s.key === "i131"), sIn = shown.find(s => s.key === "i131_in"), sOut = shown.find(s => s.key === "i131_out"), hd = txIo.codes?.HD071;
-    const bars = !!(hd && sAll && sIn && sOut);
-    if (bars) {
-      const card = el("div", null, "full"), hyrs = nm.years.filter(yr => hd[yr]);
-      const sy = s => Object.fromEntries(Object.entries(s.years).filter(([x]) => +x >= nm.years[0]).map(([x, v]) => [+x, v]));
-      const draw = () => {
-        card.textContent = "";
-        if (!TX_SPLIT[txSplit.by]) txSplit.by = "io";
-        const seconds = TX_SECOND[txSplit.by] || [];
-        if (!seconds.includes(txSplit.by2)) txSplit.by2 = "";
-        const M = TX_M[txSplit.m] ? txSplit.m : "uses", [mName, mUnit, mConv] = TX_M[M], cv = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v == null ? null : mConv(v)]));
-        const canCmp = M === "uses" && !txSplit.by2 && ["none", "io"].includes(txSplit.by), cmp = canCmp && txSplit.cmp;      // 학회 대조는 전체와 입원·외래에서만
-        // 교차일 때: 성별이 막대(왼쪽 여, 오른쪽 남), 다른 기준이 막대 안의 칸
-        const cross = !!txSplit.by2, sp = TX_SPLIT[cross && txSplit.by === "sex" ? txSplit.by2 : txSplit.by];
-        const head = cross ? ` — ${sp.label} × 성별 (해마다 왼쪽 여, 오른쪽 남)` : cmp ? " 대 대한핵의학회 (해마다 왼쪽 심평원, 오른쪽 학회)" : "";
-        card.appendChild(el("div", `I-131 치료 — 심평원 HD071 ${mName}` + head, "t")); card.firstChild.style.cssText = "font-size:13px;font-weight:700;margin-bottom:4px";
-        const ctl = el("div", null, "ctl");
-        const pickBox = (label, opts, cur, on, off) => { const l = el("label", label + " "), se = el("select"); for (const [k, t] of opts) { const o = el("option", t); o.value = k; o.selected = k === cur; se.appendChild(o); } se.disabled = !!off; se.onchange = () => on(se.value); l.appendChild(se); ctl.appendChild(l); };
-        pickBox("세로축", Object.entries(TX_M).map(([k, v]) => [k, v[0]]), M, v => { txSplit.m = v; draw(); });
-        pickBox("나누는 기준", Object.entries(TX_SPLIT).map(([k, v]) => [k, v.label]), txSplit.by, v => { txSplit.by = v; draw(); });
-        pickBox("둘째 기준", [["", seconds.length ? "없음" : "없음 (교차 자료 없음)"], ...seconds.map(k => [k, TX_SPLIT[k].label])], txSplit.by2, v => { txSplit.by2 = v; draw(); }, !seconds.length);
-        const l2 = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = cmp; cb.disabled = !canCmp; cb.onchange = () => { txSplit.cmp = cb.checked; draw(); }; l2.append(cb, " 대한핵의학회와 대조"); if (!canCmp) l2.style.opacity = 0.5;
-        ctl.appendChild(l2); card.appendChild(ctl);
-        const SEX = ["여", "남"], cols = cross ? SEX : [""];      // 표·막대의 묶음(교차가 아니면 하나)
-        const raw = Object.fromEntries(hyrs.map(yr => [yr, cols.map(x => cv(x ? sp.bySex(hd[yr], x, M) : sp.raw(hd[yr], M)))]));
-        const parts = i => sp.bins.map(([name, ks]) => ({ name, v: Object.fromEntries(hyrs.map(yr => { let t = null; for (const k of ks) if (raw[yr][i][k] != null) t = (t || 0) + raw[yr][i][k]; return [yr, t]; })) }));
-        const groups = cross ? SEX.map((x, i) => ({ name: x, color: i ? "var(--s3)" : "var(--s1)", parts: parts(i) })) : [{ name: "심평원", color: "var(--s1)", parts: parts(0) }];
-        if (cmp) groups.push({ name: "대한핵의학회", color: "var(--s2)", parts: txSplit.by === "io" ? [{ name: "입원", v: sy(sIn) }, { name: "외래", v: sy(sOut) }] : [{ name: "전체", v: sy(sAll) }] });
-        card.appendChild(stackChart(nm.years, groups, mUnit, cmp));
-        const memo = [];
-        if (cmp) memo.push("막대 위 숫자 = (심평원 − 학회) ÷ 학회.");
-        if (!canCmp) memo.push(M === "uses" ? "학회 대조는 「나누지 않음」과 「입원·외래」에서만 됩니다(학회 집계에 다른 구분이 없습니다)." : "학회 대조는 시행 횟수에서만 됩니다(학회 집계는 건수뿐입니다).");
-        if (!seconds.length && txSplit.by !== "none") memo.push("이 기준은 다른 기준과 교차한 자료가 없습니다(심평원이 교차해 주는 것은 성별 × 입원·외래, 성별 × 연령대뿐).");
-        if (sp.bins.some(b => b[1].length > 1)) memo.push("막대는 묶어서 쌓았습니다(" + sp.bins.map(b => b[0]).join(", ") + "). 묶기 전 값은 아래 표에 있습니다.");
-        if (txSplit.by !== "none") memo.push(M === "patients" ? "환자 수는 한 사람이 여러 칸에 들 수 있어(같은 해에 입원과 외래, 두 병원 등) 막대 높이와 칸의 합이 전체 환자 수보다 큽니다. 전체는 아래 표에 있습니다." : M === "uses" ? "칸의 합이 전체와 1건 다른 해가 있습니다(심평원 통계 자체의 차이)." : "금액은 백만 원으로 반올림해 보여 줍니다.");
-        card.appendChild(el("p", memo.join(" "), "detail"));
-        // 받은 그대로의 구분별 표(묶기 전)
-        const ks = Object.keys(raw[hyrs[0]]?.[0] || {}), nmk = k => sp.name ? sp.name(k) : k, many = ks.length * cols.length > 1;
-        const [dt, db] = table(["연도", ...cols.flatMap(x => ks.map(k => (x ? x + " " : "") + nmk(k))), ...(many ? ["칸의 합", "전체"] : [])]);
-        dt.querySelectorAll("th").forEach((th, i) => i && th.classList.add("num"));
-        for (const yr of [...hyrs].reverse()) {
-          const tr = el("tr"); tr.appendChild(el("td", yr, "id")); let t = 0;
-          for (const o of raw[yr]) for (const k of ks) { tr.appendChild(el("td", n(o[k]), "num")); t += o[k] || 0; }
-          if (many) { tr.appendChild(el("td", n(t), "num")); tr.appendChild(el("td", n(hd[yr].total?.[M] == null ? null : mConv(hd[yr].total[M])), "num")); }
-          db.appendChild(tr);
-        }
-        const dd = el("details"); dd.appendChild(el("summary", `심평원 HD071 ${sp.label}${cross ? " × 성별" : ""} 표 (${mName},${mUnit})`)); const dw = el("div", null, "wrap"); dw.appendChild(dt); dd.appendChild(dw); card.appendChild(dd);
-      };
-      draw(); pair.appendChild(card);
-    }
+    const sAll = shown.find(s => s.key === "i131"), sIn = shown.find(s => s.key === "i131_in"), sOut = shown.find(s => s.key === "i131_out");
+    const bars = !!(codeIdx.some(c => c.code === "HD071") && sAll && sIn && sOut);      // I-131 은 위 「행위 코드별 통계」의 막대로 보여 준다
     const cols = shown.map(s => {
       const soc = Object.entries(s.years).map(([x, v]) => ({ x: +x, y: v })).filter(p => p.x >= nm.years[0]), hira = uses(s.hira, s.io);   // 심평원 통계가 있는 해부터만 겹친다
       if (bars && s.key.startsWith("i131")) return { soc, hira };      // 막대로 이미 보여 준 계열 — 표에만 넣는다
