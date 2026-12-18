@@ -67,6 +67,11 @@ knmip update                                        # 새 판본을 받은 뒤 �
 접수함은 Supabase 표 `knmip_requests` 입니다(`supabase/` 의 SQL). 정본은 이 저장소이고 접수함에는 신청과 처리 상태만 있습니다.
 관리자 PC 에 환경 변수 `KNMIP_SUPABASE_URL` · `KNMIP_SUPABASE_SECRET_KEY` 를 두고:
 
+승인·반려는 관리자만 할 수 있습니다. 역할은 환경 변수(또는 저장소의 `.env`)에 메일 주소로 적습니다 —
+`KNMIP_DEVELOPER_EMAILS`(개발자) · `KNMIP_ADMIN_EMAILS`(관리자) · `KNMIP_USER_EMAIL`(이 PC 의 사용자, 비우면 개발자가 한 명일 때 그 사람).
+당분간은 개발자가 관리자를 겸합니다. 처리한 사람은 처리 기록에만 남고(접수함 `decided_by` — `supabase/006`, 후보 파일),
+공개되는 판본·변경 목록·웹페이지에는 들어가지 않습니다.
+
 ```
 knmip inbox members                 # 회원 목록 (승인 대기 포함)
 knmip inbox member-approve --user 아이디 [--email 요청메일주소]   # 승인 (메일 주소는 퇴출자 대조에만 쓰고 저장 안 함)

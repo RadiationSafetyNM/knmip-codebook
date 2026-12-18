@@ -36,7 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from knmip import codebook as kb, local as kl   # noqa: E402
+from knmip import codebook as kb, local as kl, roles   # noqa: E402
 
 OUT = ROOT / "data/nmstat/nm_candidates.json"
 BOARD = ROOT / "data/nmstat/ksnm_board.json"
@@ -313,13 +313,17 @@ def main() -> None:
     saved = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"candidates": []}
     if a.approve or a.reject:
         want, to = (a.approve, "승인") if a.approve else (a.reject, "반려")
+        try:
+            by = roles.require_admin()               # 승인·반려는 관리자만 — 누가 했는지 남긴다
+        except PermissionError as e:
+            sys.exit(str(e))
         hit = [c for c in saved["candidates"] if c["key"] in want or any(k in want for k in c["key"].split("+")) and "+" not in c["key"]]
         for c in hit:
             if to == "승인" and c["kind"] not in ("새 검사명", "코드 칸 정정"):
                 sys.exit(f"{c['key']}: 「{c['kind']}」 상태는 승인할 수 없습니다.")
             if to == "승인" and c["kind"] == "새 검사명" and c["review"] != "승인 가능":
                 sys.exit(f"{c['key']}: 검토에 걸린 것이 있어 승인할 수 없습니다 — {c['review']}")
-            c.update(status=to, decided=date.today().isoformat(), decision_note=a.note)
+            c.update(status=to, decided=date.today().isoformat(), decided_by=by, decision_note=a.note)
             print(f"{to}: {c['key']} {c.get('name', '')}")
         missing = set(want) - {c["key"] for c in hit}
         if missing:
@@ -349,7 +353,7 @@ def main() -> None:
         prev = old.get(c["key"], {})
         c["first_seen"] = prev.get("first_seen", date.today().isoformat())
         c["status"] = prev.get("status", "후보")
-        for k in ("decided", "decision_note"):
+        for k in ("decided", "decided_by", "decision_note"):
             if k in prev:
                 c[k] = prev[k]
     OUT.parent.mkdir(parents=True, exist_ok=True)

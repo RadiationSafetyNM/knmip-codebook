@@ -14,11 +14,12 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import codebook as knmip, local as kl
+from . import codebook as knmip, local as kl, roles
 
 
 def _call(method: str, path: str, body=None, prefer: str | None = None):
@@ -58,7 +59,16 @@ def review(row: dict, book: dict | None = None) -> dict:
 
 
 def decide(row: dict, status: str, note: str | None = None) -> None:
-    _set(row, status=status, note=note, decided_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    """승인·반려 — 관리자만. 처리한 사람과 시각을 남긴다."""
+    by = roles.require_admin()
+    at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        _set(row, status=status, note=note, decided_at=at, decided_by=by)
+    except urllib.error.HTTPError as e:              # decided_by 칸이 아직 없는 DB(supabase/006 실행 전)
+        if e.code != 400 or "decided_by" not in e.read().decode(errors="replace"):
+            raise
+        _set(row, status=status, note=note, decided_at=at)
+        print("주의: 처리한 사람을 남기지 못했습니다 — supabase/006_knmip_decided_by.sql 을 실행하세요.")
 
 
 def changes(version: str, based_on: str | None = None, group: str | None = None, on: str | None = None) -> dict:
