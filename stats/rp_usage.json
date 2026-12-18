@@ -1,0 +1,3143 @@
+{
+ "source": "건강보험심사평가원 의약품사용정보조회서비스 getCmpnSickList1.2 (공공데이터포털 15047819) — 주성분코드 × 진료년월, 전국, 상병·보험자구분 줄의 합",
+ "note": "qty = 총사용량(totUseQty, 급여목록의 단위 수), amt = 금액(msupUseAmt, 원). months_with_data 가 12 보다 작으면 그 해는 일부만 있다",
+ "made": "2026-12-14",
+ "stopped": null,
+ "codes": {
+  "368601ACH": {
+   "name": "sodium iodide(I-131)   0.9GBq(24mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2017"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368602ACH": {
+   "name": "sodium iodide(I-131)   1.2GBq(32mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368603ACH": {
+   "name": "sodium iodide(I-131)   2GBq(54mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368605ACH": {
+   "name": "sodium iodide(I-131)   3GBq(81mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368606ACH": {
+   "name": "sodium iodide(I-131)   4GBq(108mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368607ACH": {
+   "name": "sodium iodide(I-131)   4.5GBq(122mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368608ACH": {
+   "name": "sodium iodide(I-131)   5GBq(135mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2016"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368609ACH": {
+   "name": "sodium iodide(I-131)   6GBq(162mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368610ACH": {
+   "name": "sodium iodide(I-131)   3.7GBq(100mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": [
+    "201401",
+    "201807"
+   ],
+   "years": {
+    "2014": {
+     "qty": 7030,
+     "amt": 2543453121,
+     "months_asked": 12,
+     "months_with_data": 12,
+     "by_ins": {
+      "4": 6880,
+      "5": 150
+     },
+     "by_sick": {
+      "AC73": 3859,
+      "AZ51": 3159,
+      "AC77": 5,
+      "AE89": 2,
+      "AC50": 2
+     }
+    },
+    "2015": {
+     "qty": 4591,
+     "amt": 1652725473,
+     "months_asked": 12,
+     "months_with_data": 12,
+     "by_ins": {
+      "5": 119,
+      "4": 4472
+     },
+     "by_sick": {
+      "AZ51": 2478,
+      "AC73": 2099,
+      "AZ50": 5,
+      "AC77": 3,
+      "AC56": 2
+     }
+    },
+    "2016": {
+     "qty": 3844,
+     "amt": 1388630779,
+     "months_asked": 12,
+     "months_with_data": 12,
+     "by_ins": {
+      "5": 88,
+      "4": 3756
+     },
+     "by_sick": {
+      "AZ51": 1969,
+      "AC73": 1864,
+      "AC77": 9,
+      "AE04": 1,
+      "AE89": 1
+     }
+    },
+    "2017": {
+     "qty": 3504,
+     "amt": 1266478500,
+     "months_asked": 12,
+     "months_with_data": 12,
+     "by_ins": {
+      "4": 3417,
+      "5": 87
+     },
+     "by_sick": {
+      "AC73": 1874,
+      "AZ51": 1609,
+      "AC77": 17,
+      "AZ03": 2,
+      "AE89": 1
+     }
+    },
+    "2018": {
+     "qty": 834,
+     "amt": 303094364,
+     "months_asked": 12,
+     "months_with_data": 3,
+     "by_ins": {
+      "5": 24,
+      "4": 810
+     },
+     "by_sick": {
+      "AC73": 508,
+      "AZ51": 325,
+      "AC77": 1
+     }
+    }
+   }
+  },
+  "368611ACH": {
+   "name": "sodium iodide(I-131)   0.37GBq(10mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2019"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368612ACH": {
+   "name": "sodium iodide(I-131)   7.4GBq(200mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368613ACH": {
+   "name": "sodium iodide(I-131)   1.11GBq(30mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "200901",
+    "201912"
+   ],
+   "data": [
+    "201001",
+    "201802"
+   ],
+   "years": {
+    "2009": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2010": {
+     "qty": 1385,
+     "amt": 152467164,
+     "months_asked": 10,
+     "months_with_data": 2,
+     "by_ins": {
+      "4": 1359,
+      "5": 26
+     },
+     "by_sick": {
+      "AC73": 1340,
+      "AZ51": 23,
+      "AE05": 6,
+      "AE89": 6,
+      "AE04": 5
+     }
+    },
+    "2011": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 10,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2012": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 11,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2013": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 10,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2014": {
+     "qty": 3773,
+     "amt": 408461593,
+     "months_asked": 12,
+     "months_with_data": 7,
+     "by_ins": {
+      "4": 3712,
+      "5": 61
+     },
+     "by_sick": {
+      "AC73": 2998,
+      "AZ51": 726,
+      "AE04": 13,
+      "AE05": 12,
+      "AE89": 6
+     }
+    },
+    "2015": {
+     "qty": 4514,
+     "amt": 489205667,
+     "months_asked": 12,
+     "months_with_data": 12,
+     "by_ins": {
+      "4": 4416,
+      "5": 98
+     },
+     "by_sick": {
+      "AC73": 3404,
+      "AZ51": 1078,
+      "AE05": 10,
+      "AE04": 6,
+      "AC50": 2
+     }
+    },
+    "2016": {
+     "qty": 3139,
+     "amt": 340172288,
+     "months_asked": 12,
+     "months_with_data": 12,
+     "by_ins": {
+      "4": 3050,
+      "5": 89
+     },
+     "by_sick": {
+      "AC73": 2501,
+      "AZ51": 593,
+      "AE05": 17,
+      "AE04": 11,
+      "AC77": 5
+     }
+    },
+    "2017": {
+     "qty": 2520,
+     "amt": 272923663,
+     "months_asked": 12,
+     "months_with_data": 12,
+     "by_ins": {
+      "4": 2456,
+      "5": 64
+     },
+     "by_sick": {
+      "AC73": 2123,
+      "AZ51": 354,
+      "AE05": 15,
+      "AE04": 9,
+      "AC77": 8
+     }
+    },
+    "2018": {
+     "qty": 191,
+     "amt": 20892173,
+     "months_asked": 12,
+     "months_with_data": 2,
+     "by_ins": {
+      "4": 178,
+      "5": 13
+     },
+     "by_sick": {
+      "AC73": 176,
+      "AZ51": 11,
+      "AE04": 1,
+      "AC34": 1,
+      "AE05": 1
+     }
+    },
+    "2019": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 11,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368614ACH": {
+   "name": "sodium iodide(I-131)   1.85GBq(50mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": [
+    "201407",
+    "201706"
+   ],
+   "years": {
+    "2014": {
+     "qty": 129,
+     "amt": 23463460,
+     "months_asked": 12,
+     "months_with_data": 1,
+     "by_ins": {
+      "4": 129
+     },
+     "by_sick": {
+      "AZ51": 90,
+      "AC73": 39
+     }
+    },
+    "2015": {
+     "qty": 194,
+     "amt": 35444215,
+     "months_asked": 12,
+     "months_with_data": 2,
+     "by_ins": {
+      "5": 2,
+      "4": 192
+     },
+     "by_sick": {
+      "AZ51": 149,
+      "AC73": 44,
+      "AZ50": 1
+     }
+    },
+    "2016": {
+     "qty": 918,
+     "amt": 167901639,
+     "months_asked": 12,
+     "months_with_data": 8,
+     "by_ins": {
+      "4": 908,
+      "5": 10
+     },
+     "by_sick": {
+      "AZ51": 505,
+      "AC73": 411,
+      "AC77": 2
+     }
+    },
+    "2017": {
+     "qty": 435,
+     "amt": 79320250,
+     "months_asked": 12,
+     "months_with_data": 4,
+     "by_ins": {
+      "4": 430,
+      "5": 5
+     },
+     "by_sick": {
+      "AZ51": 228,
+      "AC73": 202,
+      "AC77": 5
+     }
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368615ACH": {
+   "name": "sodium iodide(I-131)   0.185GBq(5mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368616ALQ": {
+   "name": "sodium iodide(I-131)   0.037GBq(1mCi)",
+   "use": "체내 진단",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368617ACH": {
+   "name": "sodium iodide(I-131)   5.55GBq(150mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": [
+    "201405",
+    "201801"
+   ],
+   "years": {
+    "2014": {
+     "qty": 1677,
+     "amt": 917295283,
+     "months_asked": 12,
+     "months_with_data": 6,
+     "by_ins": {
+      "5": 39,
+      "4": 1638
+     },
+     "by_sick": {
+      "AC73": 948,
+      "AZ51": 728,
+      "AC77": 1
+     }
+    },
+    "2015": {
+     "qty": 1689,
+     "amt": 922618852,
+     "months_asked": 12,
+     "months_with_data": 9,
+     "by_ins": {
+      "4": 1657,
+      "5": 32
+     },
+     "by_sick": {
+      "AC73": 914,
+      "AZ51": 773,
+      "AC78": 1,
+      "AC77": 1
+     }
+    },
+    "2016": {
+     "qty": 1727,
+     "amt": 939895812,
+     "months_asked": 12,
+     "months_with_data": 12,
+     "by_ins": {
+      "4": 1679,
+      "5": 48
+     },
+     "by_sick": {
+      "AC73": 900,
+      "AZ51": 820,
+      "AC77": 2,
+      "AC74": 2,
+      "AC79": 1
+     }
+    },
+    "2017": {
+     "qty": 834,
+     "amt": 454293958,
+     "months_asked": 12,
+     "months_with_data": 6,
+     "by_ins": {
+      "5": 28,
+      "4": 806
+     },
+     "by_sick": {
+      "AC73": 454,
+      "AZ51": 376,
+      "AC77": 4
+     }
+    },
+    "2018": {
+     "qty": 145,
+     "amt": 78717689,
+     "months_asked": 12,
+     "months_with_data": 1,
+     "by_ins": {
+      "5": 6,
+      "4": 139
+     },
+     "by_sick": {
+      "AC73": 106,
+      "AZ51": 39
+     }
+    }
+   }
+  },
+  "368618ACH": {
+   "name": "sodium iodide(I-131)   4.255GBq(115mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368619ACH": {
+   "name": "sodium iodide(I-131)   5.18GBq(140mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368621ACH": {
+   "name": "sodium iodide(I-131)   2.22GBq(60mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368622ACH": {
+   "name": "sodium iodide(I-131)   3.33GBq(90mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368625ACH": {
+   "name": "sodium iodide(I-131)   1.48GBq(40mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2024"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368627ACH": {
+   "name": "sodium iodide(I-131)   2.96GBq(80mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368628ALQ": {
+   "name": "sodium iodide(I-123)   0.037GBq(1mCi)",
+   "use": "체내 진단",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368628BIJ": {
+   "name": "sodium iodide(I-123)   0.037GBq(1mCi)",
+   "use": "체내 진단",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368629ACH": {
+   "name": "sodium iodide(I-131)   1.295GBq(35mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368630ACH": {
+   "name": "sodium iodide(I-131)   1.665GBq(45mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368631ACH": {
+   "name": "sodium iodide(I-131)   2.035GBq(55mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368632ACH": {
+   "name": "sodium iodide(I-131)   2.405GBq(65mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368633ACH": {
+   "name": "sodium iodide(I-131)   2.59GBq(70mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2019"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368634ACH": {
+   "name": "sodium iodide(I-131)   2.775GBq(75mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2019"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368635ACH": {
+   "name": "sodium iodide(I-131)   3.145GBq(85mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368636ACH": {
+   "name": "sodium iodide(I-131)   3.515GBq(95mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2018"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368637ACH": {
+   "name": "sodium iodide(I-131)   3.885GBq(105mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368638ACH": {
+   "name": "Sodium Iodide(I-131)  4.07GBq(110 mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2016"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368639ACH": {
+   "name": "sodium iodide(I-131)   4.44GBq(120mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368640ACH": {
+   "name": "sodium iodide(I-131)   4.625GBq(125mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368641ACH": {
+   "name": "sodium iodide(I-131)   4.81GBq(130mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368643ACH": {
+   "name": "sodium iodide(I-131)   5.365GBq(145mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368644ACH": {
+   "name": "sodium iodide(I-131)   5.735GBq(155mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368645ACH": {
+   "name": "sodium iodide(I-131)   6.105GBq(165mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368646ACH": {
+   "name": "sodium iodide(I-131)   6.29GBq(170mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2016"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368647ACH": {
+   "name": "sodium iodide(I-131)   6.66GBq(180mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368648ACH": {
+   "name": "sodium iodide(I-131)   6.845GBq(185mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368649ACH": {
+   "name": "sodium iodide(I-131)   7.215GBq(195mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368650ACH": {
+   "name": "sodium iodide(I-131)   1.221GBq(33mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368651ACH": {
+   "name": "sodium iodide(I-131)   1.332GBq(36mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368652ACH": {
+   "name": "sodium iodide(I-131)   3.256GBq(88mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368653ACH": {
+   "name": "sodium iodide(I-131)   3.552GBq(96mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368654ACH": {
+   "name": "sodium iodide(I-131)   0.555GBq(15mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2008"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368655ACH": {
+   "name": "sodium iodide(I-131)  0.74GBq (20mCi)",
+   "use": "치료",
+   "listed": [
+    "2008",
+    "2016"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368656ACH": {
+   "name": "sodium iodide(I-131)   5.5GBq(148.6mCi)",
+   "use": "치료",
+   "listed": [
+    "2011",
+    "2026"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368657ACH": {
+   "name": "sodium iodide(I-131)   7.03GBq(190mCi)",
+   "use": "치료",
+   "listed": [
+    "2014",
+    "2016"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  },
+  "368658ACH": {
+   "name": "Sodium Iodide(I-131)  5.92GBq(160 mCi)",
+   "use": "치료",
+   "listed": [
+    "2014",
+    "2016"
+   ],
+   "asked": [
+    "201401",
+    "201812"
+   ],
+   "data": null,
+   "years": {
+    "2014": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2015": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2016": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2017": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    },
+    "2018": {
+     "qty": 0,
+     "amt": 0,
+     "months_asked": 12,
+     "months_with_data": 0,
+     "by_ins": {},
+     "by_sick": {}
+    }
+   }
+  }
+ }
+}

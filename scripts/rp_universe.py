@@ -5,7 +5,7 @@
   ③ 급여목록 연도별 코드표(rp_druglist_by_year)   — 제품코드를 ①의 품목에 이름으로 맞댄다. 안 맞는 것 = 검토 대상
 
   uv run python scripts/rp_universe.py            # ②는 받아 둔 것이 있으면 다시 받지 않는다
-  uv run python scripts/rp_universe.py --refetch  # ②를 새로 받는다(약 430번 호출)
+  uv run python scripts/rp_universe.py --refetch  # ②를 새로 받는다(약 90번 호출)
 
 입력: data/nmstat/의약품표준코드_<판>.csv · stats/rp_druglist_by_year.json · .env 의 DATA_GO_KR_KEY
 출력: stats/rp_universe.json (품목 목록 + 맞대기 결과 + 검토 대상)
@@ -94,8 +94,8 @@ def read_master() -> tuple[dict[str, dict], list[str]]:
 def fetch_mfds(key: str) -> dict:
     """허가정보 전체를 넘겨 받아 분류 04310(방사성 의약품)만 남긴다. 분류 조건은 API 에 없다."""
     rows, page, total = [], 1, None
-    while total is None or (page - 1) * 100 < total:
-        q = urllib.parse.urlencode({"serviceKey": key, "type": "json", "numOfRows": 100, "pageNo": page})
+    while total is None or (page - 1) * 500 < total:
+        q = urllib.parse.urlencode({"serviceKey": key, "type": "json", "numOfRows": 500, "pageNo": page})
         for attempt in range(5):
             try:
                 body = json.loads(urllib.request.urlopen(f"{MFDS_URL}?{q}", timeout=60).read())["body"]
@@ -106,8 +106,8 @@ def fetch_mfds(key: str) -> dict:
             raise SystemExit(f"허가정보 {page}쪽을 받지 못했습니다.")
         total = int(body["totalCount"])
         rows += [x for x in body.get("items", []) if "04310" in (x.get("PRDUCT_TYPE") or "")]
-        if page % 50 == 0:
-            print(f"  허가정보 {page}/{-(-total // 100)}쪽 · 방사성 {len(rows)}", flush=True)
+        if page % 10 == 0:
+            print(f"  허가정보 {page}/{-(-total // 500)}쪽 · 방사성 {len(rows)}", flush=True)
         page += 1
         time.sleep(0.25)
     return {"fetched": datetime.date.today().isoformat(), "total_all": total, "rows": rows}
