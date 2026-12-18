@@ -19,13 +19,14 @@
   수가 코드가 나중에 생기면 그 코드의 후보로 바뀌어 나온다. 취소된 품목은 후보로 올리지 않는다.
 - 임상시험(scripts/rp_trials.py 가 따로 받아 정리): 허가 전인 약은 후보가 아니라 「허가 전」 목록으로만 보여 준다(승인 대상 아님).
   그 약이 허가되거나 수가가 생기면 위의 두 경로로 후보가 되고, 국내 시험 기록이 근거로 붙는다.
-- 근거: 수가 목록의 이름·적용일. 학회 게시판 제목(scripts/ksnm_board.py 가 받아 둔 것)에서 같은 낱말이 든 글을 곁들인다.
+- 근거: 수가 목록의 이름·적용일. 학회 게시판 제목(비공개 저장소 ksnm-stats 의 ksnm_board.py 가 받아 둔 것, 없으면 건너뜀)에서 같은 낱말이 든 글을 곁들인다.
 - 출력: data/nmstat/nm_candidates.json (git 제외 — 학회 게시판 제목이 들어 있다). 승인·반려 기록도 여기에 남는다.
 - 승인한 것만 --changes 로 변경 목록이 된다. 그다음은 병원 신청과 같다: scripts/release.py <판본>.
 """
 import argparse
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -39,7 +40,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from knmip import codebook as kb, local as kl, roles   # noqa: E402
 
 OUT = ROOT / "data/nmstat/nm_candidates.json"
-BOARD = ROOT / "data/nmstat/ksnm_board.json"
+BOARD = Path(os.environ.get("KSNM_STATS_DIR") or ROOT.parent / "ksnm-stats") / "data/ksnm_board.json"   # 학회 자료는 비공개 저장소에
 TRIALS = ROOT / "data/nmstat/rp_trials.json"                    # rp_trials.py 가 만든 임상시험 속 방사성의약품
 PERMITS = ROOT / "data/nmstat/mfds_permit_radiopharm.json"      # rp_universe.py 와 함께 쓰는 허가 목록
 DETAIL_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService07/getDrugPrdtPrmsnDtlInq06"

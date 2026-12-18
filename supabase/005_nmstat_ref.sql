@@ -1,6 +1,6 @@
 -- 핵의학 통계의 대조 자료(회원 전용) — 대한핵의학회 전국 통계의 치료 건수처럼, 공개 저장소에 둘 수 없는 참고 값을 둔다.
 -- 표는 잠그고(RLS·권한 없음), 회원은 nmstat_data(token) 의 'ref' 로만 받는다. 올리기는 nmstat_load 와 같은 올리기 토큰으로.
--- 값은 이 파일에 적지 않는다 — scripts/ksnm_therapy.py --upload 가 올린다.
+-- 값은 이 파일에 적지 않는다 — 비공개 저장소 ksnm-stats 의 scripts/ksnm_therapy.py --upload 가 올린다.
 -- 되돌리기: 맨 아래 주석.
 
 create table if not exists public.nmstat_ref (
