@@ -28,4 +28,5 @@ jobs:
       - name: 릴리스 노트가 변경 목록과 같은지
         run: |
           uv run python scripts/release.py 1.1
+          uv run python scripts/release.py 1.2
           git diff --exit-code -- docs/RELEASES.md src/knmip/data/

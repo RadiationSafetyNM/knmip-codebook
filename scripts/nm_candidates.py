@@ -43,7 +43,7 @@ OUT = ROOT / "data/nmstat/nm_candidates.json"
 BOARD = Path(os.environ.get("KSNM_STATS_DIR") or ROOT.parent / "ksnm-stats") / "data/ksnm_board.json"   # 학회 자료는 비공개 저장소에
 TRIALS = ROOT / "data/nmstat/rp_trials.json"                    # rp_trials.py 가 만든 임상시험 속 방사성의약품
 PERMITS = ROOT / "data/nmstat/mfds_permit_radiopharm.json"      # rp_universe.py 와 함께 쓰는 허가 목록
-DETAIL_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService07/getDrugPrdtPrmsnDtlInq06"
+DETAIL_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnDtlInq08"
 SITE = "자동 감시(심평원 수가 목록·식약처 허가 목록)"
 REGION = {"HK010": "Torso", "HK020": "Cardiac", "HK030": "Brain", "HK040": "Whole body", "HK050": "Regional"}
 # 수가 목록의 의약품 이름 → 코드북의 방사성의약품 이름(EANM 표기). 코드북에 없는 것은 여기 적은 이름으로 새로 신청한다.
@@ -76,8 +76,8 @@ INGR = [
 ]
 # 허가 문서로 검사 구성을 정하지 못하는 약 — 사람이 정한 초안. group = 검사 식별 번호의 머리 글자(PET 은 필요 없음)
 PERMIT_EXAM = {
-    "[131I]NP-59": {"picks": {"main.region": "Adrenal", "main.modality": "Scan"}, "group": "TM",
-                    "note": "허가 효능 = 부신 질환 부위의 위치 진단. 학회 통계표에는 「종양 스캔(I-131 NP-59)」으로 있음"},
+    "[131I]NP-59": {"picks": {"main.region": "unspecified", "main.acquisition": "Static", "main.purpose": "Tumor", "main.modality": "Scan"}, "group": "TM",      # 2026-12-18 결정: 종양 검사로
+                    "note": "학회 통계표의 「종양 스캔(I-131 NP-59)」을 따라 종양 검사로 둠(허가 효능 = 부신 질환 부위의 위치 진단)"},
 }
 
 BASE = re.compile(r"^HK\d{3}0\w0$")          # 기본 코드(6세 미만·판독 가산이 아닌 것)

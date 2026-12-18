@@ -23,7 +23,7 @@ from functools import lru_cache
 from importlib import resources
 
 CURRENT = "1.0"        # 학회가 승인한 판본 — 기본으로 쓰는 것
-VERSIONS = ["1.0", "1.1"]   # 공개 순서. 개정은 "앞 판본 + 변경 목록(knmip_changes_v*.json)"으로 만들고 릴리스 노트에 남긴다
+VERSIONS = ["1.0", "1.1", "1.2"]   # 공개 순서. 개정은 "앞 판본 + 변경 목록(knmip_changes_v*.json)"으로 만들고 릴리스 노트에 남긴다
 SHEET = {"rp": "Radiopharmaceuticals", "region": "Region", "acquisition": "Acquisition_Method", "purpose": "Purpose",
          "modality": "Modality", "contrast": "Contrast", "gating": "Gating", "pharmaceutical": "Pharmaceuticals",
          "catheterization": "Catheterization"}

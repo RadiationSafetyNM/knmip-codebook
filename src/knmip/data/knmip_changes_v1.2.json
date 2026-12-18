@@ -1,0 +1,862 @@
+{
+ "version": "1.2",
+ "based_on": "1.1",
+ "date": "2026-12-18",
+ "status": "개정안 — 학회 승인 전",
+ "summary": "심평원 수가 목록과 식약처 허가 목록에서 찾은 신규 검사를 반영(관리자 승인분).",
+ "changes": [
+  {
+   "op": "set_edi",
+   "knmip_id": "P031",
+   "value": "HK050040",
+   "approved_on": "2026-12-18",
+   "reason": "EDI 정정 — 수가 목록 HK050040 (양전자방출단층촬영-부분_C-11 메치오닌, 적용 20260101)"
+  },
+  {
+   "op": "set_edi",
+   "knmip_id": "P032",
+   "value": "HK040060",
+   "approved_on": "2026-12-18",
+   "reason": "EDI 정정 — 수가 목록 HK040060 (양전자방출단층촬영-전신_F-18 에프도파, 적용 20260101)"
+  },
+  {
+   "op": "set_edi",
+   "knmip_id": "P039",
+   "value": "HK010060+HK060060",
+   "approved_on": "2026-12-18",
+   "reason": "EDI 정정 — 수가 목록 HK010060+HK060060 (양전자방출단층촬영-토르소_F-18 에프도파, 적용 20260101)"
+  },
+  {
+   "op": "add_attribute",
+   "sheet": "Radiopharmaceuticals",
+   "item": {
+    "name": "[18F]PSMA-1007",
+    "Description": "수가 목록 이름: F-18 전립선특이막항원-1007",
+    "id": "F-16"
+   },
+   "reason": "신규 방사성의약품 등록 — 수가 목록 또는 허가 목록에 새로 오른 의약품"
+  },
+  {
+   "op": "add_attribute",
+   "sheet": "Radiopharmaceuticals",
+   "item": {
+    "name": "[18F]Fluciclovine",
+    "Description": "수가 목록 이름: F-18 플루시클로빈",
+    "id": "F-17"
+   },
+   "reason": "신규 방사성의약품 등록 — 수가 목록 또는 허가 목록에 새로 오른 의약품"
+  },
+  {
+   "op": "add_attribute",
+   "sheet": "Radiopharmaceuticals",
+   "item": {
+    "name": "[18F]Flotufolastat",
+    "Description": "수가 목록 이름: F-18 전립선특이막항원-7.3",
+    "id": "F-18"
+   },
+   "reason": "신규 방사성의약품 등록 — 수가 목록 또는 허가 목록에 새로 오른 의약품"
+  },
+  {
+   "op": "add_attribute",
+   "sheet": "Radiopharmaceuticals",
+   "item": {
+    "name": "[131I]NP-59",
+    "Description": "허가 성분명: 6Beta-Iodomethyl-19-Norcholest-5 (10)-EN-3Beta-ol (131I)",
+    "id": "I-05"
+   },
+   "reason": "신규 방사성의약품 등록 — 수가 목록 또는 허가 목록에 새로 오른 의약품"
+  },
+  {
+   "op": "add_attribute",
+   "sheet": "Radiopharmaceuticals",
+   "item": {
+    "name": "[18F]Florastamin",
+    "Description": "허가 성분명: Florastamin 18F",
+    "id": "F-19"
+   },
+   "reason": "신규 방사성의약품 등록 — 수가 목록 또는 허가 목록에 새로 오른 의약품"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P053",
+    "picks": {
+     "rp": "[68Ga]Ga-DOTATOC",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Brain",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK030050"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK030050 (양전자방출단층촬영-뇌_Ga-68 에도트레오타이드(도타톡), 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P054",
+    "picks": {
+     "rp": "[68Ga]Ga-DOTATOC",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Whole body",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK040050"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK040050 (양전자방출단층촬영-전신_Ga-68 에도트레오타이드(도타톡), 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P055",
+    "picks": {
+     "rp": "[68Ga]Ga-DOTATOC",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "Additional",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK010050+HK060050"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK010050+HK060050 (양전자방출단층촬영-토르소_Ga-68 에도트레오타이드(도타톡), 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P056",
+    "picks": {
+     "rp": "[68Ga]Ga-DOTATOC",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Whole body",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "Additional",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK040050+HK060050"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK040050+HK060050 (양전자방출단층촬영-전신_Ga-68 에도트레오타이드(도타톡), 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P057",
+    "picks": {
+     "rp": "[18F]F-Choline",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK010090"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK010090 (양전자방출단층촬영-토르소_F-18 플루오로콜린, 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P058",
+    "picks": {
+     "rp": "[18F]F-Choline",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Whole body",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK040090"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK040090 (양전자방출단층촬영-전신_F-18 플루오로콜린, 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P059",
+    "picks": {
+     "rp": "[18F]F-Choline",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Regional",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK050090"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK050090 (양전자방출단층촬영-부분_F-18 플루오로콜린, 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P060",
+    "picks": {
+     "rp": "[18F]FES",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0100A0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0100A0 (양전자방출단층촬영-토르소_F-18 플루오로에스트라디올, 적용 20260101) · 식약처 허가 201907716 (에프이에스주사액(플루오로에스트라디올(18F)액), 20191104)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P061",
+    "picks": {
+     "rp": "[68Ga]Ga-PSMA-11",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0100B0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0100B0 (양전자방출단층촬영-토르소_Ga-68 전립선특이막항원-11, 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P062",
+    "picks": {
+     "rp": "[68Ga]Ga-PSMA-11",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Whole body",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0400B0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0400B0 (양전자방출단층촬영-전신_Ga-68 전립선특이막항원-11, 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P063",
+    "picks": {
+     "rp": "[68Ga]Ga-PSMA-11",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Regional",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0500B0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0500B0 (양전자방출단층촬영-부분_Ga-68 전립선특이막항원-11, 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P064",
+    "picks": {
+     "rp": "[68Ga]Ga-PSMA-11",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "Additional",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0100B0+HK0600B0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0100B0+HK0600B0 (양전자방출단층촬영-토르소_Ga-68 전립선특이막항원-11, 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P065",
+    "picks": {
+     "rp": "[68Ga]Ga-PSMA-11",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Whole body",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "Additional",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0400B0+HK0600B0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0400B0+HK0600B0 (양전자방출단층촬영-전신_Ga-68 전립선특이막항원-11, 적용 20260101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P066",
+    "picks": {
+     "rp": "[18F]PSMA-1007",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0100C0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0100C0 (양전자방출단층촬영-토르소_F-18 전립선특이막항원-1007, 적용 20260101) · 식약처 허가 202402910 (뉴큐어엠라델루민주사액(피에스엠에이1007(18F)액), 20241211)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P067",
+    "picks": {
+     "rp": "[18F]PSMA-1007",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Whole body",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0400C0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0400C0 (양전자방출단층촬영-전신_F-18 전립선특이막항원-1007, 적용 20260101) · 식약처 허가 202402910 (뉴큐어엠라델루민주사액(피에스엠에이1007(18F)액), 20241211)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P068",
+    "picks": {
+     "rp": "[18F]PSMA-1007",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Regional",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0500C0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0500C0 (양전자방출단층촬영-부분_F-18 전립선특이막항원-1007, 적용 20260101) · 식약처 허가 202402910 (뉴큐어엠라델루민주사액(피에스엠에이1007(18F)액), 20241211)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P069",
+    "picks": {
+     "rp": "[18F]PSMA-1007",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "Additional",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0100C0+HK0600C0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0100C0+HK0600C0 (양전자방출단층촬영-토르소_F-18 전립선특이막항원-1007, 적용 20260101) · 식약처 허가 202402910 (뉴큐어엠라델루민주사액(피에스엠에이1007(18F)액), 20241211)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P070",
+    "picks": {
+     "rp": "[18F]PSMA-1007",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Whole body",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "Additional",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0400C0+HK0600C0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0400C0+HK0600C0 (양전자방출단층촬영-전신_F-18 전립선특이막항원-1007, 적용 20260101) · 식약처 허가 202402910 (뉴큐어엠라델루민주사액(피에스엠에이1007(18F)액), 20241211)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P071",
+    "picks": {
+     "rp": "[18F]Fluciclovine",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0100D0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0100D0 (양전자방출단층촬영-토르소_F-18 플루시클로빈, 적용 20260101) · 식약처 허가 202106591 (에프에이씨비씨주사(플루시클로빈(18F)액), 20210917)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P072",
+    "picks": {
+     "rp": "[18F]Fluciclovine",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Whole body",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0400D0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0400D0 (양전자방출단층촬영-전신_F-18 플루시클로빈, 적용 20260101) · 식약처 허가 202106591 (에프에이씨비씨주사(플루시클로빈(18F)액), 20210917)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P073",
+    "picks": {
+     "rp": "[18F]Fluciclovine",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Regional",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0500D0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0500D0 (양전자방출단층촬영-부분_F-18 플루시클로빈, 적용 20260101) · 식약처 허가 202106591 (에프에이씨비씨주사(플루시클로빈(18F)액), 20210917)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P074",
+    "picks": {
+     "rp": "[18F]Fluciclovine",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "Additional",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0100D0+HK0600D0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0100D0+HK0600D0 (양전자방출단층촬영-토르소_F-18 플루시클로빈, 적용 20260101) · 식약처 허가 202106591 (에프에이씨비씨주사(플루시클로빈(18F)액), 20210917)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P075",
+    "picks": {
+     "rp": "[18F]Fluciclovine",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Whole body",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "Additional",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0400D0+HK0600D0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0400D0+HK0600D0 (양전자방출단층촬영-전신_F-18 플루시클로빈, 적용 20260101) · 식약처 허가 202106591 (에프에이씨비씨주사(플루시클로빈(18F)액), 20210917)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P076",
+    "picks": {
+     "rp": "[18F]Flotufolastat",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0100E0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0100E0 (양전자방출단층촬영-토르소_F-18 전립선특이막항원-7.3, 적용 20260901) · 식약처 허가 202501845 (프로스타시크주(플로투폴라스타트(18F)액), 20250722)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P077",
+    "picks": {
+     "rp": "[18F]Flotufolastat",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Regional",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0500E0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0500E0 (양전자방출단층촬영-부분_F-18 전립선특이막항원-7.3, 적용 20260901) · 식약처 허가 202501845 (프로스타시크주(플로투폴라스타트(18F)액), 20250722)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P078",
+    "picks": {
+     "rp": "[18F]Flotufolastat",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "Additional",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    },
+    "edi": "HK0100E0+HK0600E0"
+   },
+   "reason": "신규 검사명 등록 — 수가 목록 HK0100E0+HK0600E0 (양전자방출단층촬영-토르소_F-18 전립선특이막항원-7.3, 적용 20260901) · 식약처 허가 202501845 (프로스타시크주(플로투폴라스타트(18F)액), 20250722)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "TM18",
+    "picks": {
+     "rp": "[131I]NP-59",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "unspecified",
+     "main.acquisition": "Static",
+     "main.purpose": "Tumor",
+     "main.modality": "Scan",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    }
+   },
+   "reason": "신규 검사명 등록 — 식약처 허가 200008922 (아도스테롤(131I)주사액(요오디네이티트(131I)노르콜레스테롤), 20001101)",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "op": "add_entry",
+   "entry": {
+    "knmip_id": "P079",
+    "picks": {
+     "rp": "[18F]Florastamin",
+     "pre.region": "not performed",
+     "pre.acquisition": "not performed",
+     "pre.modality": "not performed",
+     "pre.contrast": "not performed",
+     "main.region": "Torso",
+     "main.acquisition": "Static",
+     "main.purpose": "unspecified",
+     "main.modality": "PET/CT",
+     "main.contrast": "not performed",
+     "main.gating": "not performed",
+     "main.pharmaceutical": "not performed",
+     "main.catheterization": "not Performed",
+     "post.region": "not performed",
+     "post.acquisition": "not performed",
+     "post.modality": "not performed",
+     "post.contrast": "not performed"
+    }
+   },
+   "reason": "신규 검사명 등록 — 식약처 허가 202601314 (프로스타뷰주사액(플로라스타민(18F)), 20260430)",
+   "approved_on": "2026-12-18"
+  }
+ ]
+}

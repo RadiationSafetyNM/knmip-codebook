@@ -30,7 +30,7 @@ RAW = ROOT / "data/nmstat"
 MFDS_CACHE = RAW / "mfds_permit_radiopharm.json"
 DRUGLIST = ROOT / "stats/rp_druglist_by_year.json"
 OUT = ROOT / "stats/rp_universe.json"
-MFDS_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService07/getDrugPrdtPrmsnInq07"
+MFDS_URL = "https://apis.data.go.kr/1471000/DrugPrdtPrmsnInfoService08/getDrugPrdtPrmsnInq08"
 
 # 약가마스터에 '방사성의약품'으로 잘못 표시된 품목(사람이 확인) — 목록에서 뺀다
 EXCLUDE = {
