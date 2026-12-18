@@ -270,6 +270,7 @@ def changes(cands: list[dict], version: str) -> dict:
     for c in ok:
         if c["kind"] == "코드 칸 정정":
             out["changes"].append({"op": "set_edi", "knmip_id": c["knmip_id"], "value": c["key"],
+                                   "approved_on": c.get("decided"),
                                    "reason": f"EDI 정정 — 수가 목록 {c['key']} ({c['fee'][0]['name']}, 적용 {c['fee'][0]['applied']})"})
     new = [c for c in ok if c["kind"] == "새 검사명"]
     if new:
@@ -291,6 +292,7 @@ def changes(cands: list[dict], version: str) -> dict:
         for step in steps:
             if step["op"] == "add_entry":
                 c = next(keys)
+                step["approved_on"] = c.get("decided")          # 관리자가 승인한 날
                 why = [f"수가 목록 {c['key']} ({c['fee'][0]['name']}, 적용 {c['fee'][0]['applied']})"] if c["fee"] else []
                 why += [f"식약처 허가 {p['item_seq']} ({p['name']}, {p['permitted']})" for p in c.get("permits", [])[:1]]
                 if c["fee"]:

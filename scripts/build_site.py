@@ -32,14 +32,15 @@ def main() -> None:
                          "ksnm_statistics_name": e["ksnm_statistics_name"], "exams_2019": e["exams_2019"],
                          "status": e.get("status") or "active", "first_release_date": e.get("first_release_date"),
                          "last_update_date": e.get("last_update_date"), "last_update_reason": e.get("last_update_reason"),
-                         "replaced_by": e.get("replaced_by"), "picks": e["picks"]})
-        data = {"version": v, "status": book["status"], "released": book["released"], "approved": book.get("approved"),
+                         "replaced_by": e.get("replaced_by"), "approved_date": e.get("approved_date"), "picks": e["picks"]})
+        data = {"version": v, "status": book["status"], "released": book["released"], "approved": book.get("approved"), "board": book.get("board"),
                 "entries": rows, "attributes": book["attributes"]}
         (OUT / f"data/v{v}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         shutil.copy(ROOT / f"src/knmip/data/knmip_codebook_v{v}.json", OUT / f"data/knmip_codebook_v{v}.json")
         with open(OUT / f"data/knmip_v{v}.csv", "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
             cols = ["knmip_id", "name", "code", "edi", "ksnm_statistics_name", "status", "first_release_date",
+                    "approved_date",
                     "last_update_date", "last_update_reason", "replaced_by"]
             w.writerow(cols)
             w.writerows([["" if r[c] is None else r[c] for c in cols] for r in rows])

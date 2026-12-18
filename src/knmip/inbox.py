@@ -83,6 +83,8 @@ def changes(version: str, based_on: str | None = None, group: str | None = None,
         step = {**ch, "based_on": book["version"]}
         book = knmip.index(knmip.apply(book, step)[0])
         book["version"] = based_on                  # 같은 판본 안에서 이어 붙이는 중
+        for c in ch["changes"]:                      # 관리자가 승인한 날을 항목에 남긴다
+            c["approved_on"] = (row.get("decided_at") or "")[:10] or None
         out["changes"] += ch["changes"]
         out["requests"].append(row["id"])
     return out

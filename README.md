@@ -72,6 +72,10 @@ knmip update                                        # 새 판본을 받은 뒤 �
 당분간은 개발자가 관리자를 겸합니다. 처리한 사람은 처리 기록에만 남고(접수함 `decided_by` — `supabase/006`, 후보 파일),
 공개되는 판본·변경 목록·웹페이지에는 들어가지 않습니다.
 
+승인은 두 단계입니다. ① 관리자 승인 — 후보·신청 한 건마다. 승인한 날이 변경 목록의 `approved_on` 을 거쳐 항목의 `approved_date` 로 남습니다.
+② 이사회 승인 — 판본 하나마다. `uv run python scripts/release.py 1.2 --board-date 2027-01-20 --board-meeting "제27대 12차 정기이사회"` 가
+변경 목록에 `board`(날짜·회의 이름)를 적고 상태를 「승인」으로 바꿉니다. 웹페이지는 새 항목에 「관리자 승인 날짜 · 이사회 승인 날짜(또는 승인 전)」를 보여 줍니다.
+
 ```
 knmip inbox members                 # 회원 목록 (승인 대기 포함)
 knmip inbox member-approve --user 아이디 [--email 요청메일주소]   # 승인 (메일 주소는 퇴출자 대조에만 쓰고 저장 안 함)

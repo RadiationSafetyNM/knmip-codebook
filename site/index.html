@@ -188,7 +188,7 @@ async function loadVersion(v) { book = await (await fetch(`data/v${v}.json`)).js
 function table(heads) { const t = el("table"), h = el("thead"), r = el("tr"), b = el("tbody"); for (const x of heads) r.appendChild(el("th", x)); h.appendChild(r); t.append(h, b); return [t, b]; }
 function render() {
   const q = $("q").value.trim().toLowerCase(), view = $("view"); view.replaceChildren(); gen++;
-  $("note").textContent = book.status === "승인" ? "" : `이 판본(${book.version})은 「${book.status}」 상태입니다. 승인된 판본은 ${index.current} 입니다.`;
+  $("note").textContent = book.status === "승인" ? (book.board ? `이사회 승인: 대한핵의학회 ${book.board.meeting} (${book.board.date})` : "") : `이 판본(${book.version})은 「${book.status}」 상태입니다. 승인된 판본은 ${index.current} 입니다.`;
   for (const b of $("tabs").children) b.setAttribute("aria-selected", b.dataset.k === tab);
   updateAcct();
   if (tab === "entries") {
@@ -200,6 +200,7 @@ function render() {
       tr.appendChild(el("td", e.knmip_id, "id"));
       const n = el("td", null); n.appendChild(el("div", e.name, e.status === "retired" ? "retired" : ""));
       if (e.status === "retired") n.appendChild(el("div", "폐기" + (e.replaced_by ? ` → ${e.replaced_by}` : ""), "detail"));
+      if (e.approved_date) n.appendChild(el("div", `관리자 승인 ${e.approved_date}` + (book.board ? ` · 이사회 승인 ${book.board.date}` : " · 이사회 승인 전"), "detail"));
       if (e.last_update_date) n.appendChild(el("div", `${e.last_update_date} 수정: ${e.last_update_reason}`, "detail changed"));
       tr.appendChild(n);
       tr.appendChild(el("td", e.code, "code")); tr.appendChild(el("td", e.edi || "", "detail")); tr.appendChild(el("td", e.ksnm_statistics_name || "", "detail"));

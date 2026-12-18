@@ -78,3 +78,17 @@ def test_v11_edi_corrections():
     assert by["CV17"]["edi"] == "HC292/HC302/HC303" and by["MS12"]["edi"] == "HC341/HC342"
     assert by["CV00"]["code"] == next(e for e in knmip.entries(knmip.load("1.0")) if e["knmip_id"] == "CV00")["code"].replace("SPT", "SPT")
     assert knmip.load("1.0")["entries"][[e["knmip_id"] for e in knmip.load("1.0")["entries"]].index("CV00")]["edi"] == "HC305"  # 1.0 그대로
+
+
+def test_two_step_approval_admin_date_per_entry_board_per_version():
+    base = knmip.load("1.1")
+    entry = {"knmip_id": "P900", "picks": dict(base["entries"][0]["picks"], **{"main.region": "Brain"})}
+    change = {"version": "9.9", "based_on": "1.1", "date": "2027-01-05", "status": "개정안 — 학회 승인 전", "summary": "시험",
+              "changes": [{"op": "add_entry", "entry": entry, "approved_on": "2026-12-20", "reason": "시험"}]}
+    book, _ = knmip.apply(base, change)
+    new = next(e for e in book["entries"] if e["knmip_id"] == "P900")
+    assert new["approved_date"] == "2026-12-20" and "board" not in book           # 관리자 승인만 — 이사회 승인 전
+    change.update(status="승인", board={"date": "2027-01-20", "meeting": "제27대 12차 정기이사회", "recorded": "2027-01-21"})
+    book, diffs = knmip.apply(base, change)
+    assert book["board"]["date"] == "2027-01-20" and "제27대 12차 정기이사회(2027-01-20)" in book["approved"]
+    assert "이사회 승인: 대한핵의학회 제27대 12차 정기이사회 (2027-01-20)" in knmip.release_notes(change, diffs)

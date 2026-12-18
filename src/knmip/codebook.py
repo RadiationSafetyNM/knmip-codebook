@@ -227,7 +227,8 @@ def apply(base: dict, change: dict) -> tuple[dict, list[dict]]:
             used.add(c["entry"]["knmip_id"])
             e = {"edi": None, "ksnm_statistics_name": None, "ksnm_statistics_order": None, "exams_2019": None,
                  "last_update_date": None, "last_update_reason": None, "expire_date": None, "expire_reason": None,
-                 "replaced_by": None, **c["entry"], "status": "active", "first_release_date": date}
+                 "replaced_by": None, **c["entry"], "status": "active", "first_release_date": date,
+                 "approved_date": c.get("approved_on")}          # 관리자가 승인한 날(이사회 승인은 판본의 board)
             book["entries"].append(e)
             before[id(e)] = (None, None, None)
             reasons.setdefault(id(e), []).append(c["reason"])
@@ -238,6 +239,9 @@ def apply(base: dict, change: dict) -> tuple[dict, list[dict]]:
         else:
             raise ValueError(f"모르는 변경 종류: {op}")
     book.update(version=change["version"], released=date, status=change["status"], based_on=base["version"])
+    if change.get("board"):                          # 이사회 승인은 판본 단위 — 날짜·회의 이름
+        book["board"] = change["board"]
+        book["approved"] = f"대한핵의학회 {change['board']['meeting']}({change['board']['date']})"
     book.pop("source", None)
     book["_ids"] = {}
     for sheet, items in book["attributes"].items():
@@ -266,6 +270,8 @@ def apply(base: dict, change: dict) -> tuple[dict, list[dict]]:
 def release_notes(change: dict, diffs: list[dict]) -> str:
     """한 판본의 릴리스 노트(마크다운) — 변경 목록과 항목별 달라진 점에서 만든다."""
     out = [f"## {change['version']} — {change['date']} ({change['status']})", "", change["summary"], ""]
+    if change.get("board"):
+        out += [f"이사회 승인: 대한핵의학회 {change['board']['meeting']} ({change['board']['date']})", ""]
     by_reason: dict[str, list] = {}
     for d in diffs:
         by_reason.setdefault(d["reasons"][0], []).append(d)
